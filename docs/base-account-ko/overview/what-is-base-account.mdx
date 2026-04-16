@@ -1,0 +1,38 @@
+---
+title: "Base Account 개요"
+description: "Base Account란 무엇인지, 그리고 Base Account SDK를 통해 모든 앱에 유니버설 로그인과 원탭 USDC 결제를 추가하는 방법을 알아보세요."
+keywords: ["Base Account", "베이스 어카운트", "스마트 지갑", "smart wallet", "온체인 인증", "USDC 결제", "Base Account SDK"]
+---
+
+> **요약** – Base Account는 [Base App](https://base.app)을 구동하는 온체인 ID 및 어카운트 레이어입니다. **Base Account SDK**를 사용하면 단 몇 줄의 코드로 10만 명 이상의 사용자와 연결하고 인증 및 결제 기능을 활성화할 수 있습니다.
+
+## Base Account란 무엇인가요?
+
+Base Account는 스마트 지갑(Smart Wallet) 기반의 어카운트로, 모든 사용자에게 다음을 제공합니다:
+
+* **유니버설 로그인** – 하나의 패스키로 Base 지원 앱 전체에서 사용 가능합니다.
+* **원탭 결제** – 어카운트 레이어에 내장된 저마찰 USDC 결제 기능입니다.
+* **프라이빗 프로필 보관소** – 이메일, 전화번호, 배송 주소 등을 선택적으로 공유할 수 있습니다.
+* **멀티체인 지원** – 여러 EVM 네트워크에서 동작하는 단일 주소입니다.
+
+> 내부적으로 각 Base Account는 ERC-4337 스마트 지갑으로, 모든 EVM 호환 체인에 배포할 수 있습니다. Base Mainnet을 포함한 여러 EVM 메인넷 체인이 기본으로 지원됩니다.
+
+import SupportedChains from "/snippets/supported-chains.mdx";
+
+<SupportedChains />
+
+## 개발자에게 왜 중요한가요?
+
+* **더 높은 전환율** – 앱 설치, 시드 구문, 네트워크 전환이 필요 없습니다.
+* **결제 이탈 감소** – 단일 `pay()` 호출로 가스 처리와 정산이 완료됩니다.
+* **크로스앱 신원** – 동일한 SDK로 인증된 이메일 또는 배송 주소를 조회할 수 있습니다.
+* **자기 관리형** – 사용자가 키를 보유하며, 개발자는 개인 데이터나 자금을 절대 접근하지 않습니다.
+
+## 다음 단계
+
+| 목표 | 시작 링크 |
+| --- | --- |
+| 5분 만에 빌드 및 실행 | [퀵스타트](/base-account-ko/quickstart/web) |
+| 인증 흐름 | [사용자 인증](/base-account-ko/guides/authenticate-users) |
+| Base에서 USDC 결제 받기 | [결제 수락](/base-account-ko/guides/accept-payments) |
+| API 심층 분석 | [TypeScript API 레퍼런스](/base-account/reference/core/getProvider) |

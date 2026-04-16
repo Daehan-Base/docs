@@ -1,0 +1,40 @@
+---
+title: 플래시블록 아키텍처
+sidebarTitle: 아키텍처
+description: 'Base의 플래시블록을 구동하는 시퀀서 아키텍처와 인프라 구성 요소를 설명합니다. rollup-boost, op-rbuilder, websocket-proxy 등의 역할을 다룹니다.'
+keywords: ['플래시블록 아키텍처', 'rollup-boost', 'op-rbuilder', '시퀀서', '인프라', 'flashblocks architecture', 'sequencer infrastructure']
+---
+
+## 플래시블록 이전
+
+Base는 5개의 시퀀서 인스턴스로 구성된 고가용성 시퀀서 시스템을 운영합니다:
+
+| 구성 요소 | 역할 |
+|-----------|------|
+| **op-node** | 표준 OP Stack 합의 레이어 (CL) |
+| **op-geth** | 표준 OP Stack 실행 레이어 (EL) |
+| **op-conductor** | Raft 합의를 통한 리더 선출이 있는 고가용성 컨트롤러 |
+
+하나의 시퀀서 인스턴스가 블록을 빌드하고 P2P를 통해 전파하는 **리더** 역할을 합니다. 나머지 네 개는 체인을 동기화하는 **팔로워** 역할을 합니다. 현재 리더가 블록 생성을 중단하면 리더십이 이전됩니다.
+
+## 플래시블록 이후
+
+플래시블록은 여러 새로운 인프라 구성 요소를 도입합니다:
+
+| 구성 요소 | 목적 | 가능하게 하는 것 |
+|-----------|---------|-----------------|
+| **rollup-boost** | CL↔EL 엔진 API 프록시 | CL을 수정하지 않고 EL과 플래시블록을 공유할 수 있게 합니다. 미래의 블록 빌딩 발전(멀티 빌더 등)을 위한 안정적인 연결 지점 제공 |
+| **op-rbuilder** | 200ms 주기의 프로토콜 외부 빌더 | 서브 세컨드 플래시블록을 생성하며 EL에서 분리됩니다. 플러그 가능한 빌더 메커니즘 활성화 |
+| **websocket-proxy** | 플래시블록 스트림 팬아웃 | 빌더에 부담을 주지 않고 많은 소비자가 스트림을 읽을 수 있도록 브로드캐스트 레이어 |
+| **[base](https://github.com/base/base)** | 사전 확인을 노출하는 RPC 표면 | 스트리밍된 플래시블록을 친숙한 RPC로 변환하여 앱과 지갑이 사전 확인 상태를 사용할 수 있게 합니다 |
+
+[rollup-boost](https://github.com/flashbots/rollup-boost)와 [op-rbuilder](https://github.com/flashbots/op-rbuilder)는 모두 Flashbots에 의해 구축 및 유지 관리되며, Base는 websocket-proxy와 [base](https://github.com/base/base) 구성 요소를 유지 관리합니다.
+
+---
+
+## 추가 자료
+
+- [플래시블록 개요](/base-chain-ko/flashblocks/overview) — 핵심 개념 및 트랜잭션 라이프사이클
+- [플래시블록 활성화](/base-chain-ko/node-operators/run-a-base-node#enable-flashblocks) — 플래시블록 인식 RPC 노드 실행
+- [API 참조](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview) — RPC 메서드, WebSocket 구독, 인프라 스트림 스키마
+- [플래시블록 심층 분석](https://blog.base.dev/flashblocks-deep-dive) — 구현 세부 사항이 담긴 엔지니어링 블로그 게시물

@@ -1,0 +1,129 @@
+---
+title: 브릿지
+description: Base로 자산을 브릿징하기 위한 문서입니다. 이더리움, Solana, 비트코인과 Base 간에 자산을 브릿징하는 방법을 다룹니다.
+keywords: ['브릿지', '이더리움 브릿지', 'Base 브릿지', 'Solana 브릿지', '비트코인 브릿지', 'bridge', 'superbridge', 'brid.gg']
+---
+
+Base는 이더리움, Solana, 비트코인을 포함한 여러 체인에서 자산 브릿징을 지원합니다. bridge.base.org의 브릿지가 지원 중단되었지만, Base와 다른 체인 간에 자산을 이동하는 것을 지원하는 많은 브릿지가 있습니다.
+
+질문이 있으시면 [FAQ](#faq)를 참조하세요.
+
+---
+
+## 이더리움 ↔ Base
+
+### Superbridge
+
+Superbridge를 사용하면 이더리움 메인넷(L1)에서 Base로 직접 ETH 및 기타 지원 자산을 브릿징할 수 있습니다.
+
+#### 지원 네트워크
+
+- [Base 메인넷](https://superbridge.app/base)
+- [Base Sepolia (테스트넷)](https://superbridge.app/base-sepolia)
+
+### Brid.gg
+
+Brid.gg는 이더리움 메인넷(L1)과 Base 간에 ETH 및 지원 자산을 브릿징하는 데 도움이 되는 또 다른 옵션입니다.
+
+#### 지원 네트워크
+
+- [Base 메인넷](https://brid.gg/base)
+- [Base Sepolia (테스트넷)](https://testnet.brid.gg/base-sepolia)
+
+### 프로그래매틱 브릿징 (이더리움)
+
+이더리움에서 Base로 ETH 및 ERC-20을 브릿징하는 방법은 [샘플 코드 저장소](https://github.com/base-org/guides/tree/main/bridge/native)를 참조하세요.
+
+<Warning>
+**ERC-20의 토큰 주소를 반드시 확인하세요** 네트워크에서 지원되는 모든 ERC-20을 사용할 수 있습니다. [이 허브](https://github.com/ethereum-optimism/ethereum-optimism.github.io/tree/master/data)를 통해 Base에 있는 자산과 해당 컨트랙트 주소를 확인할 수 있습니다.
+`base`에 대한 주소가 있는지 확인하세요. [예시](https://github.com/ethereum-optimism/ethereum-optimism.github.io/blob/master/data/WETH/data.json#L16-L18).
+시스템이 예상대로 작동하는지 확인하기 위해 항상 소액으로 테스트하세요.
+</Warning>
+
+<Warning>
+이 구현은 Base로 자산을 브릿징하는 것만 가능합니다. 자산을 출금하기 위해 코드를 수정하지 마세요.
+</Warning>
+
+### 토큰 발행자를 위한 안내
+
+이더리움에 배포된 ERC-20 토큰이 있고 Base로의 브릿징을 활성화하려면 [Base로 L1 토큰 브릿징](/base-chain/quickstart/bridge-token) 가이드를 참조하세요. 이 가이드는 표준 브릿지 컨트랙트를 사용하여 Base에 토큰을 배포하고 Superchain 토큰 목록에 등록하는 방법을 다룹니다.
+
+---
+
+## Solana ↔ Base
+
+Base-Solana 브릿지는 Base와 Solana 네트워크 간의 양방향 토큰 전송 및 메시지 전달을 가능하게 합니다.
+
+**주요 기능:**
+- Base와 Solana 간 SOL 및 SPL 토큰 전송
+- 임의의 크로스체인 메시지 전송
+- 어느 체인에서든 랩핑된 토큰 배포
+- 즉시 실행을 위한 선택적 자동 릴레이
+
+<CardGroup cols={2}>
+  <Card title="전체 문서" icon="book" href="/base-chain-ko/quickstart/base-solana-bridge">
+    코드 예시 및 컨트랙트 주소가 포함된 완전한 가이드
+  </Card>
+  <Card title="Terminally Onchain" icon="terminal" href="https://terminallyonchain.com/">
+    브릿징 + 컨트랙트 호출을 위한 프로덕션 터미널 UI
+  </Card>
+</CardGroup>
+
+### 컨트랙트 주소
+
+| 네트워크 | 컨트랙트 | 주소 |
+|---------|----------|---------|
+| Base 메인넷 | Bridge | `0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188` |
+| Base 메인넷 | SOL 토큰 | `0x311935Cd80B76769bF2ecC9D8Ab7635b2139cf82` |
+| Solana 메인넷 | Bridge Program | `HNCne2FkVaNghhjKXapxJzPaBvAKDG1Ge3gqhZyfVWLM` |
+
+<Info>
+테스트넷 주소 및 전체 구현 세부 사항은 [Base-Solana 브릿지 문서](/base-chain-ko/quickstart/base-solana-bridge#contract-addresses)를 참조하세요.
+</Info>
+
+---
+
+## 비트코인 → Base
+
+### Garden
+
+Garden은 이더리움, Solana 등에서 BTC 및 기타 지원 자산을 Base로 직접 브릿징할 수 있는 빠른 비수탁 비트코인 브릿지입니다.
+
+#### 지원 네트워크
+
+- [Base 메인넷](https://app.garden.finance/?output-chain=base&output-asset=cbBTC)
+- [Base Sepolia (테스트넷)](https://testnet.garden.finance/?output-chain=base_sepolia&output-asset=USDT)
+
+---
+
+## 면책조항
+
+Coinbase Technologies, Inc.는 편의를 위해 이러한 독립 서비스 제공업체에 대한 링크를 제공하지만 그들의 운영에 대한 책임을 지지 않습니다. 이러한 제공업체와의 모든 상호작용은 귀하와 제공업체 사이의 문제입니다.
+
+---
+
+## FAQ
+
+<Accordion title="bridge.base.org의 브릿지를 여전히 사용할 수 있나요?">
+아니요, bridge.base.org의 브릿지는 지원이 중단되었습니다.
+</Accordion>
+
+<Accordion title="과거에 bridge.base.org를 사용했는데, 입금 또는 출금 내역을 어떻게 찾을 수 있나요?">
+Superchain 브릿지 중 하나로 이동하여 트랜잭션을 조회하세요.
+</Accordion>
+
+<Accordion title="Base가 bridge.base.org의 브릿지를 지원 중단한 이유는 무엇인가요?">
+Base는 탈중앙화와 Superchain 비전을 위해 최선을 다하고 있습니다. 커뮤니티를 활용하여 Superchain 브릿지를 부트스트랩하는 것은 그 방향의 한 단계로, 검열 저항성과 탈중앙화를 높입니다.
+</Accordion>
+
+<Accordion title="Garden.finance, Superbridge.app, Brid.gg와 같은 Superchain 브릿지는 누가 운영하나요?">
+Superchain 브릿지는 Coinbase Technologies, Inc.("Coinbase")가 아닌 제3자가 운영합니다. Coinbase는 이러한 외부 플랫폼의 성능을 통제, 운영하거나 책임을 지지 않습니다. Superchain 브릿지를 사용하기 전에 그들의 이용 약관에 동의해야 할 수 있습니다. 귀하의 권리와 의무를 이해하기 위해 이러한 약관과 개인정보 보호정책을 신중하게 검토할 것을 강력히 권장합니다. Superchain 브릿지의 통합 또는 포함은 Coinbase의 어떤 브릿지에 대한 보증이나 추천을 의미하지 않습니다.
+</Accordion>
+
+<Accordion title="Base-Solana 브릿지는 어떻게 작동하나요?">
+Base-Solana 브릿지는 크로스체인 메시지를 확인하기 위해 검증자를 사용합니다. Solana에서 Base로 브릿징할 때 토큰은 Solana에서 잠기고 Base에서 민팅됩니다. Base에서 Solana로 브릿징할 때 토큰은 Base에서 소각되고 Solana에서 잠금 해제됩니다. 구현 세부 사항은 [전체 문서](/base-chain-ko/quickstart/base-solana-bridge)를 참조하세요.
+</Accordion>
+
+<Accordion title="질문, 문제 또는 어려움이 있으면 어떻게 해야 하나요?">
+[Base Discord](https://base.org/discord) 커뮤니티는 일반 질문, 지원 및 도움을 위해 24시간 이용 가능합니다! #general-support 채널에서 지원 티켓을 생성할 수 있습니다.
+</Accordion>

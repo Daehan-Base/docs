@@ -1,0 +1,50 @@
+---
+title: "스왑 실행"
+description: "Bankr, CDP Agentic Wallet, Sponge에서 지갑 기본 도구를 사용하여 Base에서 토큰 스왑을 실행하는 스킬"
+keywords: ["스왑 실행 스킬", "토큰 스왑 에이전트 스킬", "Bankr 스왑 스킬", "CDP 트레이드 스킬", "Sponge 스왑 스킬", "swap execution skill", "token swap agent skill", "Bankr swap skill"]
+---
+
+Bankr, CDP Agentic Wallet, Sponge Wallet 모두 내장된 스왑 스킬을 포함합니다 — 외부 DEX 통합이 필요하지 않습니다. 세 가지 지갑 스킬 중 하나를 설치하면 에이전트가 간단한 프롬프트만으로 Base에서 토큰을 거래할 수 있습니다.
+
+## 설치
+
+에이전트에 맞는 지갑 스킬을 선택합니다:
+
+| 지갑 | 설치 |
+|--------|---------|
+| **Bankr** | `install the bankr skill from https://github.com/BankrBot/skills` |
+| **CDP Agentic Wallet** | `npx skills add coinbase/agentic-wallet-skills` |
+| **Sponge Wallet** | `https://api.wallet.paysponge.com/api/agents/register`로 등록 |
+
+## 스킬이 포함하는 기능
+
+| 기능 | Bankr | CDP | Sponge |
+|------------|-------|-----|--------|
+| Base에서 토큰 스왑 | ✓ | ✓ | ✓ |
+| 크로스체인 스왑 | ✓ | — | ✓ (deBridge 통해) |
+| 가스 스폰서십 | ✓ | ✓ | — |
+| Preconf 시뮬레이션 | ✓ | ✓ | ✓ |
+
+## 예시 프롬프트
+
+```text
+Buy $50 of ETH on Base
+```
+
+```text
+Swap 100 USDC for ETH at market price
+```
+
+```text
+Simulate buying $50 of ETH then execute if the price impact is below 1%
+```
+
+```text
+Trade 0.01 ETH for USDC
+```
+
+## 레퍼런스
+
+- [Bankr 문서 →](https://docs.bankr.bot)
+- [CDP 트레이드 스킬 →](https://docs.cdp.coinbase.com/agentic-wallet/skills)
+- [Sponge 스킬 문서 →](https://wallet.paysponge.com/skill.md)

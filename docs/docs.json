@@ -11,8 +11,9 @@
   "contextual": {
     "options": [
       "copy",
-      "chatgpt",
-      "claude"
+      "view",
+      "claude",
+      "chatgpt"
     ]
   },
   "api": {
@@ -25,8 +26,913 @@
       ]
     }
   },
+  "seo": {
+    "metatags": {
+      "og:type": "website",
+      "og:site_name": "Base documentation"
+    }
+  },
   "navigation": {
     "tabs": [
+      {
+        "tab": "Get Started",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "get-started/base"
+            ]
+          },
+          {
+            "group": "Quickstart",
+            "pages": [
+              "get-started/resources-for-ai-agents",
+              "get-started/build-app",
+              "get-started/launch-token",
+              "get-started/deploy-smart-contracts",
+              "get-started/learning-resources"
+            ]
+          },
+          {
+            "group": "Builder Support",
+            "pages": [
+              "get-started/get-funded",
+              "get-started/base-services-hub",
+              "get-started/base-mentorship-program",
+              "get-started/country-leads-and-ambassadors"
+            ]
+          },
+          {
+            "group": "Build with AI",
+            "pages": [
+              "get-started/docs-mcp",
+              "get-started/docs-llms",
+              "get-started/prompt-library"
+            ]
+          },
+          {
+            "group": "Developer Tools",
+            "pages": [
+              "get-started/block-explorers",
+              "get-started/data-indexers"
+            ]
+          }
+        ],
+        "global": {
+          "anchors": [
+            {
+              "anchor": "Status",
+              "href": "https://status.base.org/",
+              "icon": "signal-bars"
+            },
+            {
+              "anchor": "Faucet",
+              "href": "https://docs.base.org/base-chain/network-information/network-faucets",
+              "icon": "gas-pump"
+            },
+            {
+              "anchor": "Bridge",
+              "href": "https://docs.base.org/base-chain/network-information/bridges-mainnet",
+              "icon": "coin"
+            },
+            {
+              "anchor": "Blog",
+              "href": "https://blog.base.dev/",
+              "icon": "scroll"
+            }
+          ]
+        }
+      },
+      {
+        "tab": "Base Chain",
+        "groups": [
+          {
+            "group": "Quickstart",
+            "pages": [
+              "base-chain/quickstart/why-base",
+              "base-chain/quickstart/deploy-on-base",
+              "base-chain/quickstart/connecting-to-base",
+              "base-chain/quickstart/base-solana-bridge"
+            ]
+          },
+          {
+            "group": "Network Information",
+            "pages": [
+              "base-chain/network-information/base-contracts",
+              "base-chain/network-information/ecosystem-contracts",
+              "base-chain/network-information/network-fees",
+              "base-chain/network-information/block-building",
+              "base-chain/network-information/transaction-finality",
+              "base-chain/network-information/diffs-ethereum-base",
+              "base-chain/network-information/troubleshooting-transactions",
+              "base-chain/network-information/configuration-changelog",
+              "base-chain/network-information/network-faucets"
+            ]
+          },
+          {
+            "group": "Flashblocks",
+            "pages": [
+              "base-chain/flashblocks/overview",
+              "base-chain/flashblocks/app-integration",
+              "base-chain/flashblocks/architecture",
+              "base-chain/flashblocks/faq"
+            ]
+          },
+          {
+            "group": "Node Operators",
+            "pages": [
+              "base-chain/node-operators/base-v1-upgrade",
+              "base-chain/node-operators/run-a-base-node",
+              "base-chain/node-operators/performance-tuning",
+              "base-chain/node-operators/snapshots",
+              "base-chain/node-operators/node-providers",
+              "base-chain/node-operators/troubleshooting"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "base-chain/api-reference/rpc-overview",
+              {
+                "group": "Ethereum JSON-RPC API",
+                "pages": [
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_blockNumber",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getBalance",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getTransactionCount",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getCode",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getStorageAt",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_call",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getBlockByNumber",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getBlockByHash",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getBlockReceipts",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getBlockTransactionCountByNumber",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getBlockTransactionCountByHash",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getTransactionByHash",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getTransactionByBlockHashAndIndex",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getTransactionByBlockNumberAndIndex",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getTransactionReceipt",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_sendRawTransaction",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_gasPrice",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_maxPriorityFeePerGas",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_feeHistory",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_estimateGas",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_getLogs",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_chainId",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_syncing",
+                  "base-chain/api-reference/ethereum-json-rpc-api/net_version",
+                  "base-chain/api-reference/ethereum-json-rpc-api/web3_clientVersion",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_subscribe",
+                  "base-chain/api-reference/ethereum-json-rpc-api/eth_unsubscribe"
+                ]
+              },
+              {
+                "group": "Flashblocks API",
+                "pages": [
+                  "base-chain/api-reference/flashblocks-api/flashblocks-api-overview",
+                  "base-chain/api-reference/flashblocks-api/eth_simulateV1",
+                  "base-chain/api-reference/flashblocks-api/base_transactionStatus",
+                  "base-chain/api-reference/flashblocks-api/newFlashblockTransactions",
+                  "base-chain/api-reference/flashblocks-api/pendingLogs",
+                  "base-chain/api-reference/flashblocks-api/newFlashblocks"
+                ]
+              },
+              {
+                "group": "Debug API",
+                "pages": [
+                  "base-chain/api-reference/debug-api/debug_traceTransaction",
+                  "base-chain/api-reference/debug-api/debug_traceBlockByHash",
+                  "base-chain/api-reference/debug-api/debug_traceBlockByNumber"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "base-chain/security/security-council",
+              "base-chain/security/avoid-malicious-flags",
+              "base-chain/security/report-vulnerability"
+            ]
+          }
+        ],
+        "global": {
+          "anchors": [
+            {
+              "anchor": "GitHub",
+              "href": "https://github.com/base",
+              "icon": "github"
+            },
+            {
+              "anchor": "Status",
+              "href": "https://status.base.org/",
+              "icon": "signal-bars"
+            },
+            {
+              "anchor": "Chain Stats",
+              "href": "https://www.base.org/stats",
+              "icon": "chart-line"
+            },
+            {
+              "anchor": "Explorer",
+              "href": "https://basescan.org/",
+              "icon": "magnifying-glass"
+            },
+            {
+              "anchor": "Support",
+              "href": "https://discord.com/invite/buildonbase",
+              "icon": "discord"
+            },
+            {
+              "anchor": "Blog",
+              "href": "https://blog.base.dev/",
+              "icon": "scroll"
+            }
+          ]
+        }
+      },
+      {
+        "tab": "Base Account",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "base-account/overview/what-is-base-account"
+            ]
+          },
+          {
+            "group": "Quickstart",
+            "pages": [
+              "base-account/quickstart/web",
+              "base-account/quickstart/web-react",
+              "base-account/quickstart/mobile-integration"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "base-account/guides/authenticate-users",
+              "base-account/guides/accept-payments",
+              "base-account/guides/accept-recurring-payments",
+              "base-account/improve-ux/batch-transactions",
+              "base-account/improve-ux/sponsor-gas/paymasters",
+              "base-account/improve-ux/sub-accounts",
+              "base-account/improve-ux/spend-permissions",
+              "base-account/guides/verify-social-accounts",
+              "base-account/guides/sign-and-verify-typed-data",
+              "base-account/improve-ux/sponsor-gas/erc20-paymasters"
+            ]
+          },
+          {
+            "group": "Framework Integrations",
+            "pages": [
+              {
+                "group": "Wagmi/Viem",
+                "pages": [
+                  "base-account/framework-integrations/wagmi/setup",
+                  "base-account/framework-integrations/wagmi/batch-transactions",
+                  "base-account/framework-integrations/wagmi/basenames",
+                  "base-account/framework-integrations/wagmi/other-use-cases"
+                ]
+              },
+              {
+                "group": "Privy",
+                "pages": [
+                  "base-account/framework-integrations/privy/setup",
+                  "base-account/framework-integrations/privy/authentication",
+                  "base-account/framework-integrations/privy/wallet-actions",
+                  "base-account/framework-integrations/privy/sub-accounts"
+                ]
+              },
+              "base-account/framework-integrations/cdp",
+              "base-account/framework-integrations/rainbowkit",
+              "base-account/framework-integrations/reown",
+              "base-account/framework-integrations/thirdweb"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              {
+                "group": "Account SDK",
+                "pages": [
+                  "base-account/reference/core/createBaseAccount",
+                  "base-account/reference/core/getProvider",
+                  "base-account/reference/spend-permission-utilities/requestSpendPermission",
+                  "base-account/reference/spend-permission-utilities/prepareSpendCallData",
+                  "base-account/reference/spend-permission-utilities/fetchPermissions",
+                  "base-account/reference/spend-permission-utilities/fetchPermission",
+                  "base-account/reference/spend-permission-utilities/getPermissionStatus",
+                  "base-account/reference/spend-permission-utilities/requestRevoke",
+                  "base-account/reference/spend-permission-utilities/prepareRevokeCallData",
+                  "base-account/reference/core/generateKeyPair",
+                  "base-account/reference/core/getKeypair",
+                  "base-account/reference/core/getCryptoKeyAccount",
+                  {
+                    "group": "Base Pay",
+                    "pages": [
+                      "base-account/reference/base-pay/pay",
+                      "base-account/reference/base-pay/getPaymentStatus"
+                    ]
+                  },
+                  {
+                    "group": "Subscriptions",
+                    "pages": [
+                      "base-account/reference/base-pay/subscriptions-overview",
+                      "base-account/reference/base-pay/subscribe",
+                      "base-account/reference/base-pay/getStatus",
+                      "base-account/reference/base-pay/charge",
+                      "base-account/reference/base-pay/revoke",
+                      "base-account/reference/base-pay/getOrCreateSubscriptionOwnerWallet",
+                      "base-account/reference/base-pay/prepareCharge",
+                      "base-account/reference/base-pay/prepareRevoke"
+                    ]
+                  },
+                  {
+                    "group": "Prolink Utilities",
+                    "pages": [
+                      "base-account/reference/prolink-utilities/encodeProlink",
+                      "base-account/reference/prolink-utilities/decodeProlink",
+                      "base-account/reference/prolink-utilities/createProlinkUrl"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Provider",
+                "pages": [
+                  {
+                    "group": "Methods",
+                    "pages": [
+                      "base-account/reference/core/provider-rpc-methods/request-overview",
+                      "base-account/reference/core/provider-rpc-methods/wallet_connect",
+                      "base-account/reference/core/provider-rpc-methods/wallet_sendCalls",
+                      "base-account/reference/core/provider-rpc-methods/wallet_getCallsStatus",
+                      "base-account/reference/core/provider-rpc-methods/wallet_getCapabilities",
+                      "base-account/reference/core/provider-rpc-methods/wallet_addSubAccount",
+                      "base-account/reference/core/provider-rpc-methods/wallet_getSubAccounts",
+                      "base-account/reference/core/provider-rpc-methods/coinbase_fetchPermissions",
+                      "base-account/reference/core/provider-rpc-methods/coinbase_fetchPermission",
+                      "base-account/reference/core/provider-rpc-methods/eth_accounts",
+                      "base-account/reference/core/provider-rpc-methods/eth_requestAccounts",
+                      "base-account/reference/core/provider-rpc-methods/eth_chainId",
+                      "base-account/reference/core/provider-rpc-methods/eth_blockNumber",
+                      "base-account/reference/core/provider-rpc-methods/eth_coinbase",
+                      "base-account/reference/core/provider-rpc-methods/eth_getBalance",
+                      "base-account/reference/core/provider-rpc-methods/eth_getTransactionCount",
+                      "base-account/reference/core/provider-rpc-methods/eth_getTransactionByHash",
+                      "base-account/reference/core/provider-rpc-methods/eth_getTransactionReceipt",
+                      "base-account/reference/core/provider-rpc-methods/eth_getBlockByNumber",
+                      "base-account/reference/core/provider-rpc-methods/eth_getBlockByHash",
+                      "base-account/reference/core/provider-rpc-methods/eth_getBlockTransactionCountByNumber",
+                      "base-account/reference/core/provider-rpc-methods/eth_getBlockTransactionCountByHash",
+                      "base-account/reference/core/provider-rpc-methods/eth_sendTransaction",
+                      "base-account/reference/core/provider-rpc-methods/eth_sendRawTransaction",
+                      "base-account/reference/core/provider-rpc-methods/eth_estimateGas",
+                      "base-account/reference/core/provider-rpc-methods/eth_gasPrice",
+                      "base-account/reference/core/provider-rpc-methods/eth_feeHistory",
+                      "base-account/reference/core/provider-rpc-methods/eth_getCode",
+                      "base-account/reference/core/provider-rpc-methods/eth_getStorageAt",
+                      "base-account/reference/core/provider-rpc-methods/eth_getLogs",
+                      "base-account/reference/core/provider-rpc-methods/eth_getProof",
+                      "base-account/reference/core/provider-rpc-methods/personal_sign",
+                      "base-account/reference/core/provider-rpc-methods/eth_signTypedData_v4",
+                      "base-account/reference/core/provider-rpc-methods/wallet_addEthereumChain",
+                      "base-account/reference/core/provider-rpc-methods/wallet_switchEthereumChain",
+                      "base-account/reference/core/provider-rpc-methods/wallet_watchAsset",
+                      "base-account/reference/core/provider-rpc-methods/eth_getTransactionByBlockHashAndIndex",
+                      "base-account/reference/core/provider-rpc-methods/eth_getTransactionByBlockNumberAndIndex",
+                      "base-account/reference/core/provider-rpc-methods/eth_getUncleCountByBlockHash",
+                      "base-account/reference/core/provider-rpc-methods/eth_getUncleCountByBlockNumber",
+                      "base-account/reference/core/provider-rpc-methods/web3_clientVersion"
+                    ]
+                  },
+                  {
+                    "group": "Capabilities",
+                    "pages": [
+                      "base-account/reference/core/capabilities/overview",
+                      "base-account/reference/core/capabilities/signInWithEthereum",
+                      "base-account/reference/core/capabilities/atomic",
+                      "base-account/reference/core/capabilities/flowControl",
+                      "base-account/reference/core/capabilities/paymasterService",
+                      "base-account/reference/core/capabilities/auxiliaryFunds",
+                      "base-account/reference/core/capabilities/datacallback",
+                      "base-account/reference/core/capabilities/dataSuffix",
+                      "base-account/reference/core/capabilities/gasLimitOverride"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "UI Elements",
+                "pages": [
+                  "base-account/reference/ui-elements/base-pay-button",
+                  "base-account/reference/ui-elements/sign-in-with-base-button",
+                  "base-account/reference/ui-elements/brand-guidelines"
+                ]
+              },
+              {
+                "group": "Onchain Contracts",
+                "pages": [
+                  "base-account/reference/onchain-contracts/spend-permissions",
+                  "base-account/reference/onchain-contracts/smart-wallet",
+                  "base-account/reference/onchain-contracts/basenames"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "More",
+            "pages": [
+              {
+                "group": "Troubleshooting",
+                "pages": [
+                  "base-account/more/troubleshooting/usage-details/popups",
+                  "base-account/more/troubleshooting/usage-details/gas-usage",
+                  "base-account/more/troubleshooting/usage-details/unsupported-calls",
+                  "base-account/more/troubleshooting/usage-details/simulations",
+                  "base-account/more/troubleshooting/usage-details/wallet-library-support"
+                ]
+              },
+              "base-account/more/base-gasless-campaign",
+              "base-account/more/telemetry",
+              "base-account/guides/migration-guide"
+            ]
+          },
+          {
+            "group": "Basenames",
+            "pages": [
+              "base-account/basenames/basenames-faq",
+              "base-account/basenames/basename-transfer"
+            ]
+          },
+          {
+            "group": "Contribute",
+            "pages": [
+              "base-account/contribute/contribute-to-base-account-docs",
+              "base-account/contribute/security-and-bug-bounty"
+            ]
+          }
+        ],
+        "global": {
+          "anchors": [
+            {
+              "anchor": "GitHub",
+              "href": "https://github.com/base/account-sdk",
+              "icon": "github"
+            },
+            {
+              "anchor": "Support",
+              "href": "https://discord.com/invite/buildonbase",
+              "icon": "discord"
+            }
+          ]
+        }
+      },
+      {
+        "tab": "AI Agents",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "ai-agents/index"
+            ]
+          },
+          {
+            "group": "Quickstart",
+            "pages": [
+              "ai-agents/quickstart/payments",
+              "ai-agents/quickstart/trading"
+            ]
+          },
+          {
+            "group": "Setup",
+            "pages": [
+              "ai-agents/setup/wallet-setup",
+              "ai-agents/setup/agent-builder-codes",
+              "ai-agents/setup/agent-registration"
+            ]
+          },
+          {
+            "group": "Payments",
+            "pages": [
+              "ai-agents/payments/pay-for-services-with-x402",
+              "ai-agents/payments/accepting-payments"
+            ]
+          },
+          {
+            "group": "Trading",
+            "pages": [
+              "ai-agents/trading/data-fetching",
+              "ai-agents/trading/trade-execution"
+            ]
+          },
+          {
+            "group": "Skills",
+            "pages": [
+              "ai-agents/skills/index",
+              {
+                "group": "Wallets",
+                "pages": [
+                  "ai-agents/skills/wallets/bankr",
+                  "ai-agents/skills/wallets/cdp-agentic-wallet",
+                  "ai-agents/skills/wallets/sponge-wallet"
+                ]
+              },
+              {
+                "group": "Payments",
+                "pages": [
+                  "ai-agents/skills/payments/cdp-payment-skills",
+                  "ai-agents/skills/payments/sponge-x402"
+                ]
+              },
+              {
+                "group": "Trading",
+                "pages": [
+                  "ai-agents/skills/trading/coingecko",
+                  "ai-agents/skills/trading/alchemy-agentic-gateway",
+                  "ai-agents/skills/trading/swap-execution"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Apps",
+        "groups": [
+          {
+            "group": "Quickstart",
+            "pages": [
+              "apps/quickstart/migrate-to-standard-web-app",
+              "get-started/build-app"
+            ]
+          },
+          {
+            "group": "Growth",
+            "pages": [
+              "apps/growth/rewards"
+            ]
+          },
+          {
+            "group": "Notifications",
+            "pages": [
+              "apps/technical-guides/base-notifications"
+            ]
+          },
+          {
+            "group": "Builder Codes",
+            "pages": [
+              "apps/builder-codes/builder-codes",
+              "apps/builder-codes/app-developers",
+              "apps/builder-codes/wallet-developers",
+              "apps/builder-codes/agent-developers"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "OnchainKit",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "onchainkit/migrate-from-onchainkit"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "시작하기 (한국어)",
+        "groups": [
+          {
+            "group": "소개",
+            "pages": [
+              "get-started-ko/base"
+            ]
+          },
+          {
+            "group": "퀵스타트",
+            "pages": [
+              "get-started-ko/resources-for-ai-agents",
+              "get-started-ko/build-app",
+              "get-started-ko/launch-token",
+              "get-started-ko/deploy-smart-contracts",
+              "get-started-ko/learning-resources"
+            ]
+          },
+          {
+            "group": "빌더 지원",
+            "pages": [
+              "get-started-ko/get-funded",
+              "get-started-ko/base-services-hub",
+              "get-started-ko/base-mentorship-program",
+              "get-started-ko/country-leads-and-ambassadors"
+            ]
+          },
+          {
+            "group": "AI 빌드",
+            "pages": [
+              "get-started-ko/docs-mcp",
+              "get-started-ko/docs-llms",
+              "get-started-ko/prompt-library"
+            ]
+          },
+          {
+            "group": "개발자 도구",
+            "pages": [
+              "get-started-ko/block-explorers",
+              "get-started-ko/data-indexers"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Base Chain (한국어)",
+        "groups": [
+          {
+            "group": "퀵스타트",
+            "pages": [
+              "base-chain-ko/quickstart/why-base",
+              "base-chain-ko/quickstart/deploy-on-base",
+              "base-chain-ko/quickstart/connecting-to-base",
+              "base-chain-ko/quickstart/base-solana-bridge"
+            ]
+          },
+          {
+            "group": "네트워크 정보",
+            "pages": [
+              "base-chain-ko/network-information/network-fees",
+              "base-chain-ko/network-information/transaction-finality",
+              "base-chain-ko/network-information/diffs-ethereum-base",
+              "base-chain-ko/network-information/base-contracts",
+              "base-chain-ko/network-information/ecosystem-contracts",
+              "base-chain-ko/network-information/bridges",
+              "base-chain-ko/network-information/network-faucets",
+              "base-chain-ko/network-information/block-building",
+              "base-chain-ko/network-information/configuration-changelog",
+              "base-chain-ko/network-information/troubleshooting-transactions"
+            ]
+          },
+          {
+            "group": "플래시블록",
+            "pages": [
+              "base-chain-ko/flashblocks/overview",
+              "base-chain-ko/flashblocks/architecture",
+              "base-chain-ko/flashblocks/app-integration",
+              "base-chain-ko/flashblocks/faq"
+            ]
+          },
+          {
+            "group": "노드 운영",
+            "pages": [
+              "base-chain-ko/node-operators/run-a-base-node",
+              "base-chain-ko/node-operators/base-v1-upgrade",
+              "base-chain-ko/node-operators/node-providers",
+              "base-chain-ko/node-operators/performance-tuning",
+              "base-chain-ko/node-operators/snapshots",
+              "base-chain-ko/node-operators/troubleshooting"
+            ]
+          },
+          {
+            "group": "보안",
+            "pages": [
+              "base-chain-ko/security/bug-bounty",
+              "base-chain-ko/security/report-vulnerability",
+              "base-chain-ko/security/security-council",
+              "base-chain-ko/security/avoid-malicious-flags"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Base Account (한국어)",
+        "groups": [
+          {
+            "group": "소개",
+            "pages": [
+              "base-account-ko/overview/what-is-base-account"
+            ]
+          },
+          {
+            "group": "퀵스타트",
+            "pages": [
+              "base-account-ko/quickstart/web",
+              "base-account-ko/quickstart/web-react",
+              "base-account-ko/quickstart/mobile-integration",
+              "base-account-ko/quickstart/ai-tools-available-for-devs"
+            ]
+          },
+          {
+            "group": "가이드",
+            "pages": [
+              "base-account-ko/guides/authenticate-users",
+              "base-account-ko/guides/accept-payments",
+              "base-account-ko/guides/accept-recurring-payments",
+              "base-account-ko/guides/verify-social-accounts",
+              "base-account-ko/guides/sign-and-verify-typed-data",
+              "base-account-ko/guides/migration-guide",
+              {
+                "group": "팁",
+                "pages": [
+                  "base-account-ko/guides/tips/inspect-txn-simulation",
+                  "base-account-ko/guides/tips/popup-tips"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "프레임워크 통합",
+            "pages": [
+              "base-account-ko/framework-integrations/cdp",
+              {
+                "group": "Privy",
+                "pages": [
+                  "base-account-ko/framework-integrations/privy/setup",
+                  "base-account-ko/framework-integrations/privy/authentication",
+                  "base-account-ko/framework-integrations/privy/wallet-actions",
+                  "base-account-ko/framework-integrations/privy/sub-accounts",
+                  "base-account-ko/framework-integrations/privy/spend-permissions"
+                ]
+              },
+              {
+                "group": "Wagmi",
+                "pages": [
+                  "base-account-ko/framework-integrations/wagmi/setup",
+                  "base-account-ko/framework-integrations/wagmi/batch-transactions",
+                  "base-account-ko/framework-integrations/wagmi/basenames",
+                  "base-account-ko/framework-integrations/wagmi/other-use-cases",
+                  "base-account-ko/framework-integrations/wagmi/base-pay",
+                  "base-account-ko/framework-integrations/wagmi/sign-in-with-base",
+                  "base-account-ko/framework-integrations/wagmi/sub-accounts"
+                ]
+              },
+              "base-account-ko/framework-integrations/rainbowkit",
+              "base-account-ko/framework-integrations/reown",
+              "base-account-ko/framework-integrations/thirdweb"
+            ]
+          },
+          {
+            "group": "UX 개선",
+            "pages": [
+              "base-account-ko/improve-ux/batch-transactions",
+              "base-account-ko/improve-ux/spend-permissions",
+              "base-account-ko/improve-ux/sub-accounts",
+              {
+                "group": "가스 스폰서",
+                "pages": [
+                  "base-account-ko/improve-ux/sponsor-gas/paymasters",
+                  "base-account-ko/improve-ux/sponsor-gas/erc20-paymasters"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "기타",
+            "pages": [
+              "base-account-ko/more/base-gasless-campaign",
+              "base-account-ko/more/telemetry",
+              {
+                "group": "문제 해결",
+                "pages": [
+                  "base-account-ko/more/troubleshooting/usage-details/gas-usage",
+                  "base-account-ko/more/troubleshooting/usage-details/popups",
+                  "base-account-ko/more/troubleshooting/usage-details/simulations",
+                  "base-account-ko/more/troubleshooting/usage-details/unsupported-calls",
+                  "base-account-ko/more/troubleshooting/usage-details/wallet-library-support"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "베이스네임",
+            "pages": [
+              "base-account-ko/basenames/basenames-faq",
+              "base-account-ko/basenames/basename-transfer"
+            ]
+          },
+          {
+            "group": "기여하기",
+            "pages": [
+              "base-account-ko/contribute/contribute-to-base-account-docs",
+              "base-account-ko/contribute/security-and-bug-bounty"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "AI 에이전트 (한국어)",
+        "groups": [
+          {
+            "group": "개요",
+            "pages": [
+              "ai-agents-ko/index"
+            ]
+          },
+          {
+            "group": "퀵스타트",
+            "pages": [
+              "ai-agents-ko/quickstart/payments",
+              "ai-agents-ko/quickstart/trading"
+            ]
+          },
+          {
+            "group": "설정",
+            "pages": [
+              "ai-agents-ko/setup/wallet-setup",
+              "ai-agents-ko/setup/agent-builder-codes",
+              "ai-agents-ko/setup/agent-registration"
+            ]
+          },
+          {
+            "group": "결제",
+            "pages": [
+              "ai-agents-ko/payments/accepting-payments",
+              "ai-agents-ko/payments/pay-for-services-with-x402"
+            ]
+          },
+          {
+            "group": "트레이딩",
+            "pages": [
+              "ai-agents-ko/trading/data-fetching",
+              "ai-agents-ko/trading/trade-execution"
+            ]
+          },
+          {
+            "group": "스킬",
+            "pages": [
+              "ai-agents-ko/skills/index",
+              {
+                "group": "지갑",
+                "pages": [
+                  "ai-agents-ko/skills/wallets/bankr",
+                  "ai-agents-ko/skills/wallets/cdp-agentic-wallet",
+                  "ai-agents-ko/skills/wallets/sponge-wallet"
+                ]
+              },
+              {
+                "group": "결제",
+                "pages": [
+                  "ai-agents-ko/skills/payments/cdp-payment-skills",
+                  "ai-agents-ko/skills/payments/sponge-x402"
+                ]
+              },
+              {
+                "group": "트레이딩",
+                "pages": [
+                  "ai-agents-ko/skills/trading/coingecko",
+                  "ai-agents-ko/skills/trading/alchemy-agentic-gateway",
+                  "ai-agents-ko/skills/trading/swap-execution"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "가이드",
+            "pages": [
+              "ai-agents-ko/guides/openclaw-setup"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "앱 (한국어)",
+        "groups": [
+          {
+            "group": "퀵스타트",
+            "pages": [
+              "apps-ko/quickstart/migrate-to-standard-web-app"
+            ]
+          },
+          {
+            "group": "성장",
+            "pages": [
+              "apps-ko/growth/rewards"
+            ]
+          },
+          {
+            "group": "알림",
+            "pages": [
+              "apps-ko/technical-guides/base-notifications"
+            ]
+          },
+          {
+            "group": "빌더 코드",
+            "pages": [
+              "apps-ko/builder-codes/builder-codes",
+              "apps-ko/builder-codes/app-developers",
+              "apps-ko/builder-codes/wallet-developers",
+              "apps-ko/builder-codes/agent-developers"
+            ]
+          },
+          {
+            "group": "리소스",
+            "pages": [
+              "apps-ko/resources/design-resources",
+              "apps-ko/resources/templates"
+            ]
+          }
+        ]
+      },
       {
         "tab": "Based Builder 가이드",
         "groups": [
@@ -46,33 +952,6 @@
             ]
           }
         ]
-      },
-      {
-        "tab": "AI 에이전트",
-        "groups": [
-          {
-            "group": "소개",
-            "pages": [
-              "ai-agents-ko/index"
-            ]
-          },
-          {
-            "group": "핵심 개념",
-            "pages": [
-              "ai-agents-ko/core-concepts/agent-frameworks",
-              "ai-agents-ko/core-concepts/wallets",
-              "ai-agents-ko/core-concepts/payments-and-transactions",
-              "ai-agents-ko/core-concepts/identity-verification-auth",
-              "ai-agents-ko/core-concepts/agent-apps"
-            ]
-          },
-          {
-            "group": "가이드",
-            "pages": [
-              "ai-agents-ko/guides/openclaw-setup"
-            ]
-          }
-        ]
       }
     ]
   },
@@ -83,13 +962,24 @@
   "navbar": {
     "links": [
       {
+        "label": "GitHub",
+        "href": "https://github.com/base",
+        "icon": "github"
+      },
+      {
+        "label": "Support",
+        "href": "https://discord.com/invite/buildonbase",
+        "icon": "discord"
+      },
+      {
         "label": "대한베이스 GitHub",
         "href": "https://github.com/Daehan-Base",
         "icon": "github"
       },
       {
-        "label": "대한베이스 개발자 텔레그램",
-        "href": "https://t.me/daehan_base_devs"
+        "label": "대한베이스 텔레그램",
+        "href": "https://t.me/daehan_base_devs",
+        "icon": "message"
       }
     ],
     "primary": {
@@ -101,7 +991,9 @@
   "footer": {
     "socials": {
       "x": "https://x.com/base",
-      "github": "https://github.com/Daehan-Base"
+      "github": "https://github.com/base",
+      "reddit": "https://www.reddit.com/r/BASE/",
+      "linkedin": "https://linkedin.com/company/coinbase"
     },
     "links": [
       {
@@ -133,24 +1025,932 @@
   },
   "redirects": [
     {
-      "source": "/base-chain/builder-codes/builder-codes-faq",
-      "destination": "/base-chain/builder-codes/builder-codes"
+      "source": "/base-chain/reference/json-rpc-api",
+      "destination": "/base-chain/api-reference/rpc-overview"
+    },
+    {
+      "source": "/base-chain/reference/rpc-overview",
+      "destination": "/base-chain/api-reference/rpc-overview"
+    },
+    {
+      "source": "/base-chain/reference/flashblocks-stream",
+      "destination": "/base-chain/api-reference/flashblocks-api/flashblocks-api-overview"
+    },
+    {
+      "source": "/base-chain/reference/rpc-methods/:method",
+      "destination": "/base-chain/api-reference/ethereum-json-rpc-api/:method"
+    },
+    {
+      "source": "/base-chain/flashblocks/api-reference",
+      "destination": "/base-chain/api-reference/flashblocks-api/flashblocks-api-overview"
+    },
+    {
+      "source": "/base-chain/flashblocks/api-reference#endpoints",
+      "destination": "/base-chain/api-reference/rpc-overview#endpoints"
+    },
+    {
+      "source": "/ai-agents/reference/contracts",
+      "destination": "/ai-agents/index"
+    },
+    {
+      "source": "/ai-agents/frameworks/eliza",
+      "destination": "/ai-agents/skills/index"
+    },
+    {
+      "source": "/ai-agents/frameworks/langchain",
+      "destination": "/ai-agents/skills/index"
+    },
+    {
+      "source": "/ai-agents/frameworks/vercel-ai-sdk",
+      "destination": "/ai-agents/skills/index"
+    },
+    {
+      "source": "/ai-agents/frameworks/agentkit",
+      "destination": "/ai-agents/skills/index"
+    },
+    {
+      "source": "/get-started/migrate-from-onchainkit",
+      "destination": "/onchainkit/migrate-from-onchainkit"
+    },
+    {
+      "source": "/mini-apps/core-concepts/*",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/mini-apps/resources/*",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/mini-apps/featured-guidelines/*",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/mini-apps/troubleshooting/*",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/mini-apps/introduction/*",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/mini-apps/growth/optimize-onboarding",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/mini-apps/technical-guides/dynamic-embeds",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/getting-started",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/getting-started/overview",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/getting-started/quickstart-guide",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/getting-started/manual-installation",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/getting-started/troubleshooting",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/installation/nextjs",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/installation/vite",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/installation/remix",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/installation/astro",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/config/onchainkit-provider",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/config/supplemental-providers",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/config/is-base",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/config/is-ethereum",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/config/types",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/configuration/onchainkit-provider",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/configuration/wagmi-viem-integration",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/ai-agents/guides/agent-builder-codes",
+      "destination": "/ai-agents/setup/agent-builder-codes"
+    },
+    {
+      "source": "/onchainkit/latest/configuration/themes",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/telemetry",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/base-account/basenames/basenames-wagmi-tutorial",
+      "destination": "/base-account/framework-integrations/wagmi/basenames"
+    },
+    {
+      "source": "/onchainkit/guides/troubleshooting",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/lifecycle-status",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/tailwind",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/themes",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/use-basename-in-onchain-app",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/using-ai-powered-ides",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/ai-prompting-guide",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/contribution",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/guides/reporting-bug",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/guides/ai-prompting-guide",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/guides/contributing",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/templates/onchain-nft-app",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/templates/onchain-commerce-app",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/templates/onchain-social-profile",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/welcome",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/quickstart-guide",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/quickstart-headless",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/erc20-paymaster",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/gasless-transactions-with-paymaster",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/security",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/troubleshooting",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/errors",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/paymaster/how-to-contribute",
+      "destination": "/get-started/build-app"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/overview",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/provider-and-initialization",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useMiniKit",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useOpenUrl",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useClose",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/usePrimaryButton",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useViewProfile",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useComposeCast",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useViewCast",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useAuthenticate",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useAddFrame",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/latest/components/minikit/hooks/useNotification",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/onchainkit/identity/identity",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/address",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/avatar",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/badge",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/identity-card",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/name",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/socials",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/get-address",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/get-attestations",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/get-avatar",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/get-avatars",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/get-name",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/get-names",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/use-address",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/use-avatar",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/use-avatars",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/use-name",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/use-names",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/identity/types",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/components/identity/identity",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/components/identity/address",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/components/identity/avatar",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/components/identity/badge",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/components/identity/identity-card",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/components/identity/name",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/components/identity/socials",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/identity/get-address",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/identity/get-attestations",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/identity/get-avatar",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/identity/get-avatars",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/identity/get-name",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/identity/get-names",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/identity/use-address",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/identity/use-avatar",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/identity/use-avatars",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/identity/use-name",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/identity/use-names",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/onchainkit/checkout/checkout",
+      "destination": "/apps/technical-guides/accept-payments"
+    },
+    {
+      "source": "/onchainkit/checkout/types",
+      "destination": "/apps/technical-guides/accept-payments"
+    },
+    {
+      "source": "/onchainkit/latest/components/checkout/checkout",
+      "destination": "/apps/technical-guides/accept-payments"
+    },
+    {
+      "source": "/onchainkit/wallet/wallet",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/wallet-dropdown-basename",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/wallet-dropdown-disconnect",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/wallet-dropdown-fund-link",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/wallet-dropdown-link",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/wallet-island",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/wallet-modal",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/is-valid-aa-entrypoint",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/is-wallet-a-coinbase-smart-wallet",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/wallet/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/wallet/wallet",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/wallet/wallet-dropdown-basename",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/wallet/wallet-dropdown-disconnect",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/wallet/wallet-dropdown-fund-link",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/wallet/wallet-dropdown-link",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/wallet/wallet-island",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/wallet/wallet-modal",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/wallet/is-valid-aa-entrypoint",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/wallet/is-wallet-a-coinbase-smart-wallet",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/connected/connected",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/transaction/transaction",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/transaction/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/transaction/transaction",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/swap/swap",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/swap/swap-settings",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/swap/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/swap/swap",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/swap/swap-settings",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/buy/buy",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/buy/buy",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/fund-button",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/fund-card",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/get-onramp-buy-url",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/fetch-onramp-config",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/fetch-onramp-quote",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/fetch-onramp-options",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/fetch-onramp-transaction-status",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/setup-onramp-event-listeners",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/fund/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/fund/fund-button",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/fund/fund-card",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/fund/get-onramp-buy-url",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/fund/fetch-onramp-config",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/fund/fetch-onramp-quote",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/fund/fetch-onramp-options",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/fund/fetch-onramp-transaction-status",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/fund/setup-onramp-event-listeners",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/earn/earn",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/earn/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/earn/earn",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/earn/build-deposit-to-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/earn/build-withdraw-from-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/earn/use-earn-context",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/earn/use-build-deposit-to-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/earn/use-build-withdraw-from-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/earn/use-morpho-vault",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/build-deposit-to-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/build-withdraw-from-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/hooks/use-build-deposit-to-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/hooks/use-build-withdraw-from-morpho-tx",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/hooks/use-earn-context",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/mint/nft-card",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/mint/nft-mint-card",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/mint/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/mint/nft-card",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/mint/nft-mint-card",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/mint/use-token-details",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/hooks/mint/use-mint-details",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/get-mint-details",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/build-mint-transaction",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/hooks/use-mint-details",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/hooks/use-token-details",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/token/token-chip",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/token/token-image",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/token/token-row",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/token/token-search",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/token/token-select-dropdown",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/token/format-amount",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/token/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/token/token-chip",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/token/token-image",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/token/token-row",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/token/token-search",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/token/token-select-dropdown",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/utilities/token/format-amount",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/signature/signature",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/signature/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/latest/components/signature/signature",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/get-token-details",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/build-swap-transaction",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/get-swap-quote",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/get-tokens",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/get-portfolios",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/onchainkit/api/types",
+      "destination": "/get-started/migrate-from-onchainkit"
+    },
+    {
+      "source": "/base-chain/tools/base-products",
+      "destination": "/get-started/base"
+    },
+    {
+      "source": "/base-chain/tools/onchain-registry-api",
+      "destination": "/base-chain/network-information/base-contracts"
+    },
+    {
+      "source": "/base-chain/tools/oracles",
+      "destination": "/base-chain/network-information/base-contracts"
+    },
+    {
+      "source": "/base-chain/tools/onboarding",
+      "destination": "/get-started/base"
+    },
+    {
+      "source": "/base-chain/tools/cross-chain",
+      "destination": "/base-chain/network-information/bridges"
+    },
+    {
+      "source": "/base-chain/tools/account-abstraction",
+      "destination": "/base-account/overview/what-is-base-account"
+    },
+    {
+      "source": "/base-chain/tools/onramps",
+      "destination": "/get-started/base"
+    },
+    {
+      "source": "/base-chain/tools/tokens-in-wallet",
+      "destination": "/get-started/base"
+    },
+    {
+      "source": "/base-chain/tools/block-explorers",
+      "destination": "/get-started/block-explorers"
+    },
+    {
+      "source": "/base-chain/tools/data-indexers",
+      "destination": "/get-started/data-indexers"
+    },
+    {
+      "source": "/base-chain/tools/network-faucets",
+      "destination": "/base-chain/network-information/network-faucets"
+    },
+    {
+      "source": "/base-chain/tools/node-providers",
+      "destination": "/base-chain/node-operators/node-providers"
+    },
+    {
+      "source": "/base-chain/flashblocks/node-providers",
+      "destination": "/base-chain/node-operators/run-a-base-node"
+    },
+    {
+      "source": "/base-chain/flashblocks/run-a-flashblocks-node",
+      "destination": "/base-chain/node-operators/run-a-base-node"
+    },
+    {
+      "source": "/base-chain/flashblocks/websocket-reference",
+      "destination": "/base-chain/api-reference/flashblocks-api/flashblocks-api-overview"
+    },
+    {
+      "source": "/basenames/basenames-onchainkit-tutorial",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/identity/basenames/basenames-onchainkit-tutorial",
+      "destination": "/base-account/basenames/basenames-wagmi-tutorial"
+    },
+    {
+      "source": "/base-chain/quickstart/bridge-token",
+      "destination": "/base-chain/network-information/bridges"
+    },
+    {
+      "source": "/apps/builder-codes/builder-codes-faq",
+      "destination": "/apps/builder-codes/builder-codes"
     },
     {
       "source": "/base-chain/quickstart/builder-codes",
-      "destination": "/base-chain/builder-codes/builder-codes"
+      "destination": "/apps/builder-codes/builder-codes"
     },
     {
-      "source": "/base-chain/builder-codes/builder-codes-app-developers",
-      "destination": "/base-chain/builder-codes/app-developers"
+      "source": "/apps/builder-codes/builder-codes-app-developers",
+      "destination": "/apps/builder-codes/app-developers"
     },
     {
-      "source": "/base-chain/builder-codes/builder-codes-wallet-developers",
-      "destination": "/base-chain/builder-codes/wallet-developers"
+      "source": "/apps/builder-codes/builder-codes-wallet-developers",
+      "destination": "/apps/builder-codes/wallet-developers"
     },
     {
-      "source": "/base-chain/builder-codes/builder-codes-bridge-developers",
-      "destination": "/base-chain/builder-codes/bridge-developers"
+      "source": "/apps/builder-codes/builder-codes-bridge-developers",
+      "destination": "/apps/builder-codes/builder-codes"
+    },
+    {
+      "source": "/apps/builder-codes/bridge-developers",
+      "destination": "/apps/builder-codes/builder-codes"
     },
     {
       "source": "/get-started/ai-prompting",
@@ -166,55 +1966,55 @@
     },
     {
       "source": "/base-app/agents/chat-agents",
-      "destination": "/mini-apps/technical-guides/building-chat-agents"
+      "destination": "/apps/technical-guides/building-chat-agents"
     },
     {
       "source": "/base-app/agents/getting-started",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#getting-started"
+      "destination": "/apps/technical-guides/building-chat-agents#getting-started"
     },
     {
       "source": "/base-app/agents/building-quality-agents",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#best-practices"
+      "destination": "/apps/technical-guides/building-chat-agents#best-practices"
     },
     {
       "source": "/base-app/agents/getting-featured",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#best-practices"
+      "destination": "/apps/technical-guides/building-chat-agents#best-practices"
     },
     {
       "source": "/base-app/agents/quick-actions",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#quick-actions"
+      "destination": "/apps/technical-guides/building-chat-agents#quick-actions"
     },
     {
       "source": "/base-app/agents/transaction-trays",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#transaction-trays"
+      "destination": "/apps/technical-guides/building-chat-agents#transaction-trays"
     },
     {
       "source": "/base-app/agents/deeplinks",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#deeplinks"
+      "destination": "/apps/technical-guides/building-chat-agents#deeplinks"
     },
     {
       "source": "/base-app/agents/x402-agents",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#payment-agents-x402"
+      "destination": "/apps/technical-guides/building-chat-agents#payment-agents-x402"
     },
     {
       "source": "/base-app/agents/mini-apps-and-agents",
-      "destination": "/mini-apps/technical-guides/building-chat-agents#mini-app-integration"
+      "destination": "/apps/technical-guides/building-chat-agents#app-integration"
     },
     {
       "source": "/mini-apps/technical-guides/search-discovery",
-      "destination": "/mini-apps/troubleshooting/how-search-works"
+      "destination": "/apps/troubleshooting/how-search-works"
     },
     {
       "source": "/mini-apps/overview",
-      "destination": "/mini-apps/quickstart/create-new-miniapp"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/mini-apps/features/wallet",
-      "destination": "/mini-apps/core-concepts/base-account"
+      "destination": "/apps/core-concepts/base-account"
     },
     {
       "source": "/mini-apps/growth/data-driven-growth",
-      "destination": "/mini-apps/technical-guides/data-driven-growth"
+      "destination": "https://base.dev"
     },
     {
       "source": "/mini-apps/technical-guides/data-driven-growth",
@@ -222,43 +2022,43 @@
     },
     {
       "source": "/mini-apps/features/links",
-      "destination": "/mini-apps/technical-guides/links"
+      "destination": "/apps/core-concepts/navigation"
     },
     {
       "source": "/mini-apps/technical-guides/links",
-      "destination": "/mini-apps/core-concepts/navigation"
+      "destination": "/apps/core-concepts/navigation"
     },
     {
       "source": "/mini-apps/features/search-and-discovery",
-      "destination": "/mini-apps/troubleshooting/how-search-works"
+      "destination": "/apps/troubleshooting/how-search-works"
     },
     {
       "source": "/mini-apps/features/sharing-and-social-graph",
-      "destination": "/mini-apps/technical-guides/sharing-and-social-graph"
+      "destination": "/apps/technical-guides/sharing-and-social-graph"
     },
     {
       "source": "/mini-apps/features/sign-manifest",
-      "destination": "/mini-apps/technical-guides/sign-manifest"
+      "destination": "/apps/technical-guides/sign-manifest"
     },
     {
       "source": "/mini-apps/features/manifest",
-      "destination": "/mini-apps/core-concepts/manifest"
+      "destination": "/apps/core-concepts/manifest"
     },
     {
       "source": "/mini-apps/features/authentication",
-      "destination": "/mini-apps/core-concepts/authentication"
+      "destination": "/apps/core-concepts/authentication"
     },
     {
       "source": "/mini-apps/features/context",
-      "destination": "/mini-apps/core-concepts/context"
+      "destination": "/apps/core-concepts/context"
     },
     {
       "source": "/mini-apps/features/notifications",
-      "destination": "/mini-apps/core-concepts/notifications"
+      "destination": "/apps/core-concepts/notifications"
     },
     {
       "source": "/mini-apps/features/embeds-and-previews",
-      "destination": "/mini-apps/core-concepts/embeds-and-previews"
+      "destination": "/apps/core-concepts/embeds-and-previews"
     },
     {
       "source": "/privacy-policy-2025",
@@ -430,11 +2230,11 @@
     },
     {
       "source": "/chain/block-explorers",
-      "destination": "/base-chain/tools/block-explorers"
+      "destination": "/get-started/block-explorers"
     },
     {
       "source": "/chain/bridge-an-l1-token-to-base",
-      "destination": "/base-chain/quickstart/bridge-token"
+      "destination": "/base-chain/network-information/bridges"
     },
     {
       "source": "/chain/bridges-mainnet",
@@ -458,7 +2258,7 @@
     },
     {
       "source": "/chain/data-indexers",
-      "destination": "/base-chain/tools/data-indexers"
+      "destination": "/get-started/data-indexers"
     },
     {
       "source": "/chain/decentralizing-base-with-optimism",
@@ -478,19 +2278,23 @@
     },
     {
       "source": "/chain/flashblocks",
-      "destination": "/base-chain/flashblocks/apps"
+      "destination": "/base-chain/flashblocks/app-integration"
     },
     {
       "source": "/chain/flashblocks/apps",
-      "destination": "/base-chain/flashblocks/apps"
+      "destination": "/base-chain/flashblocks/app-integration"
+    },
+    {
+      "source": "/base-chain/flashblocks/apps",
+      "destination": "/base-chain/flashblocks/app-integration"
     },
     {
       "source": "/chain/flashblocks/node-providers",
-      "destination": "/base-chain/flashblocks/node-providers"
+      "destination": "/base-chain/node-operators/run-a-base-node"
     },
     {
       "source": "/chain/network-faucets",
-      "destination": "/base-chain/tools/network-faucets"
+      "destination": "/base-chain/network-information/network-faucets"
     },
     {
       "source": "/chain/network-information",
@@ -502,7 +2306,7 @@
     },
     {
       "source": "/chain/node-providers",
-      "destination": "/base-chain/tools/node-providers"
+      "destination": "/base-chain/node-operators/node-providers"
     },
     {
       "source": "/chain/node-snapshots",
@@ -566,27 +2370,27 @@
     },
     {
       "source": "/cookbook/growth/cast-actions",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/growth/deploy-to-vercel",
-      "destination": "/base-app/build-with-minikit/quickstart#deploying-to-vercel"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/growth/email-campaigns",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/growth/gating-and-redirects",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/growth/hyperframes",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/growth/retaining-users",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/payments/build-ecommerce-app",
@@ -594,23 +2398,23 @@
     },
     {
       "source": "/cookbook/payments/transaction-guide",
-      "destination": "/cookbook/defi-your-app"
+      "destination": "/onchainkit/swap/swap"
     },
     {
       "source": "/cookbook/social/convert-farcaster-frame",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/social/farcaster-nft-minting-guide",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/social/farcaster-no-code-nft-minting",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/cast-actions",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/commerce/build-an-ecommerce-app",
@@ -618,39 +2422,39 @@
     },
     {
       "source": "/cookbook/use-case-guides/create-email-campaigns",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/creator/convert-farcaster-frame-to-open-frame",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/deploy-to-vercel",
-      "destination": "/base-app/build-with-minikit/quickstart#deploying-to-vercel"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/gating-and-redirects",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/hyperframes",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/nft-minting",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/no-code-minting",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/retaining-users",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/cookbook/use-case-guides/transactions",
-      "destination": "/cookbook/defi-your-app"
+      "destination": "/onchainkit/swap/swap"
     },
     {
       "source": "/docs",
@@ -666,7 +2470,7 @@
     },
     {
       "source": "/docs/tools/network-faucets",
-      "destination": "/base-chain/tools/network-faucets"
+      "destination": "/base-chain/network-information/network-faucets"
     },
     {
       "source": "/feedback",
@@ -942,7 +2746,11 @@
     },
     {
       "source": "/smart-wallet/guides/magic-spend",
-      "destination": "/base-account/improve-ux/magic-spend"
+      "destination": "/base-account/reference/core/capabilities/auxiliaryFunds"
+    },
+    {
+      "source": "/base-account/improve-ux/magic-spend",
+      "destination": "/base-account/reference/core/capabilities/auxiliaryFunds"
     },
     {
       "source": "/smart-wallet/guides/batch-transactions",
@@ -1018,51 +2826,51 @@
     },
     {
       "source": "/tools/network-faucets",
-      "destination": "/base-chain/tools/network-faucets"
+      "destination": "/base-chain/network-information/network-faucets"
     },
     {
       "source": "/tutorials/deploy-with-foundry",
-      "destination": "/cookbook/smart-contract-development/foundry/deploy-with-foundry"
+      "destination": "/base-chain/quickstart/deploy-on-base"
     },
     {
       "source": "/tutorials/deploy-with-remix",
-      "destination": "/cookbook/smart-contract-development/remix/deploy-with-remix"
+      "destination": "/base-chain/quickstart/deploy-on-base"
     },
     {
       "source": "/use-cases/accept-crypto-payments",
-      "destination": "/cookbook/accept-crypto-payments"
+      "destination": "/onchainkit/checkout/checkout"
     },
     {
       "source": "/use-cases/ai-instructions/eliza",
-      "destination": "/cookbook/launch-ai-agents"
+      "destination": "/ai-agents/index"
     },
     {
       "source": "/use-cases/ai-instructions/langchain-local",
-      "destination": "/cookbook/launch-ai-agents"
+      "destination": "/ai-agents/index"
     },
     {
       "source": "/use-cases/ai-instructions/langchain-replit",
-      "destination": "/cookbook/launch-ai-agents"
+      "destination": "/ai-agents/index"
     },
     {
       "source": "/use-cases/decentralize-social-app",
-      "destination": "/cookbook/onchain-social"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/use-cases/defi-your-app",
-      "destination": "/cookbook/defi-your-app"
+      "destination": "/onchainkit/swap/swap"
     },
     {
       "source": "/use-cases/go-gasless",
-      "destination": "/cookbook/go-gasless"
+      "destination": "/base-account/improve-ux/sponsor-gas/paymasters"
     },
     {
       "source": "/use-cases/launch-ai-agents",
-      "destination": "/cookbook/launch-ai-agents"
+      "destination": "/ai-agents/index"
     },
     {
       "source": "/use-cases/onboard-any-user",
-      "destination": "/cookbook/onboard-any-user"
+      "destination": "/onchainkit/latest/components/wallet/wallet-modal"
     },
     {
       "source": "/wallet-app/beta-faq",
@@ -1074,7 +2882,7 @@
     },
     {
       "source": "/wallet-app/mini-apps",
-      "destination": "/base-app/introduction/mini-apps"
+      "destination": "/get-started/build-app"
     },
     {
       "source": "/wallet-app/chat-agents",
@@ -1094,11 +2902,11 @@
     },
     {
       "source": "/base-app/introduction/what-are-mini-apps",
-      "destination": "/mini-apps/overview"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/base-app/introduction/why-mini-apps",
-      "destination": "/mini-apps/overview"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/base-app/miniapps/overview",
@@ -1110,115 +2918,119 @@
     },
     {
       "source": "/base-app/miniapps/existing-app-integration",
-      "destination": "/mini-apps/quickstart/migrate-existing-apps"
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
     },
     {
       "source": "/base-app/build-with-minikit/existing-app-integration",
-      "destination": "/mini-apps/quickstart/migrate-existing-apps"
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
     },
     {
       "source": "/base-app/miniapps/quickstart",
-      "destination": "/mini-apps/quickstart/create-new-miniapp"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/base-app/build-with-minikit/quickstart",
-      "destination": "/mini-apps/quickstart/create-new-miniapp"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/mini-apps/quickstart/existing-apps/:slug*",
-      "destination": "/mini-apps/quickstart/migrate-existing-apps"
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/mini-apps/quickstart/migrate-existing-apps",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
     },
     {
       "source": "/mini-apps/quickstart/new-apps/:slug*",
-      "destination": "/mini-apps/quickstart/create-new-miniapp"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/base-app/miniapps/mini-apps",
-      "destination": "/mini-apps/overview"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/base-app/build-with-minikit/mini-apps",
-      "destination": "/mini-apps/overview"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/base-app/miniapps/search-and-discovery",
-      "destination": "/mini-apps/troubleshooting/how-search-works"
+      "destination": "/apps/troubleshooting/how-search-works"
     },
     {
       "source": "/base-app/build-with-minikit/search-and-discovery",
-      "destination": "/mini-apps/troubleshooting/how-search-works"
+      "destination": "/apps/troubleshooting/how-search-works"
     },
     {
       "source": "/base-app/miniapps/sharing-your-miniapp",
-      "destination": "/mini-apps/technical-guides/sharing-and-social-graph"
+      "destination": "/apps/technical-guides/sharing-and-social-graph"
     },
     {
       "source": "/base-app/build-with-minikit/sharing-your-miniapp",
-      "destination": "/mini-apps/technical-guides/sharing-and-social-graph"
+      "destination": "/apps/technical-guides/sharing-and-social-graph"
     },
     {
       "source": "/base-app/miniapps/how-manifest-work",
-      "destination": "/mini-apps/features/manifest"
+      "destination": "/apps/core-concepts/manifest"
     },
     {
       "source": "/base-app/build-with-minikit/how-manifest-work",
-      "destination": "/mini-apps/features/manifest"
+      "destination": "/apps/core-concepts/manifest"
     },
     {
       "source": "/base-app/miniapps/thinking-social",
-      "destination": "/mini-apps/growth/build-viral-mini-apps"
+      "destination": "/apps/growth/build-viral-apps"
     },
     {
       "source": "/base-app/build-with-minikit/thinking-social",
-      "destination": "/mini-apps/growth/build-viral-mini-apps"
+      "destination": "/apps/growth/build-viral-apps"
     },
     {
       "source": "/base-app/miniapps/debugging",
-      "destination": "/mini-apps/troubleshooting/common-issues"
+      "destination": "/apps/troubleshooting/common-issues"
     },
     {
       "source": "/base-app/build-with-minikit/debugging",
-      "destination": "/mini-apps/troubleshooting/common-issues"
+      "destination": "/apps/troubleshooting/common-issues"
     },
     {
       "source": "/mini-apps/design-ux/best-practices",
-      "destination": "/mini-apps/featured-guidelines/design-guidelines"
+      "destination": "/apps/featured-guidelines/design-guidelines"
     },
     {
       "source": "/mini-apps/design-ux/design-patterns",
-      "destination": "/mini-apps/featured-guidelines/design-guidelines"
+      "destination": "/apps/featured-guidelines/design-guidelines"
     },
     {
       "source": "/mini-apps/design-ux/onchainkit",
-      "destination": "/mini-apps/featured-guidelines/design-guidelines"
+      "destination": "/apps/featured-guidelines/design-guidelines"
     },
     {
       "source": "/mini-apps/quickstart/new-apps/features",
-      "destination": "/mini-apps/features/overview"
+      "destination": "/apps/featured-guidelines/overview"
     },
     {
       "source": "/mini-apps/quickstart/new-apps/install",
-      "destination": "/mini-apps/quickstart/create-new-miniapp"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/mini-apps/quickstart/new-apps/deploy",
-      "destination": "/mini-apps/quickstart/create-new-miniapp"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/mini-apps/quickstart/new-apps/create-manifest",
-      "destination": "/mini-apps/quickstart/create-new-miniapp"
+      "destination": "/apps/quickstart/create-new-app"
     },
     {
       "source": "/mini-apps/design-ux/:slug*",
-      "destination": "/mini-apps/featured-guidelines/design-guidelines"
+      "destination": "/apps/featured-guidelines/design-guidelines"
     },
     {
       "source": "/mini-apps/get-featured/requirements",
-      "destination": "/mini-apps/featured-guidelines/overview"
+      "destination": "/apps/featured-guidelines/overview"
     },
     {
       "source": "/mini-apps/quickstart/launch-checklist",
-      "destination": "/mini-apps/quickstart/build-checklist"
+      "destination": "/apps/quickstart/build-checklist"
     },
     {
       "source": "/mini-apps/technical-reference/minikit/overview",
@@ -1279,6 +3091,214 @@
     {
       "source": "/ai-agents/introduction",
       "destination": "/ai-agents"
+    },
+    {
+      "source": "/cookbook/onboard-any-user",
+      "destination": "/onchainkit/latest/components/wallet/wallet-modal"
+    },
+    {
+      "source": "/cookbook/accept-crypto-payments",
+      "destination": "/onchainkit/checkout/checkout"
+    },
+    {
+      "source": "/cookbook/spend-permissions-ai-agent",
+      "destination": "/base-account/improve-ux/spend-permissions"
+    },
+    {
+      "source": "/cookbook/launch-ai-agents",
+      "destination": "/ai-agents/index"
+    },
+    {
+      "source": "/cookbook/launch-tokens",
+      "destination": "/get-started/launch-token"
+    },
+    {
+      "source": "/cookbook/onchain-social",
+      "destination": "/apps/quickstart/create-new-app"
+    },
+    {
+      "source": "/cookbook/defi-your-app",
+      "destination": "/onchainkit/swap/swap"
+    },
+    {
+      "source": "/cookbook/go-gasless",
+      "destination": "/base-account/improve-ux/sponsor-gas/paymasters"
+    },
+    {
+      "source": "/cookbook/base-app-coins",
+      "destination": "/apps/introduction/overview"
+    },
+    {
+      "source": "/cookbook/testing-onchain-apps",
+      "destination": "/base-chain/quickstart/deploy-on-base"
+    },
+    {
+      "source": "/cookbook/ai-prompting",
+      "destination": "/get-started/prompt-library"
+    },
+    {
+      "source": "/cookbook/base-builder-mcp",
+      "destination": "/get-started/docs-mcp"
+    },
+    {
+      "source": "/cookbook/introduction-to-mini-apps",
+      "destination": "/apps/quickstart/create-new-app"
+    },
+    {
+      "source": "/cookbook/ai-powered-development-fundamentals",
+      "destination": "/apps/quickstart/create-new-app"
+    },
+    {
+      "source": "/cookbook/mastering-ai-prompt-engineering",
+      "destination": "/get-started/prompt-library"
+    },
+    {
+      "source": "/cookbook/essential-documentation-resources",
+      "destination": "/apps/quickstart/create-new-app"
+    },
+    {
+      "source": "/cookbook/ai-assisted-documentation-reading",
+      "destination": "/get-started/docs-mcp"
+    },
+    {
+      "source": "/cookbook/successful-miniapps-in-tba",
+      "destination": "/apps/featured-guidelines/overview"
+    },
+    {
+      "source": "/cookbook/minikit/build-your-mini-app-with-prompt",
+      "destination": "/apps/quickstart/create-new-app"
+    },
+    {
+      "source": "/cookbook/converting-customizing-mini-apps",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/cookbook/minikit/fork-and-customize",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/cookbook/minikit/install",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/cookbook/minikit/add-minikit",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/cookbook/minikit/configure-environment",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/cookbook/minikit/manifest-cli",
+      "destination": "/apps/technical-guides/sign-manifest"
+    },
+    {
+      "source": "/cookbook/minikit/create-manifest",
+      "destination": "/apps/core-concepts/manifest"
+    },
+    {
+      "source": "/cookbook/minikit/add-frame-metadata",
+      "destination": "/apps/core-concepts/manifest"
+    },
+    {
+      "source": "/cookbook/minikit/test-and-deploy",
+      "destination": "/apps/quickstart/build-checklist"
+    },
+    {
+      "source": "/mini-apps/mini-apps/quickstart/migrate-to-standard-web-app",
+      "destination": "/apps/quickstart/migrate-to-standard-web-app"
+    },
+    {
+      "source": "/ai-agents/core-concepts/agent-frameworks",
+      "destination": "/ai-agents"
+    },
+    {
+      "source": "/ai-agents/core-concepts/wallets",
+      "destination": "/ai-agents/setup/wallet-setup"
+    },
+    {
+      "source": "/ai-agents/core-concepts/payments-and-transactions",
+      "destination": "/ai-agents/payments/pay-for-services-with-x402"
+    },
+    {
+      "source": "/ai-agents/core-concepts/identity-verification-auth",
+      "destination": "/ai-agents/setup/agent-registration"
+    },
+    {
+      "source": "/ai-agents/core-concepts/agent-apps",
+      "destination": "/ai-agents"
+    },
+    {
+      "source": "/ai-agents/trading",
+      "destination": "/ai-agents/trading/trade-execution"
+    },
+    {
+      "source": "/ai-agents/introduction/choosing-a-framework",
+      "destination": "/ai-agents"
+    },
+    {
+      "source": "/ai-agents/quickstart/openclaw-claude",
+      "destination": "/ai-agents/quickstart/payments"
+    },
+    {
+      "source": "/ai-agents/quickstart/agentkit",
+      "destination": "/ai-agents/skills/index"
+    },
+    {
+      "source": "/ai-agents/guides/agent-app",
+      "destination": "/ai-agents"
+    },
+    {
+      "source": "/ai-agents/guides/register-and-sign-in-your-agent",
+      "destination": "/ai-agents/setup/agent-registration"
+    },
+    {
+      "source": "/ai-agents/guides/wallet-setup",
+      "destination": "/ai-agents/setup/wallet-setup"
+    },
+    {
+      "source": "/ai-agents/guides/x402-payments",
+      "destination": "/ai-agents/payments/x402-protocol"
+    },
+    {
+      "source": "/ai-agents/guides/trading",
+      "destination": "/ai-agents/trading/trade-execution"
+    },
+    {
+      "source": "/ai-agents/guides/identity-siwa",
+      "destination": "/ai-agents/setup/agent-registration"
+    },
+    {
+      "source": "/mini-apps/quickstart/create-new-miniapp",
+      "destination": "/apps/quickstart/create-new-app"
+    },
+    {
+      "source": "/mini-apps/growth/build-viral-mini-apps",
+      "destination": "/apps/growth/build-viral-apps"
+    },
+    {
+      "source": "/mini-apps/:slug*",
+      "destination": "/apps/:slug*"
+    },
+    {
+      "source": "/base-chain/builder-codes/builder-codes",
+      "destination": "/apps/builder-codes/builder-codes"
+    },
+    {
+      "source": "/base-chain/builder-codes/app-developers",
+      "destination": "/apps/builder-codes/app-developers"
+    },
+    {
+      "source": "/base-chain/builder-codes/wallet-developers",
+      "destination": "/apps/builder-codes/wallet-developers"
+    },
+    {
+      "source": "/base-chain/builder-codes/agent-developers",
+      "destination": "/apps/builder-codes/agent-developers"
+    },
+    {
+      "source": "/base-chain/builder-codes",
+      "destination": "/apps/builder-codes/builder-codes"
     }
   ],
   "integrations": {
