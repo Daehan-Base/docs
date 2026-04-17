@@ -1,65 +1,65 @@
 ---
-title: "AI Agents on Base"
-description: "Build AI agents that trade, earn, and transact autonomously on Base"
-keywords: ["AI agents Base", "x402 protocol", "onchain agents", "Base L2", "Build with AI", "OpenClaw", "trading agent", "payment agent"]
+title: "Base의 AI 에이전트"
+description: "Base에서 자율적으로 트레이딩, 수익 창출, 트랜잭션을 처리하는 AI 에이전트 구축"
+keywords: ["AI 에이전트 Base", "x402 프로토콜", "온체인 에이전트", "Base L2", "AI로 구축", "OpenClaw", "트레이딩 에이전트", "결제 에이전트", "AI agents Base", "onchain agents", "trading agent", "payment agent"]
 ---
 
 import { AgentPaymentDemo } from "/snippets/AgentPaymentDemo.jsx"
 
-Base gives your AI agent the tools to operate as an independent economic actor: a wallet to hold and spend funds, identity standards so other agents and services can trust it, and payment protocols for services and commerce.
+Base는 AI 에이전트가 독립적인 경제 주체로 운영될 수 있는 도구를 제공합니다: 자금을 보유하고 사용할 수 있는 지갑, 다른 에이전트와 서비스가 신뢰할 수 있는 신원 표준, 그리고 서비스와 상거래를 위한 결제 프로토콜.
 
 
-## Mock Demo
+## 모의 데모
 
 <AgentPaymentDemo />
 
-### High-level flow
+### 전체 흐름
 
-Here's how the agent you can build from these guides operates end-to-end — from wallet setup and identity registration to making authenticated, paid API requests using the [x402 protocol](https://www.x402.org).
+아래는 이 가이드를 통해 구축할 수 있는 에이전트가 엔드-투-엔드로 작동하는 방식입니다. 지갑 설정과 신원 등록부터 [x402 프로토콜](https://www.x402.org)을 사용한 인증된 유료 API 요청까지 순서대로 보여줍니다.
 
 ```mermaid
 sequenceDiagram
-    participant Agent
-    participant Wallet as Agent Wallet
-    participant Registry as Identity Registry
-    participant API as Paid API
-    participant Facilitator as x402 Facilitator
+    participant Agent as 에이전트
+    participant Wallet as 에이전트 지갑
+    participant Registry as 신원 레지스트리
+    participant API as 유료 API
+    participant Facilitator as x402 퍼실리테이터
 
-    Agent->>Wallet: Set up wallet (Bankr / CDP / Sponge)
-    Wallet-->>Agent: Address + signing capability
+    Agent->>Wallet: 지갑 설정 (Bankr / CDP / Sponge)
+    Wallet-->>Agent: 주소 + 서명 기능
 
-    Agent->>Registry: Register identity (ERC-8004 + Basename)
-    Registry-->>Agent: Agent ID published onchain
+    Agent->>Registry: 신원 등록 (ERC-8004 + Basename)
+    Registry-->>Agent: 에이전트 ID 온체인 게시
 
-    Agent->>API: HTTP request
-    API-->>Agent: 402 Payment Required
-    Note over API,Agent: PAYMENT-REQUIRED header includes amount, token, and network
-    Agent->>Wallet: Sign payment payload
-    Wallet-->>Agent: Signed payment
-    Agent->>API: Retry with PAYMENT-SIGNATURE header
-    API->>Facilitator: Verify and settle payment
-    Facilitator-->>API: Payment confirmed
-    API-->>Agent: Response data
+    Agent->>API: HTTP 요청
+    API-->>Agent: 402 결제 필요
+    Note over API,Agent: PAYMENT-REQUIRED 헤더에 금액, 토큰, 네트워크 포함
+    Agent->>Wallet: 결제 페이로드 서명
+    Wallet-->>Agent: 서명된 결제
+    Agent->>API: PAYMENT-SIGNATURE 헤더와 함께 재시도
+    API->>Facilitator: 결제 검증 및 정산
+    Facilitator-->>API: 결제 확인
+    API-->>Agent: 응답 데이터
 ```
 
-## How this section is organized
+## 이 섹션의 구성
 
-The AI agents section covers the full stack for building an autonomous onchain agent:
+AI 에이전트 섹션은 자율적인 온체인 에이전트를 구축하기 위한 전체 스택을 다룹니다:
 
-- **[Quickstarts](/ai-agents/quickstart/payments)** — End-to-end walkthroughs to get a working agent running in minutes. Start here if you're new.
-- **[Setup](/ai-agents/setup/wallet-setup)** — Give your agent a wallet and a registered onchain identity. Wallets let it hold funds and authorize transactions; registration lets other agents and services verify who they're dealing with.
-- **[Payments](/ai-agents/payments/pay-for-services-with-x402)** — Use x402 to pay for API access per-request in stablecoins, with no subscriptions or API keys required. Or gate your own endpoints to charge other agents.
-- **[Trading](/ai-agents/trading/data-fetching)** — Fetch live market data and execute token swaps on Base.
-- **[Skills](/ai-agents/skills)** — Installable knowledge packs that give your AI coding assistant deep context on Base APIs, tooling, and migration paths.
+- **[퀵스타트](/ai-agents/quickstart/payments)** — 몇 분 안에 작동하는 에이전트를 만드는 엔드-투-엔드 워크스루입니다. 처음 시작하는 경우 여기서 시작하세요.
+- **[설정](/ai-agents/setup/wallet-setup)** — 에이전트에 지갑을 제공하고 온체인 신원을 등록합니다. 지갑은 자금 보유와 트랜잭션 승인을 가능하게 하고, 등록은 다른 에이전트와 서비스가 상대방을 확인할 수 있게 합니다.
+- **[결제](/ai-agents/payments/pay-for-services-with-x402)** — x402를 사용하여 구독이나 API 키 없이 스테이블코인으로 요청별 API 접근 비용을 지불합니다. 또는 자신의 엔드포인트를 게이팅하여 다른 에이전트에게 요금을 청구합니다.
+- **[트레이딩](/ai-agents/trading/data-fetching)** — 실시간 시장 데이터를 가져오고 Base에서 토큰 스왑을 실행합니다.
+- **[스킬](/ai-agents/skills/index)** — AI 코딩 어시스턴트에게 Base API, 툴링, 마이그레이션 경로에 대한 심층 컨텍스트를 제공하는 설치 가능한 지식 팩입니다.
 
-## Choose your path
+## 경로 선택
 
 <CardGroup cols={2}>
-  <Card title="Accept & make payments" icon="bolt" href="/ai-agents/quickstart/payments">
-    Build an agent that pays for API access with stablecoins and charges other agents for your services. Get running in under 10 minutes.
+  <Card title="결제 수락 및 처리" icon="bolt" href="/ai-agents/quickstart/payments">
+    스테이블코인으로 API 접근 비용을 지불하고 다른 에이전트에게 서비스 요금을 청구하는 에이전트를 구축하세요. 10분 이내에 시작할 수 있습니다.
   </Card>
 
-  <Card title="Build a trading agent" icon="chart-line" href="/ai-agents/quickstart/trading">
-    Build an agent that fetches live market data and executes token swaps automatically on Base.
+  <Card title="트레이딩 에이전트 구축" icon="chart-line" href="/ai-agents/quickstart/trading">
+    실시간 시장 데이터를 가져오고 Base에서 자동으로 토큰 스왑을 실행하는 에이전트를 구축하세요.
   </Card>
 </CardGroup>

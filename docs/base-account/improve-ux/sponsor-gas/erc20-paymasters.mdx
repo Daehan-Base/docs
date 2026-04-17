@@ -1,25 +1,26 @@
 ---
-title: "Pay Gas in ERC20 tokens"
-description: "Base Account enables users to pay for gas in ERC20 tokens"
+title: "ERC20 토큰으로 가스 결제"
+description: "Base Account에서 ERC20 토큰으로 가스를 결제할 수 있습니다"
+keywords: ["ERC20 페이마스터", "가스 결제", "USDC", "Base Account", "토큰"]
 ---
 
 
-Base Account enables users to pay for gas in ERC20 tokens!
-Tokens can be accepted for payment by passed in app paymasters in addition to a set of universally supported tokens, such as USDC (this set to be expanded soon).
+Base Account에서 ERC20 토큰으로 가스를 결제할 수 있습니다!
+앱 페이마스터에서 수락하는 토큰과 USDC와 같이 범용적으로 지원되는 토큰 세트(곧 더 많은 토큰이 추가될 예정)에 더하여 결제를 위해 토큰을 수락할 수 있습니다.
 
-This guide outlines how to set up your own app paymaster which will accept your token as payment.
+이 가이드는 토큰을 결제로 수락하는 자체 앱 페이마스터를 설정하는 방법을 설명합니다.
 
-### Choose a paymaster service provider
+### 페이마스터 서비스 제공업체 선택
 
-As a prerequisite, you'll need to obtain a paymaster service URL from a paymaster service provider. ERC20 paymasters have additional requirements that will be outlined below.
+먼저 페이마스터 서비스 제공업체에서 페이마스터 서비스 URL을 획득해야 합니다. ERC20 페이마스터에는 아래에 설명된 추가 요구사항이 있습니다.
 
-We recommend the [Coinbase Developer Platform](https://www.coinbase.com/developer-platform) paymaster as it is fully set up to work with Base Account ERC20 token gas payments out of the box. CDP is also offering up to $15k in gas credits as part of the [Base Gasless Campaign](/base-account/more/base-gasless-campaign).
+[Coinbase Developer Platform](https://www.coinbase.com/developer-platform) 페이마스터를 권장합니다. Base Account ERC20 토큰 가스 결제와 즉시 호환되도록 완전히 설정되어 있습니다. CDP는 또한 [Base 가스리스 캠페인](/base-account/more/base-gasless-campaign)의 일환으로 최대 $15,000의 가스 크레딧을 제공합니다.
 
-Otherwise if using a different paymaster provider, it must conform to the specification outlined in [ERC20 Compatible Paymasters](#erc20-compatible-paymasters) to correctly work with Base Account.
+다른 페이마스터 제공업체를 사용하는 경우 Base Account와 올바르게 작동하려면 [ERC20 호환 페이마스터](#erc20-compatible-paymasters)에 설명된 사양을 준수해야 합니다.
 
-### App setup for custom token
+### 커스텀 토큰을 위한 앱 설정
 
-Once you have a paymaster that is compatible with ERC20 gas payments on Base Account, you are only responsible for including the approvals to the paymaster for your token. It is recommended to periodically top up the allowance once they hit some threshold.
+Base Account에서 ERC20 가스 결제와 호환되는 페이마스터가 있으면 토큰에 대한 페이마스터 승인을 포함하기만 하면 됩니다. 일정 임계값에 도달하면 정기적으로 한도를 보충하는 것을 권장합니다.
 
 ```js
 
@@ -39,7 +40,7 @@ const mintTo = {
 
 calls = [mintTo]
 
-// Checks for allowance
+// 한도 확인
 const allowance = await client.readContract({
   abi: parseAbi(["function allowance(address owner, address spender) returns (uint256)"]),
   address: tokenAddress,
@@ -48,7 +49,7 @@ const allowance = await client.readContract({
 })
 
 if (allowance < minTokenThreshold) {
-   // include approval for $20 in calls so that the paymaster will be able to move the token to accept payment
+   // 페이마스터가 결제를 수락하기 위해 토큰을 이동할 수 있도록 콜에 $20 승인 포함
    calls.push({
         abi: ["function approve(address,uint)"],
         functionName: "approve",
@@ -58,34 +59,34 @@ if (allowance < minTokenThreshold) {
 }
 ```
 
-That is it! Base Account will handle the rest as long as it is compatible as outlined below.
+이것으로 완료됩니다! Base Account가 아래에 설명된 대로 호환되는 경우 나머지를 처리합니다.
 
-### ERC20 Compatible Paymasters
+### ERC20 호환 페이마스터
 
-Coinbase Developer Platform is compatible out of the box and we will be working with other teams to include support soon!
+Coinbase Developer Platform은 즉시 호환되며 다른 팀들과 협력하여 곧 지원을 추가할 예정입니다!
 
-The paymaster must handle the `pm_getPaymasterStubData` and `pm_getPaymasterData` JSON-RPC requests specified by ERC-7677 in addition to `pm_getAcceptedPaymentTokens`. We step through each request and response below.
+페이마스터는 ERC-7677에서 지정된 `pm_getPaymasterStubData` 및 `pm_getPaymasterData` JSON-RPC 요청과 `pm_getAcceptedPaymentTokens`를 처리해야 합니다. 각 요청과 응답을 단계별로 살펴보겠습니다.
 
-#### pm_getPaymasterStubData and pm_getPaymasterData
+#### pm_getPaymasterStubData 및 pm_getPaymasterData
 
-1. The paymaster must use the specified ERC20 for payment if specified in the 7677 context field under `erc20`.
-2. Upon rejection / failure the paymaster should return a `data` field in the JSONRPC response which could be used to approve the paymaster and includes:
+1. 페이마스터는 7677 컨텍스트 필드의 `erc20` 아래에 지정된 경우 결제에 지정된 ERC20을 사용해야 합니다.
+2. 거부/실패 시 페이마스터는 JSONRPC 응답의 `data` 필드를 반환해야 합니다. 이 필드는 페이마스터를 승인하는 데 사용될 수 있으며 다음을 포함합니다:
 
-- `acceptedTokens` array which is a struct including the token address
-- `paymasterAddress` field which is the paymaster address which will perform the token transfers.
+- 토큰 주소를 포함한 구조체인 `acceptedTokens` 배열
+- 토큰 전송을 수행할 페이마스터 주소인 `paymasterAddress` 필드
 
-3. Upon success the paymaster must return a `tokenPayment` field in the result. This includes:
+3. 성공 시 페이마스터는 결과에 `tokenPayment` 필드를 반환해야 합니다. 다음을 포함합니다:
 
-- `tokenAddress` address of the token used for payment
-- `maxFee` the maximum fee to show in the UI
-- `decimals` decimals to use in the UI
-- `name` name of the token
+- `tokenAddress`: 결제에 사용된 토큰의 주소
+- `maxFee`: UI에 표시할 최대 수수료
+- `decimals`: UI에서 사용할 소수점 자리
+- `name`: 토큰 이름
 
-Base Account will simulate the transaction to ensure success and accurate information.
+Base Account는 성공과 정확한 정보를 확인하기 위해 트랜잭션을 시뮬레이션합니다.
 
-##### Request
+##### 요청
 
-This is a standard V0.6 Entrypoint request example with the additional context for the specified token to be used.
+이것은 지정된 토큰 사용을 위한 추가 컨텍스트가 있는 표준 V0.6 Entrypoint 요청 예제입니다.
 
 ```json
 {
@@ -115,9 +116,9 @@ This is a standard V0.6 Entrypoint request example with the additional context f
 }
 ```
 
-##### Response
+##### 응답
 
-Successful response:
+성공 응답:
 
 ```json
 {
@@ -135,7 +136,7 @@ Successful response:
 }
 ```
 
-Rejection response:
+거부 응답:
 
 ```json
 {
@@ -158,10 +159,10 @@ Rejection response:
 
 #### pm_getAcceptedPaymentTokens
 
-`pm_getAcceptedPaymentTokens` returns an array of tokens the paymaster will accept for payment.
-The request contains the entrypoint and the chain id with optional context.
+`pm_getAcceptedPaymentTokens`는 페이마스터가 결제로 수락할 토큰 배열을 반환합니다.
+요청에는 엔트리포인트와 체인 ID가 포함되며 선택적 컨텍스트가 있습니다.
 
-##### Request
+##### 요청
 
 ```json
 {
@@ -171,7 +172,7 @@ The request contains the entrypoint and the chain id with optional context.
 }
 ```
 
-##### Response
+##### 응답
 
 ```json
 {

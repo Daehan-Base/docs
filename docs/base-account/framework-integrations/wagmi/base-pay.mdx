@@ -1,28 +1,29 @@
 ---
 title: "Base Pay"
-description: "Accept USDC payments with Base Pay in your Wagmi-powered React application"
+description: "Wagmi 기반 React 애플리케이션에서 Base Pay로 USDC 결제 받기"
+keywords: ["Base Pay", "Wagmi", "USDC", "결제", "Base Account"]
 ---
 
-Base Pay works the same way in Wagmi applications as it does anywhere else - it operates independently of wallet connections and uses the Base Account SDK directly.
+Base Pay는 Wagmi 애플리케이션에서도 다른 곳과 동일하게 작동합니다. 지갑 연결과 독립적으로 동작하며 Base Account SDK를 직접 사용합니다.
 
-## Implementation
+## 구현
 
-Base Pay doesn't require any special Wagmi integration. Simply follow the [Accept Payments guide](/base-account/guides/accept-payments) - all the code examples work exactly the same in your Wagmi app.
+Base Pay는 별도의 Wagmi 통합이 필요하지 않습니다. [결제 받기 가이드](/base-account/guides/accept-payments)를 따르기만 하면 됩니다. 모든 코드 예제는 Wagmi 앱에서도 동일하게 작동합니다.
 
-The key points:
+핵심 사항:
 
-- **No wallet connection needed** - Base Pay handles everything through the SDK
-- **Same API** - Use `pay()` and `getPaymentStatus()` exactly as shown in the main guide
-- **Works alongside Wagmi** - You can display the user's connected address from `useAccount()` but it's not required for payments
+- **지갑 연결 불필요** - Base Pay가 SDK를 통해 모든 것을 처리
+- **동일한 API** - 메인 가이드에 표시된 대로 `pay()`와 `getPaymentStatus()`를 그대로 사용
+- **Wagmi와 함께 작동** - `useAccount()`에서 연결된 사용자 주소를 표시할 수 있지만 결제에 필수는 아님
 
-## Quick Example
+## 빠른 예제
 
 ```tsx
 import { pay } from '@base-org/account'
-import { useAccount } from 'wagmi' // Optional - just for display
+import { useAccount } from 'wagmi' // 선택사항 - 표시용만
 
 export function CheckoutButton() {
-  const { address } = useAccount() // Optional
+  const { address } = useAccount() // 선택사항
 
   const handlePayment = async () => {
     try {
@@ -39,9 +40,9 @@ export function CheckoutButton() {
 
   return (
     <div>
-      {address && <p>Connected: {address}</p>}
+      {address && <p>연결됨: {address}</p>}
       <button onClick={handlePayment}>
-        Pay $5.00 with Base Pay
+        Base Pay로 $5.00 결제
       </button>
     </div>
   )
@@ -49,12 +50,12 @@ export function CheckoutButton() {
 ```
 
 <Warning>
-**Please Follow the Brand Guidelines** 
+**브랜드 가이드라인을 준수해 주세요** 
 
-If you intend on using the `BasePayButton`, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+`BasePayButton`을 사용할 경우 애플리케이션 전체의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 
 </Warning>
 
-## Learn More
+## 더 알아보기
 
-For complete implementation details, examples, and advanced features like collecting user information, see the main [Accept Payments guide](/base-account/guides/accept-payments).
+사용자 정보 수집과 같은 전체 구현 세부 정보, 예제, 고급 기능은 메인 [결제 받기 가이드](/base-account/guides/accept-payments)를 참조하세요.

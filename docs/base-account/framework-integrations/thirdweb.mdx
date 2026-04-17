@@ -1,37 +1,36 @@
 ---
 title: "Thirdweb"
-description: "Configure Thirdweb with Base Account for your React application"
+description: "React 애플리케이션에서 Base Account와 Thirdweb 설정하기"
+keywords: ["Thirdweb", "Base Account", "지갑 연결", "인증", "ConnectButton"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-Learn how to set up Thirdweb with Base Account to enable seamless user authentication and wallet management.
+원활한 사용자 인증과 지갑 관리를 위해 Base Account와 함께 Thirdweb을 설정하는 방법을 알아보세요.
 
-## Overview
+## 개요
 
-[Thirdweb](https://thirdweb.com/) provides a complete onchain application development framework with wallet connection, authentication, and smart contract interactions.
-By integrating Thirdweb with Base Account,
-you can leverage Thirdweb's `ConnectButton` component
-while providing users with native Base Account wallet support.
+[Thirdweb](https://thirdweb.com/)은 지갑 연결, 인증, 스마트 컨트랙트 상호작용이 포함된 완전한 온체인 애플리케이션 개발 프레임워크를 제공합니다.
+Base Account와 Thirdweb을 통합하면 Thirdweb의 `ConnectButton` 컴포넌트를 활용하면서 사용자에게 네이티브 Base Account 지갑 지원을 제공할 수 있습니다.
 
-### What you'll achieve
+### 달성할 내용
 
-By the end of this guide, you will:
+이 가이드를 마치면 다음을 할 수 있습니다:
 
-- Set up Thirdweb with Base Account support
-- Have Base Account available as a wallet option alongside email authentication
-- Use Thirdweb's `ConnectButton` for a polished wallet connection experience
+- Base Account 지원으로 Thirdweb 설정
+- 이메일 인증과 함께 Base Account를 지갑 옵션으로 제공
+- Thirdweb의 `ConnectButton`을 사용한 세련된 지갑 연결 경험 구현
 
-You can jump ahead and use the [Base Account Thirdweb Template](https://github.com/base/demos/tree/main/base-account/base-account-thirdweb-template) to get started.
+[Base Account Thirdweb 템플릿](https://github.com/base/demos/tree/main/base-account/base-account-thirdweb-template)으로 바로 시작할 수 있습니다.
 
 <GithubRepoCard
-  title="Base Account Thirdweb Template"
+  title="Base Account Thirdweb 템플릿"
   githubUrl="https://github.com/base/demos/tree/main/base-account/base-account-thirdweb-template"
 />
 
-## Installation
+## 설치
 
-### 1. Create a new Next.js project
+### 1. 새 Next.js 프로젝트 생성
 
 <CodeGroup>
 ```bash npm
@@ -55,9 +54,9 @@ cd base-account-thirdweb
 ```
 </CodeGroup>
 
-### 2. Install the dependencies
+### 2. 의존성 설치
 
-Install the Thirdweb SDK (version 5.118.0 or higher is required for Base Account support):
+Thirdweb SDK를 설치합니다 (Base Account 지원에는 버전 5.118.0 이상이 필요합니다):
 
 <CodeGroup>
 ```bash npm
@@ -77,21 +76,21 @@ bun add thirdweb@^5.118.0
 ```
 </CodeGroup>
 
-## Configuration
+## 설정
 
-### 1. Set up Environment Variables
+### 1. 환경 변수 설정
 
-Create a `.env.local` file in your project root:
+프로젝트 루트에 `.env.local` 파일을 생성합니다:
 
 ```bash
 NEXT_PUBLIC_THIRDWEB_CLIENT_ID=your-client-id
 ```
 
-Get your Client ID from the [Thirdweb Dashboard](https://thirdweb.com/dashboard).
+클라이언트 ID는 [Thirdweb 대시보드](https://thirdweb.com/dashboard)에서 가져옵니다.
 
-### 2. Create the Thirdweb Client
+### 2. Thirdweb 클라이언트 생성
 
-Create a client configuration file:
+클라이언트 설정 파일을 생성합니다:
 
 ```ts src/lib/client.ts
 import { createThirdwebClient } from "thirdweb";
@@ -101,12 +100,12 @@ export const client = createThirdwebClient({
 });
 ```
 
-### 3. Configure ThirdwebProvider
+### 3. ThirdwebProvider 설정
 
-Create a providers wrapper component and update your layout:
+프로바이더 래퍼 컴포넌트를 생성하고 레이아웃을 업데이트합니다:
 
 <CodeGroup>
-```tsx Create Provider (src/providers/providers.tsx) expandable
+```tsx 프로바이더 생성 (src/providers/providers.tsx) expandable
 "use client";
 
 import { ThirdwebProvider } from "thirdweb/react";
@@ -116,14 +115,14 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
-```tsx Add to Layout (src/app/layout.tsx) expandable
+```tsx 레이아웃에 추가 (src/app/layout.tsx) expandable
 import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "@/providers/providers";
 
 export const metadata: Metadata = {
-  title: "Base Account Thirdweb Template",
-  description: "Build on Base with Thirdweb's authentication and Base Account support",
+  title: "Base Account Thirdweb 템플릿",
+  description: "Thirdweb의 인증과 Base Account 지원으로 Base 위에서 구축",
 };
 
 export default function RootLayout({
@@ -142,9 +141,9 @@ export default function RootLayout({
 ```
 </CodeGroup>
 
-## Usage
+## 사용법
 
-Use Thirdweb's `ConnectButton` with your wallet configuration:
+지갑 설정과 함께 Thirdweb의 `ConnectButton`을 사용합니다:
 
 ```tsx src/app/page.tsx expandable
 "use client";
@@ -155,13 +154,13 @@ import { inAppWallet, createWallet } from "thirdweb/wallets";
 import { base } from "thirdweb/chains";
 import { client } from "@/lib/client";
 
-// Dynamic import to avoid SSR hydration issues
+// SSR 하이드레이션 문제를 방지하기 위한 동적 임포트
 const ConnectButton = dynamic(
   () => import("thirdweb/react").then((mod) => mod.ConnectButton),
   { ssr: false }
 );
 
-// Configure wallets
+// 지갑 설정
 const emailWallet = inAppWallet({
   auth: {
     options: ["email"],
@@ -172,7 +171,7 @@ const baseAccountWallet = createWallet("org.base.account");
 const wallets = [emailWallet, baseAccountWallet];
 const recommendedWallets = [baseAccountWallet];
 
-// Custom theme (optional)
+// 커스텀 테마 (선택사항)
 const customTheme = lightTheme({
   colors: {
     primaryButtonBg: "#0052FF",
@@ -192,10 +191,10 @@ export default function Home() {
         showAllWallets={false}
         theme={customTheme}
         connectButton={{
-          label: "Sign In",
+          label: "로그인",
         }}
         connectModal={{
-          title: "Sign In",
+          title: "로그인",
           size: "compact",
         }}
       />
@@ -204,9 +203,9 @@ export default function Home() {
 }
 ```
 
-### 3. Run the project locally
+### 3. 로컬에서 프로젝트 실행
 
-You're done! Run the project locally:
+완료되었습니다! 로컬에서 프로젝트를 실행합니다:
 
 <CodeGroup>
 ```bash npm
@@ -226,26 +225,26 @@ bun dev
 ```
 </CodeGroup>
 
-You should see a page with a "Sign In" button. Clicking it will open the Thirdweb connect modal with Base Account and email authentication options.
+"로그인" 버튼이 있는 페이지가 표시됩니다. 클릭하면 Base Account와 이메일 인증 옵션이 있는 Thirdweb 연결 모달이 열립니다.
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/Thirdweb-Base-Account.png" alt="Base × Thirdweb Demo" style={{ width: '600px', height: 'auto' }} />
+  <img src="/images/base-account/Thirdweb-Base-Account.png" alt="Base × Thirdweb 데모" style={{ width: '600px', height: 'auto' }} />
 </div>
 
-## Customization
+## 커스터마이징
 
-### Wallet Options
+### 지갑 옵션
 
-You can customize which wallets appear in the connect modal:
+연결 모달에 표시되는 지갑을 커스터마이징할 수 있습니다:
 
 ```tsx
-// Email only
+// 이메일만
 const wallets = [inAppWallet({ auth: { options: ["email"] } })];
 
-// Base Account only
+// Base Account만
 const wallets = [createWallet("org.base.account")];
 
-// Multiple options including social logins
+// 소셜 로그인을 포함한 다중 옵션
 const wallets = [
   inAppWallet({
     auth: {
@@ -256,14 +255,14 @@ const wallets = [
 ];
 ```
 
-### Theme
+### 테마
 
-Customize the appearance using `lightTheme` or `darkTheme`:
+`lightTheme` 또는 `darkTheme`을 사용하여 외관을 커스터마이징합니다:
 
 ```tsx
 import { lightTheme, darkTheme } from "thirdweb/react";
 
-// Light theme with custom colors
+// 커스텀 색상이 있는 라이트 테마
 const theme = lightTheme({
   colors: {
     primaryButtonBg: "#0052FF",
@@ -272,27 +271,27 @@ const theme = lightTheme({
   },
 });
 
-// Or use dark theme
+// 또는 다크 테마 사용
 const theme = darkTheme();
 ```
 
-### Chain
+### 체인
 
-Change the default chain by importing from `thirdweb/chains`:
+`thirdweb/chains`에서 임포트하여 기본 체인을 변경합니다:
 
 ```tsx
 import { base, baseSepolia, mainnet } from "thirdweb/chains";
 
 <ConnectButton
   client={client}
-  chain={baseSepolia} // Use Base Sepolia testnet
+  chain={baseSepolia} // Base Sepolia 테스트넷 사용
   // ...
 />
 ```
 
-## Resources
+## 리소스
 
-- [Thirdweb Documentation](https://portal.thirdweb.com)
-- [Thirdweb ConnectButton Reference](https://portal.thirdweb.com/references/typescript/v5/ConnectButton)
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Base Support](https://discord.com/invite/buildonbase)
+- [Thirdweb 문서](https://portal.thirdweb.com)
+- [Thirdweb ConnectButton 참조](https://portal.thirdweb.com/references/typescript/v5/ConnectButton)
+- [Next.js 문서](https://nextjs.org/docs)
+- [Base 지원](https://discord.com/invite/buildonbase)

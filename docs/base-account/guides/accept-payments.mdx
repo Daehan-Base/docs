@@ -1,31 +1,32 @@
 ---
-title: "Accept Payments"
-description: "Add one-tap USDC payments to your app with the pay() helper and Base Pay Button."
+title: "결제 수락"
+description: "pay() 헬퍼와 Base Pay 버튼으로 앱에 원탭 USDC 결제를 추가하는 방법을 알아보세요."
+keywords: ["Base Account", "베이스 어카운트", "결제", "payment", "Base Pay", "USDC", "pay()", "원탭 결제"]
 ---
 import {BasePayButton} from "/snippets/BasePayButton.mdx"
 import {SignInWithBaseButton} from "/snippets/SignInWithBaseButton.mdx"
 
-## Why Base Pay?
+## Base Pay를 사용하는 이유
 
-USDC on Base is a fully-backed digital dollar that settles in seconds and costs pennies in gas.  Base Pay lets you accept those dollars with a single click—no cards, no FX fees, no chargebacks.
+Base의 USDC는 몇 초 만에 정산되고 가스 비용이 매우 저렴한 완전 지원 디지털 달러입니다. Base Pay를 사용하면 단 한 번의 클릭으로 이 달러를 수취할 수 있습니다. 카드, 환전 수수료, 차지백이 없습니다.
 
-* **Any user can pay** – works with every Base Account (smart-wallet) out of the box.
-* **USDC, not gas** – you charge in dollars; gas sponsorship is handled automatically.
-* **Fast** – most payments confirm in &lt;2&nbsp;seconds on Base.
-* **Funded accounts** – users pay with USDC from their Base Account or Coinbase Account.
-* **No extra fees** – you receive the full amount.
+* **모든 사용자가 결제 가능** – 기본적으로 모든 Base Account(스마트 지갑)에서 동작합니다.
+* **USDC, 가스 불필요** – 달러로 청구하며 가스 후원은 자동으로 처리됩니다.
+* **빠름** – 대부분의 결제가 Base에서 2초 이내에 확인됩니다.
+* **잔액 보유 어카운트** – 사용자가 Base Account 또는 Coinbase Account의 USDC로 결제합니다.
+* **추가 수수료 없음** – 전액을 수취합니다.
 
 <Warning>
-**Please Follow the Brand Guidelines** 
+**브랜드 가이드라인을 준수해 주세요** 
 
-If you intend on using the BasePayButton, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+BasePayButton을 사용하려면 애플리케이션 전반의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 
 </Warning>
 
-## Client-side (Browser SDK)
+## 클라이언트 측 (브라우저 SDK)
 
 <Note>
-**Interactive Playground:** Try out the [`pay()`](/base-account/reference/base-pay/pay) and [`getPaymentStatus()`](/base-account/reference/base-pay/getPaymentStatus) functions in our [Base Pay SDK Playground](https://base.github.io/account-sdk/pay-playground) before integrating them into your app.
+**인터랙티브 플레이그라운드:** 앱에 연동하기 전에 [Base Pay SDK Playground](https://base.github.io/account-sdk/pay-playground)에서 `pay()`와 `getPaymentStatus()` 함수를 직접 실험해보세요.
 </Note>
 
 ```ts Browser (SDK)
@@ -53,18 +54,18 @@ try {
 ```
 
 <Note>
-**Important:** The `testnet` parameter in [`getPaymentStatus()`](/base-account/reference/base-pay/getPaymentStatus) must match the value used in the original [`pay()`](/base-account/reference/base-pay/pay) call. If you initiated a payment on testnet with `testnet: true`, you must also pass `testnet: true` when checking its status.
+**중요:** `getPaymentStatus()`의 `testnet` 파라미터는 원래 `pay()` 호출에서 사용한 값과 일치해야 합니다. `testnet: true`로 테스트넷에서 결제를 시작했다면, 상태 확인 시에도 `testnet: true`를 전달해야 합니다.
 </Note>
 
-This is what the user will see when prompted to pay:
+사용자가 결제 요청을 받으면 다음과 같이 표시됩니다:
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
   <img src="/images/base-account/BasePayFinal.gif" alt="Pay Popup" style={{ width: '300px', height: 'auto' }} />
 </div>
 
-### Collect user information (optional)
+### 사용자 정보 수집 (선택 사항)
 
-Need an email, phone, or shipping address at checkout?  Pass a <code>payerInfo</code> object:
+결제 시 이메일, 전화번호, 배송 주소가 필요한가요? <code>payerInfo</code> 객체를 전달하세요:
 
 ```ts
 try {
@@ -102,33 +103,33 @@ try {
 }
 ```
 
-Supported request types:
+지원되는 요청 타입:
 
-| type | returns |
+| type | 반환값 |
 |---------|---------|
 | <code>email</code> | string |
 | <code>name</code> | &#123; firstName, familyName &#125; |
 | <code>phoneNumber</code> | &#123; number, country &#125; |
-| <code>physicalAddress</code> | [full address object](/base-account/reference/core/capabilities/datacallback#physical-address-object) |
+| <code>physicalAddress</code> | 이름, 주소, 도시, 주/도, 우편번호, 국가가 포함된 전체 주소 객체 |
 | <code>onchainAddress</code> | string |
 
-<Warning>Required by default — set <code>optional: true</code> to avoid aborting the payment if the user declines.</Warning>
+<Warning>기본적으로 필수 항목입니다 — 사용자가 거부할 경우 결제가 중단되지 않으려면 <code>optional: true</code>로 설정하세요.</Warning>
 
 <Tip>
-**How to validate the user's information?**
+**사용자 정보를 검증하는 방법은?**
 
-You can use the `callbackURL` to validate the user's information on the server side.
+`callbackURL`을 사용하여 서버 측에서 사용자 정보를 검증할 수 있습니다.
 
-Learn more about this in the [callbackURL reference](/base-account/reference/core/capabilities/datacallback).
+`callbackURL`은 위 예시처럼 결제 완료 후 수집된 정보를 서버에서 검증하는 엔드포인트로 구현하면 됩니다.
 </Tip>
 
-## Server Side
+## 서버 측
 
-When accepting payments, your backend must validate transactions and user info received from the frontend. This section covers two critical aspects: verifying transaction completion and validating user information.
+결제를 수락할 때 백엔드에서는 프론트엔드로부터 받은 트랜잭션과 사용자 정보를 검증해야 합니다. 이 섹션에서는 두 가지 중요한 측면을 다룹니다: 트랜잭션 완료 검증과 사용자 정보 유효성 검사.
 
-### Verify User Transaction
+### 사용자 트랜잭션 검증
 
-Use [`getPaymentStatus()`](/base-account/reference/base-pay/getPaymentStatus) on your backend to confirm that a payment has been completed before fulfilling orders. Never trust payment confirmations from the frontend alone.
+주문을 이행하기 전에 `getPaymentStatus()`를 백엔드에서 사용하여 결제가 완료되었는지 확인하세요. 프론트엔드의 결제 확인만 믿지 마세요.
 
 ```ts Backend (SDK)
 import { getPaymentStatus } from '@base-org/account';
@@ -145,13 +146,13 @@ export async function checkPayment(txId: string, testnet = false) {
 ```
 
 <Warning>
-**Prevent Replay and Impersonation Attacks**
+**재생 공격 및 사칭 공격 방지**
 
-- **Replay attacks:** A malicious user could submit the same valid transaction ID multiple times. Always track processed transaction IDs in your database.
-- **Impersonation attacks:** A malicious user could submit someone else's transaction ID to fulfill their own order. Always verify that the payment sender matches the authenticated user.
+- **재생 공격:** 악의적인 사용자가 동일한 유효한 트랜잭션 ID를 여러 번 제출할 수 있습니다. 항상 데이터베이스에서 처리된 트랜잭션 ID를 추적하세요.
+- **사칭 공격:** 악의적인 사용자가 자신의 주문을 이행하기 위해 다른 사람의 트랜잭션 ID를 제출할 수 있습니다. 항상 결제 발신자가 인증된 사용자와 일치하는지 확인하세요.
 </Warning>
 
-Here's an example that prevents both attack vectors:
+두 가지 공격 벡터를 모두 방지하는 예시:
 
 ```ts Backend (with replay protection) expandable
 import { getPaymentStatus } from '@base-org/account';
@@ -223,18 +224,18 @@ export async function verifyAndFulfillPayment(
 ```
 
 <Tip>
-**Database recommendations for tracking transactions:**
+**트랜잭션 추적을 위한 데이터베이스 권장 사항:**
 
-- Store the transaction ID, order ID, sender address, amount, timestamp, and fulfillment status
-- Use a unique constraint on the transaction ID to prevent duplicates
-- Consider adding an index on the transaction ID for fast lookups
+- 트랜잭션 ID, 주문 ID, 발신자 주소, 금액, 타임스탬프, 이행 상태를 저장하세요
+- 중복 방지를 위해 트랜잭션 ID에 고유 제약 조건을 사용하세요
+- 빠른 조회를 위해 트랜잭션 ID에 인덱스 추가를 고려하세요
 </Tip>
 
-### Validate User Info
+### 사용자 정보 검증
 
-If you're collecting user information (email, phone, shipping address) during checkout, use the `callbackURL` parameter to validate this data server-side before the transaction is submitted.
+결제 시 사용자 정보(이메일, 전화번호, 배송 주소)를 수집하는 경우, `callbackURL` 파라미터를 사용하여 트랜잭션 제출 전에 서버 측에서 이 데이터를 검증하세요.
 
-Your callback endpoint receives the user's information and must respond with either a success or error response:
+콜백 엔드포인트는 사용자 정보를 받아 성공 또는 오류 응답으로 응답해야 합니다:
 
 ```ts Backend (validation endpoint)
 export async function POST(request: Request) {
@@ -273,14 +274,14 @@ export async function POST(request: Request) {
 ```
 
 <Note>
-The callback is invoked **before** the transaction is submitted. If you return errors, the user is prompted to correct their information. If you return success, the transaction proceeds.
+콜백은 트랜잭션 제출 **전에** 호출됩니다. 오류를 반환하면 사용자에게 정보를 수정하라는 메시지가 표시됩니다. 성공을 반환하면 트랜잭션이 진행됩니다.
 </Note>
 
-For complete details on the callback request/response format and all supported data types, see the [dataCallback reference](/base-account/reference/core/capabilities/datacallback).
+콜백 요청/응답 형식과 지원되는 데이터 타입은 이 페이지의 예시 payload와 표를 기준으로 구현하세요.
 
-## Add the Base Pay Button
+## Base Pay 버튼 추가
 
-Use the pre-built component for a native look-and-feel:
+네이티브 룩앤필을 위해 사전 제작된 컴포넌트를 사용하세요:
 
 ```tsx title="Checkout.tsx"
 import { BasePayButton } from '@base-org/account-ui/react';
@@ -305,18 +306,16 @@ export function Checkout() {
 }
 ```
 
-See full props and theming options in the [Button Reference](/base-account/reference/ui-elements/base-pay-button) and [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines).
+전체 props 및 테마 옵션은 `@base-org/account-ui/react` 패키지의 `BasePayButton` 컴포넌트 타입과 이 페이지의 예시를 참고하세요.
 
 <Warning>
-**Please Follow the Brand Guidelines** 
+**브랜드 가이드라인을 준수해 주세요** 
 
-If you intend on using the BasePayButton, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+BasePayButton을 사용하려면 애플리케이션 전반의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 </Warning>
 
-## Test on Base Sepolia
+## Base Sepolia 테스트
 
-1. Get test USDC from the <a href="https://faucet.circle.com" target="_blank">Circle Faucet</a> (select "Base Sepolia").  
-2. Pass <code>testnet: true</code> in your <code>pay()</code> and <code>getPaymentStatus()</code> calls.  
-3. Use <a href="https://sepolia.basescan.org" target="_blank">Sepolia BaseScan</a> to watch the transaction.
-
- 
+1. <a href="https://faucet.circle.com" target="_blank">Circle Faucet</a>에서 테스트 USDC를 받으세요 ("Base Sepolia" 선택).  
+2. `pay()`와 `getPaymentStatus()` 호출에 <code>testnet: true</code>를 전달하세요.  
+3. <a href="https://sepolia.basescan.org" target="_blank">Sepolia BaseScan</a>에서 트랜잭션을 확인하세요.

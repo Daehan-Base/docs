@@ -1,44 +1,45 @@
 ---
-title: 'Use Sub Accounts'
-description: 'Learn how to create and use Sub Accounts using Base Account SDK'
+title: '서브 어카운트 사용'
+description: 'Base Account SDK를 사용하여 서브 어카운트를 생성하고 사용하는 방법 알아보기'
+keywords: ["서브 어카운트", "Base Account", "앱별 지갑", "자동화", "스펜드 퍼미션"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx"
 
-## What are Sub Accounts?
+## 서브 어카운트란?
 
-Sub Accounts allow you to provision app-specific wallet accounts for your users that are embedded directly in your application. Once created, you can interact with them just as you would with any other wallet via the wallet provider or popular onchain libraries like wagmi and viem.
+서브 어카운트를 통해 애플리케이션에 직접 임베드된 앱별 지갑 계정을 사용자에게 프로비저닝할 수 있습니다. 생성 후에는 지갑 프로바이더나 wagmi, viem과 같은 인기 온체인 라이브러리를 통해 다른 지갑과 동일하게 상호작용할 수 있습니다.
 
 <Note>
-Looking for a full implementation? Jump to the [Complete Integration Example](/base-account/improve-ux/sub-accounts#complete-integration-example).
+완전한 구현을 찾고 계신가요? [완전한 통합 예제](/base-account/improve-ux/sub-accounts#complete-integration-example)로 바로 이동하세요.
 </Note>
 
 <Tip>
-**Do you prefer video content?**
+**동영상 콘텐츠를 선호하시나요?**
 
-There is a video guide that covers the implementation in detail in the [last section of this page](#video-guide).
+이 페이지의 [마지막 섹션](#video-guide)에 구현을 자세히 다루는 동영상 가이드가 있습니다.
 
 </Tip>
 
-## Key Benefits
+## 주요 이점
 
-- **Frictionless transactions**: Eliminate repeated signing prompts for high frequency and agentic use cases or take full control of the transaction flow.
-- **No funding flows required**: Spend Permissions allow Sub Accounts to spend directly from the universal Base Account's balance.
-- **User control**: Users can manage all their sub accounts at [account.base.app](https://account.base.app).
+- **마찰 없는 트랜잭션**: 고빈도 및 에이전틱 사용 사례를 위한 반복적인 서명 프롬프트를 제거하거나 트랜잭션 플로우를 완전히 제어합니다.
+- **자금 조달 플로우 불필요**: 스펜드 퍼미션을 통해 서브 어카운트가 범용 Base Account의 잔액에서 직접 지출할 수 있습니다.
+- **사용자 제어**: 사용자는 [account.base.app](https://account.base.app)에서 모든 서브 어카운트를 관리할 수 있습니다.
 
 <Note>
-If you would like to see a live demo of Sub Accounts in action, check out our [Sub Accounts Demo](https://sub-accounts-fc.vercel.app).
+서브 어카운트의 라이브 데모를 보려면 [서브 어카운트 데모](https://sub-accounts-fc.vercel.app)를 확인하세요.
 </Note>
 
 <Tip>
-**Spend Permissions** 
+**스펜드 퍼미션** 
 
-Sub Accounts are optimized for use with Spend Permissions to allow your app to take advantage of the user's existing Base Account balances. See the [Spend Permissions](/base-account/improve-ux/spend-permissions) guide for more information about how they work.
+서브 어카운트는 앱이 사용자의 기존 Base Account 잔액을 활용할 수 있도록 스펜드 퍼미션과 함께 사용하도록 최적화되어 있습니다. 작동 방식에 대한 자세한 내용은 [스펜드 퍼미션](/base-account/improve-ux/spend-permissions) 가이드를 참조하세요.
 </Tip>
 
-## Installation
+## 설치
 
-Install the Base Account SDK:
+Base Account SDK를 설치합니다:
 
 <CodeGroup>
 ```bash npm
@@ -58,9 +59,9 @@ bun add @base-org/account
 ```
 </CodeGroup>
 
-## Quickstart
+## 빠른 시작
 
-The fastest way to adopt Sub Accounts is to set `creation` to `on-connect` and `defaultAccount` to `sub` in the SDK configuration.
+서브 어카운트를 채택하는 가장 빠른 방법은 SDK 설정에서 `creation`을 `on-connect`로, `defaultAccount`를 `sub`로 설정하는 것입니다.
 
 ```tsx page.tsx
 const sdk = createBaseAccountSDK({
@@ -72,59 +73,59 @@ const sdk = createBaseAccountSDK({
 });
 ```
 
-This will automatically create a Sub Account for the user when they connect their Base Account and transactions will automatically be sent from the Sub Account unless you specify the `from` parameter in your transaction request to be the universal account address. Spend Permissions will also be automatically requested for the Sub Account as your app needs them.
+이렇게 하면 사용자가 Base Account를 연결할 때 자동으로 서브 어카운트가 생성되고, `from` 파라미터를 범용 계정 주소로 지정하지 않는 한 트랜잭션은 자동으로 서브 어카운트에서 전송됩니다. 앱이 필요할 때 서브 어카운트에 대한 스펜드 퍼미션도 자동으로 요청됩니다.
 
-This is what the user will see when they connect their Base Account and automatic Sub Accounts are enabled:
+자동 서브 어카운트가 활성화된 상태에서 사용자가 Base Account를 연결할 때 표시되는 화면:
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/SubAccountCreationConnect.png" alt="Sub Account Creation Flow" style={{ width: '300px', height: 'auto' }} />
+  <img src="/images/base-account/SubAccountCreationConnect.png" alt="서브 어카운트 생성 플로우" style={{ width: '300px', height: 'auto' }} />
 </div>
 
 <Tip>
-We recommend using a [Paymaster](/base-account/improve-ux/sponsor-gas/paymasters) to sponsor gas to ensure the best user experience when integrating Sub Accounts. You can set a paymaster to be used for all transactions by configuring the `paymasterUrls` parameter in the SDK configuration. See the [createBaseAccount](/base-account/reference/core/createBaseAccount#param-paymaster-urls) reference for more information.
+서브 어카운트 통합 시 최상의 사용자 경험을 위해 [페이마스터](/base-account/improve-ux/sponsor-gas/paymasters)를 사용하여 가스를 스폰서하는 것을 권장합니다. SDK 설정에서 `paymasterUrls` 파라미터를 구성하여 모든 트랜잭션에 페이마스터를 사용하도록 설정할 수 있습니다. 이 옵션은 `createBaseAccount` SDK 초기화 설정에서 함께 구성할 수 있습니다.
 </Tip>
 
 <Tip>
-**Do you prefer video content?**
+**동영상 콘텐츠를 선호하시나요?**
 
-There is a video guide that covers this specific implementation in the [last section of this page](#video-guide).
+이 페이지의 [마지막 섹션](#video-guide)에 이 특정 구현을 다루는 동영상 가이드가 있습니다.
 
 </Tip>
 
-## Using Sub Accounts
+## 서브 어카운트 사용
 
-### Initialize the SDK
+### SDK 초기화
 
-First, set up the Base Account SDK. Be sure to customize the `appName` and `appLogoUrl` to match your app as this will be displayed in the wallet connection popup and in the account.base.app dashboard. You can also customize the `appChainIds` to be the chains that your app supports.
+먼저 Base Account SDK를 설정합니다. `appName`과 `appLogoUrl`을 앱에 맞게 커스터마이징하세요. 이는 지갑 연결 팝업과 account.base.app 대시보드에 표시됩니다. 또한 앱이 지원하는 체인으로 `appChainIds`를 커스터마이징할 수 있습니다.
 
 ```tsx page.tsx
 import { createBaseAccountSDK, getCryptoKeyAccount } from '@base-org/account';
 import { base } from 'viem/chains';
 
-// Initialize SDK with Sub Account configuration
+// 서브 어카운트 설정으로 SDK 초기화
 const sdk = createBaseAccountSDK({
-  appName: 'Base Account SDK Demo',
+  appName: 'Base Account SDK 데모',
   appLogoUrl: 'https://base.org/logo.png',
   appChainIds: [base.id],
 });
 
-// Get an EIP-1193 provider
+// EIP-1193 프로바이더 가져오기
 const provider = sdk.getProvider()
 ```
 
-### Create a Sub Account
+### 서브 어카운트 생성
 
 <Tip>
-Make sure to authenticate the user with their Base Account before creating a Sub Account.
-For that, you can choose one of the following options:
-- Follow the [Authenticate users](/base-account/guides/authenticate-users) guide
-- Simply use `provider.request({ method: 'eth_requestAccounts' });` for a simple wallet connection
+서브 어카운트를 생성하기 전에 사용자를 Base Account로 인증해야 합니다.
+다음 중 하나를 선택할 수 있습니다:
+- [사용자 인증](/base-account/guides/authenticate-users) 가이드를 따르세요
+- 간단한 지갑 연결을 위해 `provider.request({ method: 'eth_requestAccounts' });`를 사용하세요
 </Tip>
 
-Create a Sub Account for your application using the provider's [wallet_addSubAccount](/base-account/reference/core/provider-rpc-methods/wallet_addSubAccount) RPC method. When no `publicKey` parameter is provided, a non-extractable browser CryptoKey is generated and used to sign on behalf of the Sub Account.
+프로바이더의 `wallet_addSubAccount` RPC 메서드를 사용하여 애플리케이션을 위한 서브 어카운트를 생성합니다. `publicKey` 파라미터가 제공되지 않으면 추출 불가능한 브라우저 CryptoKey가 생성되어 서브 어카운트를 대신해 서명합니다.
 
 ```tsx page.tsx
-// Create sub account
+// 서브 어카운트 생성
 const subAccount = await provider.request({
   method: 'wallet_addSubAccount',
   params: [
@@ -139,7 +140,7 @@ const subAccount = await provider.request({
 console.log('Sub Account created:', subAccount.address);
 ```
 
-Alternatively, you can use the SDK convenience method:
+또는 SDK 편의 메서드를 사용할 수 있습니다:
 
 ```tsx page.tsx
 const subAccount = await sdk.subAccount.create();
@@ -147,24 +148,24 @@ const subAccount = await sdk.subAccount.create();
 console.log('Sub Account created:', subAccount.address);
 ```
 
-This is what the user will see when prompted to create a Sub Account:
+서브 어카운트 생성 프롬프트가 표시될 때 사용자에게 보이는 화면:
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/SubAccountCreation.png" alt="Sub Account Creation Flow" style={{ width: '300px', height: 'auto' }} />
+  <img src="/images/base-account/SubAccountCreation.png" alt="서브 어카운트 생성 플로우" style={{ width: '300px', height: 'auto' }} />
 </div>
 
-### Get Existing Sub Account
+### 기존 서브 어카운트 가져오기
 
-Retrieve an existing Sub Account using the provider's [wallet_getSubAccounts](/base-account/reference/core/provider-rpc-methods/wallet_getSubAccounts) RPC method. This will return the Sub Account associated with the app's domain and is useful to check if a Sub Account already exists for the user to determine if one needs to be created.
+프로바이더의 `wallet_getSubAccounts` RPC 메서드를 사용하여 기존 서브 어카운트를 조회합니다. 앱의 도메인과 연결된 서브 어카운트를 반환하며, 사용자에게 이미 서브 어카운트가 존재하는지 확인하는 데 유용합니다.
 
 ```tsx page.tsx
-// Get the universal account
+// 범용 계정 가져오기
 const [universalAddress] = await provider.request({
   method: "eth_requestAccounts",
   params: []
 })
 
-// Get sub account for universal account
+// 범용 계정의 서브 어카운트 가져오기
 const { subAccounts: [subAccount] } = await provider.request({
   method: 'wallet_getSubAccounts',
   params: [{
@@ -176,37 +177,37 @@ const { subAccounts: [subAccount] } = await provider.request({
 if (subAccount) {
   console.log('Sub Account found:', subAccount.address);
 } else {
-  console.log('No Sub Account exists for this app');
+  console.log('이 앱에 대한 서브 어카운트가 없습니다');
 }
 ```
 
-Alternatively, you can use the SDK convenience method:
+또는 SDK 편의 메서드를 사용할 수 있습니다:
 
 ```tsx page.tsx
 const subAccount = await sdk.subAccount.get();
 
 console.log('Sub Account:', subAccount);
 ```
-### Send transactions
+### 트랜잭션 전송
 
-To send transactions from the connected sub account you can use EIP-5792 `wallet_sendCalls` or `eth_sendTransaction`. You need to specify the `from` parameter to be the sub account address.
+연결된 서브 어카운트에서 트랜잭션을 전송하려면 EIP-5792 `wallet_sendCalls` 또는 `eth_sendTransaction`을 사용합니다. `from` 파라미터를 서브 어카운트 주소로 지정해야 합니다.
 
 <Tip>
-When the Sub Account is connected, it is the second account in the array returned by `eth_requestAccounts` or `eth_accounts`. `wallet_addSubAccount` needs to be called in each session before the Sub Account can be used. It will not trigger a new Sub Account creation if one already exists. 
+서브 어카운트가 연결되면 `eth_requestAccounts` 또는 `eth_accounts`가 반환하는 배열의 두 번째 계정이 됩니다. `wallet_addSubAccount`는 서브 어카운트를 사용하기 전에 각 세션에서 호출되어야 합니다. 이미 서브 어카운트가 있는 경우 새로운 서브 어카운트가 생성되지 않습니다.
 
-If you are using `mode: 'auto'`, the Sub Account will be the first account in the array.
+`mode: 'auto'`를 사용하는 경우 서브 어카운트가 배열의 첫 번째 계정이 됩니다.
 </Tip>
 
-First, get all the accounts that are available, of which the sub account will be the second account:
+먼저, 서브 어카운트가 두 번째 계정이 되는 모든 사용 가능한 계정을 가져옵니다:
 
 ```tsx page.tsx
 const [universalAddress, subAccountAddress] = await provider.request({
-  method: "eth_requestAccounts", // or "eth_accounts" if already connected
+  method: "eth_requestAccounts", // 이미 연결된 경우 "eth_accounts"
   params: []
 })
 ```
 
-Then, send the transaction from the sub account:
+그런 다음 서브 어카운트에서 트랜잭션을 전송합니다:
 
 **`wallet_sendCalls`**
 
@@ -216,7 +217,7 @@ const callsId = await provider.request({
   params: [{
     version: "2.0",
     atomicRequired: true,
-    from: subAccountAddress, // Specify the sub account address
+    from: subAccountAddress, // 서브 어카운트 주소 지정
     calls: [{
       to: '0x...',
       data: '0x...',
@@ -238,7 +239,7 @@ console.log('Calls sent:', callsId);
 const tx = await provider.request({
   method: 'eth_sendTransaction',
   params: [{
-    from: subAccountAddress, // Specify the sub account address
+    from: subAccountAddress, // 서브 어카운트 주소 지정
     to: '0x...',
     data: '0x...',
     value: '0x...',
@@ -248,13 +249,13 @@ const tx = await provider.request({
 console.log('Transaction sent:', tx);
 ```
 
-We recommend using `wallet_sendCalls` in conjunction with a paymaster to ensure the best user experience. See the [Paymasters](/base-account/improve-ux/sponsor-gas/paymasters) guide for more information.
+최상의 사용자 경험을 위해 페이마스터와 함께 `wallet_sendCalls`를 사용하는 것을 권장합니다. 자세한 내용은 [페이마스터](/base-account/improve-ux/sponsor-gas/paymasters) 가이드를 참조하세요.
 
-## Advanced Usage
+## 고급 사용법
 
-### Import an existing account
+### 기존 계정 임포트
 
-If you already have a deployed Smart Contract Account and would like to turn it into a Sub Account of the connected Base Account, you can import it as a Sub Account using the provider RPC method:
+이미 배포된 스마트 컨트랙트 계정이 있고 이를 연결된 Base Account의 서브 어카운트로 만들고 싶다면 프로바이더 RPC 메서드를 사용하여 임포트할 수 있습니다:
 
 ```tsx page.tsx
 const subAccount = await provider.request({
@@ -264,7 +265,7 @@ const subAccount = await provider.request({
       account: {
         type: 'deployed',
         address: '0xYourSmartContractAccountAddress',
-        chainId: 8453 // the chain the account is deployed on
+        chainId: 8453 // 계정이 배포된 체인
       },
     }
   ],
@@ -275,18 +276,17 @@ console.log('Sub Account added:', subAccount.address);
 
 <Note>
 
-Before the Sub Account is imported, you will need to add the Base Account address as an owner of the Sub Account. This currently needs to be done manually
-by calling the [`addOwnerAddress`](https://github.com/coinbase/smart-wallet/blob/a8c6456f3a6d5d2dea08d6336b3be13395cacd42/src/MultiOwnable.sol#L101) or [`addOwnerPublicKey`](https://github.com/coinbase/smart-wallet/blob/a8c6456f3a6d5d2dea08d6336b3be13395cacd42/src/MultiOwnable.sol#L109) functions on the Smart Contract of the Sub Account that was imported and setting the Base Account address as the owner.
+서브 어카운트를 임포트하기 전에 Base Account 주소를 서브 어카운트의 소유자로 추가해야 합니다. 현재 이것은 임포트하려는 서브 어카운트의 스마트 컨트랙트에서 [`addOwnerAddress`](https://github.com/coinbase/smart-wallet/blob/a8c6456f3a6d5d2dea08d6336b3be13395cacd42/src/MultiOwnable.sol#L101) 또는 [`addOwnerPublicKey`](https://github.com/coinbase/smart-wallet/blob/a8c6456f3a6d5d2dea08d6336b3be13395cacd42/src/MultiOwnable.sol#L109) 함수를 수동으로 호출하고 Base Account 주소를 소유자로 설정해야 합니다.
 
-Additionally, only Coinbase Smart Wallet contracts are currently supported for importing as a Sub Account into your Base Account.
+또한 현재 Coinbase 스마트 지갑 컨트랙트만 Base Account의 서브 어카운트로 임포트하는 것을 지원합니다.
 
-The Coinbase Smart Wallet contract ABI can be found on [GitHub](https://github.com/base/account-sdk/blob/master/packages/account-sdk/src/sign/base-account/utils/constants.ts#L8).
+Coinbase 스마트 지갑 컨트랙트 ABI는 [GitHub](https://github.com/base/account-sdk/blob/master/packages/account-sdk/src/sign/base-account/utils/constants.ts#L8)에서 확인할 수 있습니다.
 </Note>
 
 
-### Add Owner Account
+### 소유자 계정 추가
 
-Sub Accounts automatically detect when an ownership update is needed when a signature is required and will prompt the user to approve the update before signing. However, you can also add an owner to a Sub Account manually using the SDK convenience method:
+서브 어카운트는 서명이 필요할 때 소유권 업데이트가 필요한 경우 자동으로 감지하여 서명 전에 사용자에게 업데이트를 승인하도록 프롬프트합니다. 하지만 SDK 편의 메서드를 사용하여 서브 어카운트에 소유자를 수동으로 추가할 수도 있습니다:
 
 ```tsx page.tsx
 const ownerAccount = await sdk.subAccount.addOwner({
@@ -295,71 +295,71 @@ const ownerAccount = await sdk.subAccount.addOwner({
   chainId: base.id,
 });
 
-console.log('Owner added to Sub Account');
+console.log('서브 어카운트에 소유자 추가됨');
 ```
 
-This generates a transaction to call the `addOwnerAddress` or `addOwnerPublicKey` functions on the Sub Account's smart contract to add the owner.
+이는 서브 어카운트의 스마트 컨트랙트에서 `addOwnerAddress` 또는 `addOwnerPublicKey` 함수를 호출하여 소유자를 추가하는 트랜잭션을 생성합니다.
 
 <Note>
-Ownership changes are expected if the user signs in to your app on a new device or browser.
+사용자가 새 기기나 브라우저에서 앱에 로그인하면 소유권 변경이 예상됩니다.
 
-Ensure you do not lose your app's Sub Account signer keys when using the SDK on the server (e.g. Node.js) as updating the owner requires a signature from the user, which cannot be requested from server contexts.
+서버(예: Node.js)에서 SDK를 사용할 때 앱의 서브 어카운트 서명자 키를 잃지 않도록 주의하세요. 소유자를 업데이트하려면 사용자의 서명이 필요하며, 이는 서버 컨텍스트에서 요청할 수 없습니다.
 </Note>
 
-## Auto Spend Permissions
+## 자동 스펜드 퍼미션
 
-Auto Spend Permissions allows Sub Accounts to access funds from their parent Base Account when transaction balances are insufficient. This feature can also establish ongoing spend permissions, enabling future transactions to execute without user approval prompts, reducing friction in your app's transaction flow.
+자동 스펜드 퍼미션을 통해 서브 어카운트는 트랜잭션 잔액이 부족할 때 상위 Base Account에서 자금을 접근할 수 있습니다. 이 기능은 또한 지속적인 스펜드 퍼미션을 설정하여 미래 트랜잭션이 사용자 승인 프롬프트 없이 실행될 수 있게 하여 앱의 트랜잭션 플로우의 마찰을 줄입니다.
 
-This feature is **enabled by default** when using Sub Accounts.
+이 기능은 서브 어카운트 사용 시 **기본적으로 활성화**됩니다.
 
-### How it works
+### 작동 방식
 
-**First-time transaction flow:**
-When a Sub Account attempts its first transaction, Base Account displays a popup for user approval. During this approval process, Base Account:
+**첫 번째 트랜잭션 플로우:**
+서브 어카운트가 첫 번째 트랜잭션을 시도하면 Base Account가 사용자 승인을 위한 팝업을 표시합니다. 이 승인 과정에서 Base Account는:
 
-- Automatically detects any missing tokens (native or ERC-20) needed for the transaction
-- Requests a transfer of the required funds from the parent Base Account to the Sub Account to fulfill the current transaction
-- Allows the user to optionally grant ongoing spend permissions for future transactions in that token
+- 트랜잭션에 필요한 누락된 토큰(네이티브 또는 ERC-20)을 자동으로 감지합니다
+- 현재 트랜잭션을 이행하기 위해 상위 Base Account에서 서브 어카운트로 필요한 자금 전송을 요청합니다
+- 사용자가 선택적으로 해당 토큰에 대한 미래 트랜잭션을 위한 지속적인 스펜드 퍼미션을 부여할 수 있도록 합니다
 
-**Subsequent transactions:**
-If the user granted spend permissions, future transactions follow this priority:
+**이후 트랜잭션:**
+사용자가 스펜드 퍼미션을 부여한 경우, 미래 트랜잭션은 다음 우선순위를 따릅니다:
 
-1. First, attempt using existing Sub Account balances and granted spend permissions
-2. If insufficient, prompt the user to authorize additional transfers and/or spend permissions from their Base Account
+1. 먼저 기존 서브 어카운트 잔액과 부여된 스펜드 퍼미션 사용 시도
+2. 부족한 경우 Base Account에서 추가 전송 및/또는 스펜드 퍼미션 승인을 위해 사용자에게 프롬프트 표시
 
 <Warning>
-Spend permission requests are limited to the first token when multiple transfers are needed for a single transaction. Additional tokens require separate approvals.
+스펜드 퍼미션 요청은 단일 트랜잭션에 여러 전송이 필요한 경우 첫 번째 토큰으로 제한됩니다. 추가 토큰은 별도의 승인이 필요합니다.
 </Warning>
 
 
-### Configuration
+### 설정
 
-If your users' Sub Accounts will be funded manually, you can disable Auto Spend Permissions by setting `funding` to `manual` in your SDK configuration:
+사용자의 서브 어카운트가 수동으로 자금이 조달될 경우 SDK 설정에서 `funding`을 `manual`로 설정하여 자동 스펜드 퍼미션을 비활성화할 수 있습니다:
 
 ```tsx page.tsx
 const sdk = createBaseAccountSDK({
-  appName: 'Base Account SDK Demo',
+  appName: 'Base Account SDK 데모',
   appLogoUrl: 'https://base.org/logo.png',
   appChainIds: [base.id],
   subAccounts: {
-    funding: 'manual', // Disable auto spend permissions
+    funding: 'manual', // 자동 스펜드 퍼미션 비활성화
   }
 });
 ```
 
 
-## Technical Details
+## 기술적 세부사항
 
-Base Account's self-custodial design requires a user passkey prompt for each wallet interaction, such as transactions or message signing. While this ensures user awareness and approval of every wallet interaction, it can impact user experience in applications requiring frequent wallet interactions.
+Base Account의 자기 보관 설계는 트랜잭션이나 메시지 서명과 같은 각 지갑 상호작용마다 사용자 패스키 프롬프트를 요구합니다. 이를 통해 모든 지갑 상호작용에 대한 사용자 인식과 승인이 보장되지만, 빈번한 지갑 상호작용이 필요한 애플리케이션에서는 사용자 경험에 영향을 줄 수 있습니다.
 
-To support Base Account with user experiences that need more developer control over wallet interactions, we've built Sub Accounts in conjunction with [ERC-7895](https://eip.tools/eip/7895), a new wallet RPC for creating hierarchical relationships between wallet accounts.
+개발자가 지갑 상호작용을 더 많이 제어할 수 있는 사용자 경험으로 Base Account를 지원하기 위해, 우리는 [ERC-7895](https://eip.tools/eip/7895)와 함께 서브 어카운트를 구축했습니다. 이는 지갑 계정 간 계층적 관계를 생성하는 새로운 지갑 RPC입니다.
 
-These Sub Accounts are linked to the end user's Base Account through an onchain relationship. When combined with our [Spend Permission feature](/base-account/improve-ux/spend-permissions), this creates a powerful foundation for provisioning and funding app accounts securely, while giving you ample control over building the user experience that makes the most sense for your application.
+이 서브 어카운트들은 온체인 관계를 통해 최종 사용자의 Base Account와 연결됩니다. [스펜드 퍼미션 기능](/base-account/improve-ux/spend-permissions)과 결합하면 앱 계정을 안전하게 프로비저닝하고 자금을 조달하는 강력한 기반을 만들면서, 애플리케이션에 가장 적합한 사용자 경험을 구축하는 데 충분한 제어권을 제공합니다.
 
 
-## Complete Integration Example
+## 완전한 통합 예제
 
-Here's a full React component that demonstrates Sub Account creation and usage:
+서브 어카운트 생성과 사용을 보여주는 전체 React 컴포넌트:
 
 ```tsx page.tsx expandable
 import { createBaseAccountSDK } from "@base-org/account";
@@ -393,23 +393,23 @@ export default function SubAccountDemo() {
   const [loadingUniversal, setLoadingUniversal] = useState(false);
   const [status, setStatus] = useState("");
 
-  // Initialize SDK and crypto account
+  // SDK 및 크립토 계정 초기화
   useEffect(() => {
     const initializeSDK = async () => {
       try {
         const sdkInstance = createBaseAccountSDK({
-          appName: "Sub Account Demo",
+          appName: "서브 어카운트 데모",
           appChainIds: [baseSepolia.id],
         });
 
-        // Get the provider
+        // 프로바이더 가져오기
         const providerInstance = sdkInstance.getProvider();
         setProvider(providerInstance);
 
-        setStatus("SDK initialized - ready to connect");
+        setStatus("SDK 초기화됨 - 연결 준비 완료");
       } catch (error) {
         console.error("SDK initialization failed:", error);
-        setStatus("SDK initialization failed");
+        setStatus("SDK 초기화 실패");
       }
     };
 
@@ -418,15 +418,15 @@ export default function SubAccountDemo() {
 
   const connectWallet = async () => {
     if (!provider) {
-      setStatus("Provider not initialized");
+      setStatus("프로바이더가 초기화되지 않았습니다");
       return;
     }
 
     setLoadingSubAccount(true);
-    setStatus("Connecting wallet...");
+    setStatus("지갑 연결 중...");
 
     try {
-      // Connect to the wallet
+      // 지갑 연결
       const accounts = (await provider.request({
         method: "eth_requestAccounts",
         params: [],
@@ -436,7 +436,7 @@ export default function SubAccountDemo() {
       setUniversalAddress(universalAddr);
       setConnected(true);
 
-      // Check for existing sub account
+      // 기존 서브 어카운트 확인
       const response = (await provider.request({
         method: "wallet_getSubAccounts",
         params: [
@@ -450,13 +450,13 @@ export default function SubAccountDemo() {
       const existing = response.subAccounts[0];
       if (existing) {
         setSubAccount(existing);
-        setStatus("Connected! Existing Sub Account found");
+        setStatus("연결됨! 기존 서브 어카운트 발견");
       } else {
-        setStatus("Connected! No existing Sub Account found");
+        setStatus("연결됨! 기존 서브 어카운트 없음");
       }
     } catch (error) {
       console.error("Connection failed:", error);
-      setStatus("Connection failed");
+      setStatus("연결 실패");
     } finally {
       setLoadingSubAccount(false);
     }
@@ -464,12 +464,12 @@ export default function SubAccountDemo() {
 
   const createSubAccount = async () => {
     if (!provider) {
-      setStatus("Provider not initialized");
+      setStatus("프로바이더가 초기화되지 않았습니다");
       return;
     }
 
     setLoadingSubAccount(true);
-    setStatus("Creating Sub Account...");
+    setStatus("서브 어카운트 생성 중...");
 
     try {
       const newSubAccount = (await provider.request({
@@ -484,10 +484,10 @@ export default function SubAccountDemo() {
       })) as WalletAddSubAccountResponse;
 
       setSubAccount(newSubAccount);
-      setStatus("Sub Account created successfully!");
+      setStatus("서브 어카운트가 성공적으로 생성됨!");
     } catch (error) {
       console.error("Sub Account creation failed:", error);
-      setStatus("Sub Account creation failed");
+      setStatus("서브 어카운트 생성 실패");
     } finally {
       setLoadingSubAccount(false);
     }
@@ -500,12 +500,12 @@ export default function SubAccountDemo() {
       setLoadingState: (loading: boolean) => void
     ) => {
       if (!provider) {
-        setStatus("Provider not available");
+        setStatus("프로바이더를 사용할 수 없습니다");
         return;
       }
 
       setLoadingState(true);
-      setStatus("Sending calls...");
+      setStatus("콜 전송 중...");
 
       try {
         const callsId = (await provider.request({
@@ -514,7 +514,7 @@ export default function SubAccountDemo() {
             {
               version: "2.0",
               atomicRequired: true,
-              chainId: `0x${baseSepolia.id.toString(16)}`, // Convert to hex
+              chainId: `0x${baseSepolia.id.toString(16)}`, // 16진수로 변환
               from,
               calls,
               capabilities: {
@@ -525,10 +525,10 @@ export default function SubAccountDemo() {
           ],
         })) as string;
 
-        setStatus(`Calls sent! Calls ID: ${callsId}`);
+        setStatus(`콜 전송됨! 콜 ID: ${callsId}`);
       } catch (error) {
         console.error("Send calls failed:", error);
-        setStatus("Send calls failed");
+        setStatus("콜 전송 실패");
       } finally {
         setLoadingState(false);
       }
@@ -538,7 +538,7 @@ export default function SubAccountDemo() {
 
   const sendCallsFromSubAccount = useCallback(async () => {
     if (!subAccount) {
-      setStatus("Sub account not available");
+      setStatus("서브 어카운트를 사용할 수 없습니다");
       return;
     }
 
@@ -555,7 +555,7 @@ export default function SubAccountDemo() {
 
   const sendCallsFromUniversal = useCallback(async () => {
     if (!universalAddress) {
-      setStatus("Universal account not available");
+      setStatus("범용 계정을 사용할 수 없습니다");
       return;
     }
 
@@ -572,20 +572,20 @@ export default function SubAccountDemo() {
 
   return (
     <div className="sub-account-demo">
-      <h2>Sub Account Demo</h2>
+      <h2>서브 어카운트 데모</h2>
 
       <div className="status">
         <p>
-          <strong>Status:</strong> {status}
+          <strong>상태:</strong> {status}
         </p>
         {universalAddress && (
           <p>
-            <strong>Universal Account:</strong> {universalAddress}
+            <strong>범용 계정:</strong> {universalAddress}
           </p>
         )}
         {subAccount && (
           <p>
-            <strong>Sub Account:</strong> {subAccount.address}
+            <strong>서브 어카운트:</strong> {subAccount.address}
           </p>
         )}
       </div>
@@ -597,7 +597,7 @@ export default function SubAccountDemo() {
             disabled={loadingSubAccount || !provider}
             className="connect-btn"
           >
-            {loadingSubAccount ? "Connecting..." : "Connect Wallet"}
+            {loadingSubAccount ? "연결 중..." : "지갑 연결"}
           </button>
         ) : !subAccount ? (
           <button
@@ -605,7 +605,7 @@ export default function SubAccountDemo() {
             disabled={loadingSubAccount}
             className="create-btn"
           >
-            {loadingSubAccount ? "Creating..." : "Add Sub Account"}
+            {loadingSubAccount ? "생성 중..." : "서브 어카운트 추가"}
           </button>
         ) : (
           <div>
@@ -614,7 +614,7 @@ export default function SubAccountDemo() {
               disabled={loadingSubAccount}
               className="sub-account-btn"
             >
-              {loadingSubAccount ? "Sending..." : "Send Calls from Sub Account"}
+              {loadingSubAccount ? "전송 중..." : "서브 어카운트에서 콜 전송"}
             </button>
             <button
               onClick={sendCallsFromUniversal}
@@ -622,8 +622,8 @@ export default function SubAccountDemo() {
               className="universal-btn"
             >
               {loadingUniversal
-                ? "Sending..."
-                : "Send Calls from Universal Account"}
+                ? "전송 중..."
+                : "범용 계정에서 콜 전송"}
             </button>
           </div>
         )}
@@ -685,5 +685,5 @@ export default function SubAccountDemo() {
 }
 ```
 
-## Video Guide
-<iframe width="560" height="315" src="https://www.youtube.com/embed/M2WQ3astqQo?si=IUiHVmOrPFL-kVCL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+## 동영상 가이드
+<iframe width="560" height="315" src="https://www.youtube.com/embed/M2WQ3astqQo?si=IUiHVmOrPFL-kVCL" title="YouTube 동영상 플레이어" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

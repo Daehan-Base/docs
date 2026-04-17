@@ -1,55 +1,56 @@
 ---
-title: Static Docs Files
-sidebarTitle: Static Docs Files
-description: Use llms.txt and llms-full.txt to give AI assistants access to Base documentation.
+title: 정적 문서 파일
+sidebarTitle: 정적 문서 파일
+description: llms.txt와 llms-full.txt를 사용하여 AI 어시스턴트에게 Base 문서 접근을 제공합니다.
+keywords: ["llms.txt", "llms-full.txt", "정적 문서", "AI 어시스턴트", "Cursor", "Claude Code", "Base 문서", "static docs", "AI assistant", "Base documentation"]
 ---
 
-## Documentation index
+## 문서 인덱스
 
-Fetch the complete documentation index at: [https://docs.base.org/llms.txt](https://docs.base.org/llms.txt)
+전체 문서 인덱스를 가져오세요: [https://docs.base.org/llms.txt](https://docs.base.org/llms.txt)
 
-Use this file to discover all available pages before exploring further.
+이 파일을 통해 더 깊이 탐색하기 전에 사용 가능한 모든 페이지를 확인할 수 있습니다.
 
-## Full documentation file
+## 전체 문서 파일
 
-If your AI tool doesn't support MCP yet, you can use a static documentation file instead. This gives your AI assistant the entire Base documentation as one text file.
+AI 도구가 아직 MCP를 지원하지 않는 경우 정적 문서 파일을 대신 사용할 수 있습니다. 이를 통해 AI 어시스턴트가 전체 Base 문서를 하나의 텍스트 파일로 받을 수 있습니다.
 
 <Warning>
-  The static `llms-full.txt` file is a snapshot and may not include the latest updates. Use [MCP](/get-started/docs-mcp) when possible for always-current docs.
+  정적 `llms-full.txt` 파일은 스냅샷이므로 최신 업데이트가 포함되지 않을 수 있습니다. 가능하면 항상 최신 문서를 위해 [MCP](/get-started/docs-mcp)를 사용하세요.
 </Warning>
 
-### Setup with Cursor
+### Cursor 설정
 
-[Cursor](https://cursor.com/) is an AI-powered code editor built as a fork of VS Code with features like AI code completion and natural language editing.
+[Cursor](https://cursor.com/)는 AI 코드 완성 및 자연어 편집과 같은 기능을 갖춘 VS Code 포크로 빌드된 AI 기반 코드 에디터입니다.
 
 <Steps>
-  <Step title="Open docs settings">
-    Go to **Settings** > **Features** > **Docs**.
+  <Step title="문서 설정 열기">
+    **설정** > **Features** > **Docs**로 이동합니다.
   </Step>
 
-  <Step title="Add Base docs">
-    Click **Add new doc** and paste: `https://docs.base.org/llms-full.txt`
+  <Step title="Base 문서 추가">
+    **Add new doc**을 클릭하고 다음을 붙여넣기 합니다: `https://docs.base.org/llms-full.txt`
   </Step>
 
-  <Step title="Reference in chat">
-    Use `@docs -> Base` in your AI chat to reference the documentation.
+  <Step title="채팅에서 참조">
+    AI 채팅에서 `@docs -> Base`를 사용하여 문서를 참조합니다.
   </Step>
 </Steps>
 
-### Setup with Claude Code
+### Claude Code 설정
 
-[Claude Code](https://docs.claude.com/en/docs/claude-code/overview) is an agentic coding tool that lives in your terminal and understands your codebase.
+[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)는 터미널에서 실행되고 코드베이스를 이해하는 에이전트 코딩 도구입니다.
 
 <Steps>
-  <Step title="Download the docs file">
-    Download the static documentation file from: [https://docs.base.org/llms-full.txt](https://docs.base.org/llms-full.txt)
+  <Step title="문서 파일 다운로드">
+    정적 문서 파일을 다운로드합니다: [https://docs.base.org/llms-full.txt](https://docs.base.org/llms-full.txt)
   </Step>
 
-  <Step title="Add to your project">
-    Save the file in your project directory or a known location on your system.
+  <Step title="프로젝트에 추가">
+    파일을 프로젝트 디렉토리 또는 시스템의 알려진 위치에 저장합니다.
   </Step>
 
-  <Step title="Reference in chat">
-    Use the `/read` command or drag and drop the file path to include the documentation in your conversation. Claude Code will then have access to the full Base documentation for that session.
+  <Step title="채팅에서 참조">
+    `/read` 명령을 사용하거나 파일 경로를 드래그 앤 드롭하여 대화에 문서를 포함합니다. Claude Code는 해당 세션에서 전체 Base 문서에 접근할 수 있게 됩니다.
   </Step>
 </Steps>

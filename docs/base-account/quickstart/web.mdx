@@ -1,31 +1,31 @@
 ---
 title: "Web (HTML + JS)"
-description: "Integrate Sign in with Base and Base Pay using nothing but HTML and JavaScript."
+description: "HTML과 JavaScript만으로 Base 로그인과 Base Pay를 연동하는 방법을 알아보세요."
+keywords: ["Base Account", "베이스 어카운트", "퀵스타트", "quickstart", "HTML", "JavaScript", "Base Pay", "USDC 결제"]
 ---
 
-This quick-start shows the **minimum** code required to add Sign in with Base and Base Pay to any web page using nothing but the Base Account SDK. No frameworks, no additional libraries.
+이 퀵스타트는 HTML과 JavaScript만 사용하여 Base Account SDK로 Base 로그인과 Base Pay를 웹 페이지에 추가하는 **최소한의** 코드를 보여줍니다. 프레임워크나 추가 라이브러리는 필요하지 않습니다.
 
 <Note>
-  **Interactive Playground:** Want to test the SDK functions before integrating?
-  Try our [Base Pay SDK
-  Playground](https://base.github.io/account-sdk/pay-playground) to experiment
-  with `pay()` and `getPaymentStatus()` functions.
+  **인터랙티브 플레이그라운드:** SDK 함수를 연동 전에 테스트해보고 싶으신가요?
+  [Base Pay SDK
+  Playground](https://base.github.io/account-sdk/pay-playground)에서 `pay()`와 `getPaymentStatus()` 함수를 직접 실험해보세요.
 </Note>
 
 <Tip>
-**Do you prefer video content?**
+**영상 콘텐츠를 선호하시나요?**
 
-There is a video guide that covers the implementation in detail in the [last section of this page](#video-guide).
+이 페이지 [마지막 섹션](#video-guide)에서 구현 내용을 자세히 다루는 영상 가이드를 확인하세요.
 
 </Tip>
 
-## 1. Install the SDK (Optional)
+## 1. SDK 설치 (선택 사항)
 
-You can use the Base Account SDK in two ways:
+Base Account SDK는 두 가지 방법으로 사용할 수 있습니다:
 
-### Option A: CDN (No installation required)
+### 옵션 A: CDN (설치 불필요)
 
-Just include the script tag in your HTML - no build tools needed!
+HTML에 스크립트 태그만 추가하면 됩니다. 빌드 도구가 필요 없습니다!
 
 ```html index.html
 [...rest of your code]
@@ -33,11 +33,11 @@ Just include the script tag in your HTML - no build tools needed!
 [...rest of your code]
 ```
 
-For a full example, see [example](#2-copy-paste-this-html-file) below.
+전체 예시는 아래 [예시](#2-copy-paste-this-html-file)를 참고하세요.
 
-### Option B: NPM Package
+### 옵션 B: NPM 패키지
 
-If you prefer to install locally:
+로컬 설치를 원하시는 경우:
 
 <CodeGroup>
 ```bash npm
@@ -58,7 +58,7 @@ bun add @base-org/account
 
 </CodeGroup>
 
-Then use ES modules:
+그런 다음 ES 모듈을 사용하세요:
 
 ```html index.html
 <script type="module">
@@ -71,9 +71,9 @@ Then use ES modules:
 </script>
 ```
 
-This guide uses the CDN approach for simplicity.
+이 가이드에서는 간단함을 위해 CDN 방식을 사용합니다.
 
-## 2. Copy-paste this HTML file
+## 2. 이 HTML 파일을 복사해서 붙여넣기
 
 ```html index.html expandable
 <!DOCTYPE html>
@@ -184,9 +184,9 @@ This guide uses the CDN approach for simplicity.
 </html>
 ```
 
-## 3. Serve the file
+## 3. 파일 서빙
 
-Any static server will work:
+모든 정적 서버에서 동작합니다:
 
 ```bash
 npx serve .
@@ -194,21 +194,21 @@ npx serve .
 python -m http.server
 ```
 
-Open http://localhost:3000, click **Sign in with Base** (optional) and then **Pay with Base**, approve the transaction, and you've sent 5 USDC on Base Sepolia—done! 🎉
+http://localhost:3000을 열고, **Sign in with Base** (선택 사항)를 클릭한 후 **Pay with Base**를 클릭하고 트랜잭션을 승인하면 Base Sepolia에서 5 USDC를 전송 완료! 🎉
 
-## Next steps
+## 다음 단계
 
-- **[Add Sign In With Base Button](/base-account/reference/ui-elements/sign-in-with-base-button)** – implement full SIWE authentication with backend verification
-- **[Add Base Pay Button](/base-account/reference/ui-elements/base-pay-button)** – collect user information during payment flow
+- **[사용자 인증 가이드](/base-account/guides/authenticate-users)** – 백엔드 검증을 포함한 전체 SIWE 인증 구현
+- **[결제 수락 가이드](/base-account/guides/accept-payments)** – 결제 흐름에서 사용자 정보 수집
 
 <Warning>
-**Please Follow the Brand Guidelines**
+**브랜드 가이드라인을 준수해 주세요**
 
-If you intend on using the `SignInWithBaseButton` or `BasePayButton`, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+`SignInWithBaseButton` 또는 `BasePayButton`을 사용하려면 애플리케이션 전반의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 
 </Warning>
 
-## Video Guide
+## 영상 가이드
 <iframe
   width="560"
   height="315"

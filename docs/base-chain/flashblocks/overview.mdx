@@ -1,84 +1,85 @@
 ---
-title: Flashblocks Overview
-sidebarTitle: Overview
-description: Understand the sequencer architecture, block building algorithm, and integration options for Flashblocks on Base.
+title: 플래시블록 개요
+sidebarTitle: 개요
+description: 'Base의 플래시블록 시퀀서 아키텍처, 블록 빌딩 알고리즘, 통합 옵션에 대해 설명합니다. 200ms 사전 확인으로 트랜잭션 지연을 크게 줄이는 방법을 안내합니다.'
+keywords: ['플래시블록', 'Flashblocks', '사전 확인', 'preconfirmation', '200ms', '블록 빌딩', 'flashblocks overview']
 ---
 
-## What are Flashblocks?
+## 플래시블록이란?
 
-Flashblocks introduce **200ms** incremental state updates to Base, significantly reducing perceived latency for users. 
+플래시블록은 Base에 **200ms** 단위의 증분 상태 업데이트를 도입하여 사용자가 체감하는 지연을 크게 줄입니다.
 
-Built in collaboration with [Flashbots](https://www.flashbots.net/), this mechanism streams sub-blocks within the standard 2-second block interval, providing near-instant sequencer preconfirmations, allowing applications to reflect state changes long before the full block is gossiped to the rest of the network. 
+[Flashbots](https://www.flashbots.net/)와의 협업으로 구축된 이 메커니즘은 표준 2초 블록 간격 내에서 서브 블록을 스트리밍하여 즉각적인 시퀀서 사전 확인을 제공합니다. 이를 통해 전체 블록이 나머지 네트워크에 전파되기 훨씬 전에 애플리케이션이 상태 변경을 반영할 수 있습니다.
 
 <Note>
-Flashblocks are always live on Base. All blocks are built by the Flashblocks builder. Apps can choose whether to consume preconfirmations or wait for standard 2-second block finality.
+플래시블록은 Base에서 항상 활성화되어 있습니다. 모든 블록은 플래시블록 빌더에 의해 구축됩니다. 앱은 사전 확인을 사용할지, 아니면 표준 2초 블록 최종성을 기다릴지 선택할 수 있습니다.
 </Note>
 
-### Key Concepts
+### 핵심 개념
 
-| Term | Definition |
+| 용어 | 정의 |
 |------|------------|
-| **Flashblock** | A 200ms sub-block containing a portion of the full block's transactions |
-| **Preconfirmation** | An ultra-fast signal that a transaction will be included, before the full block is sealed |
-| **Full Block** | A series of 10 Flashblocks combined to form the complete 2-second block |
+| **플래시블록** | 전체 블록 트랜잭션의 일부를 포함하는 200ms 서브 블록 |
+| **사전 확인** | 전체 블록이 봉인되기 전에 트랜잭션이 포함될 것이라는 초고속 신호 |
+| **전체 블록** | 완전한 2초 블록을 형성하는 10개의 플래시블록 시리즈 |
 
-Each block contains **10 Flashblocks** (indexes 1-10), each arriving every 200ms. Index 0 exists but only contains system transactions. See [Gas & Transaction Sizing](/base-chain/flashblocks/app-integration#gas-&-transaction-sizing) for how gas budgets work.
+각 블록에는 **10개의 플래시블록**(인덱스 1-10)이 포함되며, 각각 200ms마다 도착합니다. 인덱스 0은 존재하지만 시스템 트랜잭션만 포함합니다. 가스 예산 작동 방식은 [가스 및 트랜잭션 크기](/base-chain/flashblocks/app-integration#gas-&-transaction-sizing)를 참조하세요.
 
 
-## Architecture
+## 아키텍처
 
-For details on the sequencer system and Flashblocks infrastructure components (rollup-boost, op-rbuilder, websocket-proxy, and base), see the [Architecture](/base-chain/flashblocks/architecture) page.
+시퀀서 시스템 및 플래시블록 인프라 구성 요소(rollup-boost, op-rbuilder, websocket-proxy, base)에 대한 자세한 내용은 [아키텍처](/base-chain/flashblocks/architecture) 페이지를 참조하세요.
 
-## Transaction Lifecycle
+## 트랜잭션 라이프사이클
 
-When you send a transaction to Base, here's what happens:
+Base로 트랜잭션을 전송하면 다음과 같은 과정이 발생합니다:
 
-### 1. Submission
+### 1. 제출
 ```
-User → DNS (mainnet.base.org) → Load Balancer → Proxyd → Mempool
+사용자 → DNS (mainnet.base.org) → 로드 밸런서 → Proxyd → 멤풀
 ```
 
-The transaction reaches the private mempool and is inserted into the txpool as pending.
+트랜잭션이 프라이빗 멤풀에 도달하고 대기 중으로 txpool에 삽입됩니다.
 
-### 2. Distribution
-The mempool maintains P2P connections with execution layers (op-reth, op-rbuilder), ensuring all pending transactions are synced for block building.
+### 2. 배포
+멤풀은 실행 레이어(op-reth, op-rbuilder)와 P2P 연결을 유지하여 모든 대기 중인 트랜잭션이 블록 빌딩을 위해 동기화되도록 합니다.
 
-### 3. Block Building
-During each 200ms block building loop, op-rbuilder selects transactions based on:
+### 3. 블록 빌딩
+각 200ms 블록 빌딩 루프 동안 op-rbuilder는 다음을 기반으로 트랜잭션을 선택합니다:
 
-1. **Transaction fee** — transactions are ordered by fee (highest first)
-2. **Gas limit and remaining capacity** — each Flashblock `j` can use up to `j/10` of the total block gas limit
+1. **트랜잭션 수수료** — 트랜잭션은 수수료 순으로 정렬됩니다(높은 것 먼저)
+2. **가스 한도 및 남은 용량** — 각 플래시블록 `j`는 총 블록 가스 한도의 최대 `j/10`을 사용할 수 있습니다
 
 <Note>
-**Dynamic Mempool:** The builder uses a dynamic mempool that continuously accepts new transactions while building. This minimizes inclusion latency but means a late-arriving high-fee transaction may appear after an already-committed lower-fee transaction within the same Flashblock. This is expected behavior, not a violation of fee priority—transactions are ordered by fee *at the time they're selected*.
+**동적 멤풀:** 빌더는 빌드 중에 지속적으로 새 트랜잭션을 수락하는 동적 멤풀을 사용합니다. 이는 포함 지연을 최소화하지만 나중에 도착한 높은 수수료 트랜잭션이 동일한 플래시블록 내의 이미 커밋된 낮은 수수료 트랜잭션 이후에 나타날 수 있음을 의미합니다. 이는 예상된 동작으로, 버그가 아닙니다—트랜잭션은 *선택 시점*의 수수료로 정렬됩니다.
 </Note>
 
-### 4. Block Building Algorithm
+### 4. 블록 빌딩 알고리즘
 
-The builder follows this process for each 2-second block:
+빌더는 각 2초 블록에 대해 다음 과정을 따릅니다:
 
 ```
-FOR each flashblock j FROM 0 TO 10:
-    1. Wait until next 200ms window
-    2. Calculate available gas: (j / 10) × total_block_gas_limit
-    3. Sort pending transactions by fee (descending)
-    4. Select top transactions that fit within available gas
-    5. Execute transactions and update state
-    6. Stream flashblock to websocket-proxy
+각 플래시블록 j (0 ~ 10):
+    1. 다음 200ms 창까지 대기
+    2. 사용 가능한 가스 계산: (j / 10) × 총_블록_가스_한도
+    3. 수수료 기준으로 대기 트랜잭션 정렬 (내림차순)
+    4. 사용 가능한 가스에 맞는 상위 트랜잭션 선택
+    5. 트랜잭션 실행 및 상태 업데이트
+    6. websocket-proxy로 플래시블록 스트리밍
 ```
 
 <Note>
-**Index 0** contains only system transactions and doesn't use any gas limit. **Indexes 1-10** are the actual Flashblocks that pull pending transactions from the txpool.
+**인덱스 0**은 시스템 트랜잭션만 포함하며 가스 한도를 사용하지 않습니다. **인덱스 1-10**은 txpool에서 대기 중인 트랜잭션을 가져오는 실제 플래시블록입니다.
 </Note>
 
-### 5. Preconfirmation Delivery
-Once a transaction is included in a Flashblock, it's streamed to the websocket-proxy, which RPC nodes listen to. When you call a Flashblocks-aware RPC method (like `eth_getTransactionReceipt`), the node retrieves the preconfirmed data from its cache.
+### 5. 사전 확인 전달
+트랜잭션이 플래시블록에 포함되면 websocket-proxy로 스트리밍되고, RPC 노드가 이를 수신합니다. 플래시블록 인식 RPC 메서드(예: `eth_getTransactionReceipt`)를 호출하면 노드가 캐시에서 사전 확인된 데이터를 검색합니다.
 
 <Info>
-For the complete infrastructure stream schema, see the [Flashblocks API Overview](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview) reference: [Flashblock](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#flashblock-object), [Diff](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#diff-object), [Metadata](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#metadata-object), [Receipt](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#receipt-object). 
+전체 인프라 스트림 스키마는 [플래시블록 API 개요](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview) 참조 문서를 확인하세요: [플래시블록](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#flashblock-object), [Diff](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#diff-object), [메타데이터](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#metadata-object), [영수증](/base-chain/api-reference/flashblocks-api/flashblocks-api-overview#receipt-object).
 </Info>
 
-## Further Reading
-- [FAQ](/base-chain/flashblocks/faq) — Common questions about Flashblocks
-- [Block Building](/base-chain/network-information/block-building) — Detailed block ordering configuration
-- [Flashblocks Deep Dive](https://blog.base.dev/flashblocks-deep-dive) — Engineering blog post with implementation details
+## 추가 자료
+- [FAQ](/base-chain/flashblocks/faq) — 플래시블록에 대한 일반적인 질문
+- [블록 빌딩](/base-chain/network-information/block-building) — 상세한 블록 순서화 설정
+- [플래시블록 심층 분석](https://blog.base.dev/flashblocks-deep-dive) — 구현 세부 사항이 담긴 엔지니어링 블로그 게시물

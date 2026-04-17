@@ -1,32 +1,33 @@
 ---
 title: "RainbowKit"
-description: "Integrate Base Account with RainbowKit"
+description: "Base Account와 RainbowKit 통합하기"
+keywords: ["RainbowKit", "Base Account", "지갑 연결", "wagmi", "React"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-## Overview
+## 개요
 
-[RainbowKit](https://www.rainbowkit.com/) is a React library that makes it easy to add wallet sign-in to your onchain application. It's designed to work out-of-the-box and includes native support for Base Account.
+[RainbowKit](https://www.rainbowkit.com/)은 온체인 애플리케이션에 지갑 로그인 기능을 손쉽게 추가할 수 있는 React 라이브러리입니다. 즉시 사용 가능하도록 설계되었으며 Base Account를 기본 지원합니다.
 
-By integrating RainbowKit with Base Account, you can provide your users with a seamless onboarding experience while maintaining access to the full Base Account feature set.
+RainbowKit과 Base Account를 통합하면 전체 Base Account 기능 세트에 대한 접근을 유지하면서 사용자에게 원활한 온보딩 경험을 제공할 수 있습니다.
 
-### What you'll achieve
+### 달성할 내용
 
-By the end of this guide, you will:
+이 가이드를 마치면 다음을 할 수 있습니다:
 
-* Set up RainbowKit with Base Account support
-* Learn how to use both `ConnectButton` and `WalletButton` components
-* Configure your app to prioritize Base Account as the primary wallet option
-* Obtain and configure a Reown project ID (required for RainbowKit projects)
+* Base Account 지원으로 RainbowKit 설정
+* `ConnectButton`과 `WalletButton` 컴포넌트 사용 방법 습득
+* Base Account를 기본 지갑 옵션으로 우선시하도록 앱 설정
+* Reown 프로젝트 ID 획득 및 설정 (RainbowKit 프로젝트에 필수)
 
-You can jump ahead and use the Base Account RainbowKit Template to get started:
+아래 Base Account RainbowKit 템플릿으로 바로 시작할 수 있습니다:
 
-<GithubRepoCard title="Base Account RainbowKit Template" githubUrl="https://github.com/base/demos/tree/master/base-account/base-account-rainbow-template" />
+<GithubRepoCard title="Base Account RainbowKit 템플릿" githubUrl="https://github.com/base/demos/tree/master/base-account/base-account-rainbow-template" />
 
-## Installation
+## 설치
 
-After [creating a new Next.js project](https://nextjs.org/docs/app/getting-started/installation), install the required dependencies:
+[새 Next.js 프로젝트 생성](https://nextjs.org/docs/app/getting-started/installation) 후 필요한 의존성을 설치합니다:
 
 <CodeGroup>
   ```bash npm
@@ -47,79 +48,79 @@ After [creating a new Next.js project](https://nextjs.org/docs/app/getting-start
 </CodeGroup>
 
 <Tip>
-**Access the latest version of the Base Account SDK (Recommended)**
+**최신 버전의 Base Account SDK 접근 (권장)**
 
-It is {<u>HIGHLY RECOMMENDED</u>} to access the latest version of the Base Account SDK in order to get the latest features and bug fixes.
+최신 기능과 버그 수정을 받으려면 최신 버전의 Base Account SDK를 사용하는 것을 {<u>강력히 권장</u>}합니다.
 
-To do this, you can use the following command to override it:
+다음 명령어로 오버라이드할 수 있습니다:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="latest"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "latest" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "latest" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 </CodeGroup>
 
-Or you can use a specific version by adding the version to the overrides:
+특정 버전을 사용하려면 오버라이드에 버전을 추가하세요:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="2.2.0"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "2.2.0" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
 </CodeGroup>
 
-Make sure to delete your `node_modules` and `package-lock.json` and run a new install to ensure the overrides are applied.
+오버라이드가 적용되도록 `node_modules`와 `package-lock.json`을 삭제하고 새로 설치해야 합니다.
 
 </Tip>
 
-## Get Your Reown Project ID
+## Reown 프로젝트 ID 획득
 
-Before you can use RainbowKit with Base Account, you need to obtain a project ID from Reown Cloud.
+Base Account와 함께 RainbowKit을 사용하려면 Reown Cloud에서 프로젝트 ID를 획득해야 합니다.
 
-1. Visit [Reown Cloud Dashboard](https://dashboard.reown.com/)
-2. Sign up for a free account or log in if you already have one
-3. Create a new project and copy the project ID.
+1. [Reown Cloud 대시보드](https://dashboard.reown.com/) 방문
+2. 무료 계정에 가입하거나 이미 계정이 있으면 로그인
+3. 새 프로젝트를 생성하고 프로젝트 ID를 복사합니다.
 
-## Configuration
+## 설정
 
-### 1. Configure Wagmi with RainbowKit
+### 1. Wagmi를 RainbowKit으로 설정
 
-Create a `wagmi.ts` file in your `src` directory to configure your blockchain connections and wallet options:
+`src` 디렉토리에 블록체인 연결 및 지갑 옵션을 설정하는 `wagmi.ts` 파일을 생성합니다:
 
 ```tsx src/wagmi.ts
 import { getDefaultConfig } from '@rainbow-me/rainbowkit';
@@ -130,36 +131,36 @@ import {
 
 export const config = getDefaultConfig({
   appName: 'My Base Account App',
-  projectId: 'YOUR_PROJECT_ID', // Replace with your Reown project ID
+  projectId: 'YOUR_PROJECT_ID', // Reown 프로젝트 ID로 교체
   chains: [
     mainnet,
     base
   ],
-  ssr: true, // Enable server-side rendering support
+  ssr: true, // 서버 사이드 렌더링 지원 활성화
 });
 ```
 
 <Warning>
-  **Replace YOUR_PROJECT_ID**
+  **YOUR_PROJECT_ID 교체 필수**
 
-  Make sure to replace `'YOUR_PROJECT_ID'` with the actual project ID you obtained from [Reown Cloud](https://dashboard.reown.com/).
+  `'YOUR_PROJECT_ID'`를 [Reown Cloud](https://dashboard.reown.com/)에서 획득한 실제 프로젝트 ID로 반드시 교체하세요.
 
-  For production applications, use environment variables:
+  프로덕션 애플리케이션의 경우 환경 변수를 사용하세요:
 
   ```typescript
   projectId: process.env.NEXT_PUBLIC_REOWN_PROJECT_ID!,
   ```
 
-  And add to your `.env.local`:
+  그리고 `.env.local`에 추가하세요:
 
   ```bash
   NEXT_PUBLIC_REOWN_PROJECT_ID=your_project_id_here
   ```
 </Warning>
 
-### 2. Set up RainbowKit Provider
+### 2. RainbowKit 프로바이더 설정
 
-Wrap your application with the necessary providers in your `_app.tsx`:
+`_app.tsx`에서 필요한 프로바이더로 애플리케이션을 래핑합니다:
 
 ```tsx src/pages/_app.tsx
 import '../styles/global.css';
@@ -189,13 +190,13 @@ function MyApp({ Component, pageProps }: AppProps) {
 export default MyApp;
 ```
 
-## Usage
+## 사용법
 
-RainbowKit provides two main components for wallet connections: `ConnectButton` and `WalletButton`. Both components support Base Account out of the box.
+RainbowKit은 지갑 연결을 위한 두 가지 주요 컴포넌트를 제공합니다: `ConnectButton`과 `WalletButton`. 두 컴포넌트 모두 Base Account를 기본 지원합니다.
 
-### Option 1: Using ConnectButton
+### 옵션 1: ConnectButton 사용
 
-The `ConnectButton` is RainbowKit's all-in-one wallet connection component. It displays the wallet connection modal with all available wallets, including Base Account.
+`ConnectButton`은 RainbowKit의 올인원 지갑 연결 컴포넌트입니다. Base Account를 포함한 모든 사용 가능한 지갑과 함께 지갑 연결 모달을 표시합니다.
 
 ```tsx src/pages/index.tsx
 import { ConnectButton } from '@rainbow-me/rainbowkit';
@@ -218,14 +219,14 @@ const Home: NextPage = () => {
 export default Home;
 ```
 
-When implemented, this is what it will look like:
+구현하면 다음과 같이 표시됩니다:
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/RainbowKitWalletWindow.png" alt="RainbowKit Wallet Window" style={{ width: '600px', height: 'auto' }} />
+  <img src="/images/base-account/RainbowKitWalletWindow.png" alt="RainbowKit 지갑 창" style={{ width: '600px', height: 'auto' }} />
 </div>
 
-### Option 2: Using WalletButton for Base Account
+### 옵션 2: Base Account용 WalletButton 사용
 
-The `WalletButton` component provides a direct connection to a specific wallet. This is ideal when you want to highlight Base Account as the primary wallet option.
+`WalletButton` 컴포넌트는 특정 지갑에 직접 연결합니다. Base Account를 기본 지갑 옵션으로 강조하고 싶을 때 이상적입니다.
 
 ```tsx src/pages/index.tsx
 import { WalletButton } from '@rainbow-me/rainbowkit';
@@ -248,16 +249,16 @@ const Home: NextPage = () => {
 export default Home;
 ```
 
-When implemented, this is what it will look like:
+구현하면 다음과 같이 표시됩니다:
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/BaseAccountButton.png" alt="Base Account Button" style={{ width: '200px', height: 'auto' }} />
+  <img src="/images/base-account/BaseAccountButton.png" alt="Base Account 버튼" style={{ width: '200px', height: 'auto' }} />
 </div>
 
-## Advanced Configuration
+## 고급 설정
 
-### Prioritize Base Account in Wallet List
+### 지갑 목록에서 Base Account 우선 표시
 
-To make Base Account appear first in the wallet connection modal, you can customize the wallet order:
+지갑 연결 모달에서 Base Account가 먼저 표시되도록 지갑 순서를 커스터마이징할 수 있습니다:
 
 ```tsx src/wagmi.ts
 import { getDefaultConfig } from '@rainbow-me/rainbowkit';
@@ -268,19 +269,19 @@ export const config = getDefaultConfig({
   projectId: process.env.NEXT_PUBLIC_REOWN_PROJECT_ID!,
   chains: [base, mainnet, sepolia],
   ssr: true,
-  // Wallet configuration
+  // 지갑 설정
   wallets: [
     {
-      groupName: 'Recommended',
-      wallets: ['baseAccount'], // Base Account appears first
+      groupName: '추천',
+      wallets: ['baseAccount'], // Base Account가 먼저 표시
     },
   ],
 });
 ```
 
-### Customize RainbowKit Theme
+### RainbowKit 테마 커스터마이징
 
-RainbowKit supports extensive theming options:
+RainbowKit은 광범위한 테마 옵션을 지원합니다:
 
 ```tsx src/pages/_app.tsx
 import { RainbowKitProvider, darkTheme } from '@rainbow-me/rainbowkit';
@@ -291,7 +292,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       <QueryClientProvider client={queryClient}>
         <RainbowKitProvider
           theme={darkTheme({
-            accentColor: '#0052FF', // Base blue
+            accentColor: '#0052FF', // Base 블루
             accentColorForeground: 'white',
             borderRadius: 'medium',
           })}
@@ -304,9 +305,9 @@ function MyApp({ Component, pageProps }: AppProps) {
 }
 ```
 
-### Access Wallet Connection State
+### 지갑 연결 상태 접근
 
-Use wagmi hooks to access wallet connection state throughout your app:
+앱 전체에서 지갑 연결 상태에 접근하려면 wagmi 훅을 사용합니다:
 
 ```tsx
 import { useAccount, useDisconnect, useEnsName } from 'wagmi';
@@ -316,20 +317,20 @@ function Profile() {
   const { disconnect } = useDisconnect();
   const { data: ensName } = useEnsName({ address });
 
-  if (!isConnected) return <div>Not connected</div>;
+  if (!isConnected) return <div>연결되지 않음</div>;
 
   return (
     <div>
-      <p>Connected to {ensName ?? address}</p>
-      <button onClick={() => disconnect()}>Disconnect</button>
+      <p>{ensName ?? address}에 연결됨</p>
+      <button onClick={() => disconnect()}>연결 해제</button>
     </div>
   );
 }
 ```
 
-### Switch Networks Programmatically
+### 프로그래밍 방식으로 네트워크 전환
 
-Allow users to switch between different chains:
+사용자가 다른 체인으로 전환할 수 있도록 허용합니다:
 
 ```tsx
 import { useSwitchChain } from 'wagmi';
@@ -341,28 +342,28 @@ function NetworkSwitcher() {
   return (
     <div>
       <button onClick={() => switchChain({ chainId: base.id })}>
-        Switch to Base
+        Base로 전환
       </button>
       <button onClick={() => switchChain({ chainId: mainnet.id })}>
-        Switch to Mainnet
+        Mainnet으로 전환
       </button>
     </div>
   );
 }
 ```
 
-## Best Practices
+## 모범 사례
 
-<Card title="Use Environment Variables" icon="shield-check">
-  Store sensitive configuration like your Reown project ID in environment variables, not in your code:
+<Card title="환경 변수 사용" icon="shield-check">
+  Reown 프로젝트 ID와 같은 민감한 설정을 코드에 직접 넣지 말고 환경 변수에 저장하세요:
 
   ```bash .env.local
   NEXT_PUBLIC_REOWN_PROJECT_ID=your_project_id_here
   ```
 </Card>
 
-<Card title="Enable SSR Support" icon="server">
-  Always set `ssr: true` in your wagmi config for Next.js applications to avoid hydration issues:
+<Card title="SSR 지원 활성화" icon="server">
+  하이드레이션 문제를 방지하기 위해 Next.js 애플리케이션의 wagmi 설정에 항상 `ssr: true`를 설정하세요:
 
   ```typescript
   export const config = getDefaultConfig({
@@ -372,38 +373,38 @@ function NetworkSwitcher() {
   ```
 </Card>
 
-<Card title="Prioritize Base Chain" icon="link">
-  Put Base as the first chain in your configuration to make it the default:
+<Card title="Base 체인 우선 설정" icon="link">
+  Base를 기본값으로 설정하려면 설정에서 첫 번째 체인으로 배치하세요:
 
   ```typescript
   chains: [base, mainnet, ...otherChains]
   ```
 </Card>
 
-<Card title="Keep Dependencies Updated" icon="arrow-up">
-  Regularly update RainbowKit, wagmi, and viem to get the latest Base Account features and security patches:
+<Card title="의존성 최신 유지" icon="arrow-up">
+  최신 Base Account 기능과 보안 패치를 받기 위해 RainbowKit, wagmi, viem을 정기적으로 업데이트하세요:
 
   ```bash
   npm update @rainbow-me/rainbowkit wagmi viem
   ```
 </Card>
 
-## Next Steps
+## 다음 단계
 
-Now that you have RainbowKit configured with Base Account, you can:
+Base Account로 RainbowKit을 설정했다면 이제 다음을 할 수 있습니다:
 
 <CardGroup cols={2}>
-  <Card title="Explore Base Account Features" icon="code" href="https://docs.base.org/base-account">
-    Learn more about Base Account and its features
+  <Card title="Base Account 기능 탐색" icon="code" href="https://docs.base.org/base-account">
+    Base Account와 그 기능에 대해 자세히 알아보기
   </Card>
-  <Card title="Explore RainbowKit Docs" icon="code" href="https://www.rainbowkit.com/docs/introduction">
-    Learn more about RainbowKit and its features
+  <Card title="RainbowKit 문서 탐색" icon="code" href="https://www.rainbowkit.com/docs/introduction">
+    RainbowKit과 그 기능에 대해 자세히 알아보기
   </Card>
   
-  <Card title="Explore Wagmi Docs" icon="hook" href="https://wagmi.sh/react/hooks">
-    Learn more about wagmi and its features
+  <Card title="Wagmi 문서 탐색" icon="hook" href="https://wagmi.sh/react/hooks">
+    wagmi와 그 기능에 대해 자세히 알아보기
   </Card>
-  <Card title="Join the Base Community" icon="code" href="https://discord.com/invite/buildonbase">
-    Join the Base community and get help from other developers
+  <Card title="Base 커뮤니티 참여" icon="code" href="https://discord.com/invite/buildonbase">
+    Base 커뮤니티에 참여하고 다른 개발자들의 도움 받기
   </Card>
 </CardGroup>

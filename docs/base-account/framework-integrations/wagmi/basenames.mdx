@@ -1,21 +1,22 @@
 ---
 title: "Basenames"
-description: "Add support for Base names in your application using Wagmi and Viem"
+description: "Wagmi와 Viem을 사용하여 애플리케이션에 Base 이름 지원 추가하기"
+keywords: ["Basenames", "Base Account", "ENS", "Viem", "이름 해석"]
 ---
 
 
 
-## Overview
+## 개요
 
-Basenames are human-readable names for addresses on Base.
-They are built on top of the ENS protocol and comply with [ENSIP-19](https://docs.ens.domains/ensip/19/).
-To learn more about Basenames, check out the [Basenames FAQ](/base-account/basenames/basenames-faq).
+Basenames는 Base의 주소를 위한 사람이 읽을 수 있는 이름입니다.
+ENS 프로토콜 위에 구축되어 [ENSIP-19](https://docs.ens.domains/ensip/19/)를 준수합니다.
+Basenames에 대해 자세히 알아보려면 [Basenames FAQ](/base-account/basenames/basenames-faq)를 확인하세요.
 
-This guide will show you how to add support for Basenames to your application using [Viem](https://viem.sh/).
+이 가이드에서는 [Viem](https://viem.sh/)을 사용하여 애플리케이션에 Basenames 지원을 추가하는 방법을 보여줍니다.
 
-## Usage
+## 사용법
 
-Use `getEnsName` to retrieve the primary ENS name for an address on Base:
+Base에서 주소의 기본 ENS 이름을 조회하려면 `getEnsName`을 사용합니다:
 
 ```ts getBasename.ts
 import { createPublicClient, http, toCoinType } from 'viem'
@@ -34,13 +35,13 @@ const name = await client.getEnsName({
 
 <Tip>
 
-It is necessary to use a private RPC provider (`YOUR_PRIVATE_RPC_URL`) due to the computational demands associated with some of the ENSIP-19 resolution steps.
+ENSIP-19 해석 단계 중 일부의 연산 요구로 인해 프라이빗 RPC 프로바이더(`YOUR_PRIVATE_RPC_URL`)를 사용해야 합니다.
 
 </Tip>
 
 <Warning>
 
-There may be some latency between the initial registration of a Basename and the ability to resolve this name via ENSIP-19 due to the slow production of state proofs necessary for trustless resolution.
+Basename의 초기 등록과 ENSIP-19를 통한 이름 해석 가능 시점 사이에는 신뢰 없는 해석에 필요한 상태 증명 생성이 느리기 때문에 약간의 지연이 있을 수 있습니다.
 </Warning>
 
-[Learn more about getEnsName →](https://viem.sh/docs/ens/actions/getEnsName)
+[getEnsName에 대해 더 알아보기 →](https://viem.sh/docs/ens/actions/getEnsName)

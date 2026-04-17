@@ -1,35 +1,36 @@
 ---
-title: "Sign and Verify Typed Data"
-description: "EIP-712 structured data signing and verification for Base Account"
+title: "타입드 데이터 서명 및 검증"
+description: "Base Account를 위한 EIP-712 구조화 데이터 서명 및 검증 방법을 알아보세요."
+keywords: ["Base Account", "베이스 어카운트", "EIP-712", "타입드 데이터", "typed data", "서명", "signature", "스마트 컨트랙트", "smart contract wallet"]
 ---
 
-## Overview
+## 개요
 
-Base Account uses [Smart Wallet contracts](https://github.com/coinbase/smart-wallet) under the hood. Smart contract wallets introduce a few differences in how messages are signed compared to traditional Externally Owned Accounts (EOAs). This guide explains how to properly implement message signing using Base Account, covering both standard messages and typed data signatures, as well as some edge cases.
+Base Account는 내부적으로 [스마트 지갑 컨트랙트](https://github.com/coinbase/smart-wallet)를 사용합니다. 스마트 컨트랙트 지갑은 전통적인 외부 소유 어카운트(EOA)와 비교하여 메시지 서명 방식에 몇 가지 차이가 있습니다. 이 가이드에서는 Base Account를 사용하여 메시지 서명을 올바르게 구현하는 방법을 설명합니다. 표준 메시지와 타입드 데이터 서명, 그리고 일부 엣지 케이스를 다룹니다.
 
-## Introduction
+## 소개
 
-Before walking through the details of how to sign and verify messages using Base Account, it's important to understand some of the use cases of signing messages with wallets, as well as the key differences between EOAs and smart contracts when it comes to signing messages.
+Base Account를 사용하여 메시지를 서명하고 검증하는 방법을 자세히 살펴보기 전에, 지갑으로 메시지를 서명하는 사용 사례와 서명에 있어 EOA와 스마트 컨트랙트의 주요 차이점을 이해하는 것이 중요합니다.
 
-### Use Cases for Wallet Signatures
+### 지갑 서명 사용 사례
 
-Blockchain-based apps use wallet signatures for two main categories:
+블록체인 기반 앱은 두 가지 주요 카테고리에서 지갑 서명을 사용합니다:
 
-1. **Signatures for offchain verification**: Used for authenticating users in onchain apps (e.g., Sign-In with Ethereum) to avoid spoofing. The signature is not used for any onchain action.
+1. **오프체인 검증을 위한 서명**: 스푸핑을 방지하기 위해 온체인 앱에서 사용자를 인증하는 데 사용됩니다 (예: Ethereum으로 로그인). 서명은 온체인 액션에 사용되지 않습니다.
 
-2. **Signatures for onchain verification**: Used for signing onchain permissions (e.g., [Permit2](https://github.com/Uniswap/permit2)) or batching transactions. The signature is usually stored for future transactions.
+2. **온체인 검증을 위한 서명**: 온체인 퍼미션 서명 (예: [Permit2](https://github.com/Uniswap/permit2)) 또는 트랜잭션 배칭에 사용됩니다. 서명은 일반적으로 향후 트랜잭션을 위해 저장됩니다.
 
-### Smart Contract Wallet Differences
+### 스마트 컨트랙트 지갑의 차이점
 
-Smart contract wallets handle signatures differently from EOAs in several ways:
+스마트 컨트랙트 지갑은 EOA와 다음과 같은 방식으로 서명을 다르게 처리합니다:
 
-- The contract itself doesn't produce signatures - instead, the owner (e.g., passkey) signs messages
-- Verification happens through the `isValidSignature` function defined in [EIP-1271](https://eips.ethereum.org/EIPS/eip-1271)
-- Smart contract wallet addresses are often deterministic, allowing signature support before deployment via [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492)
+- 컨트랙트 자체가 서명을 생성하지 않습니다 — 대신 소유자(예: 패스키)가 메시지에 서명합니다
+- 검증은 [EIP-1271](https://eips.ethereum.org/EIPS/eip-1271)에 정의된 `isValidSignature` 함수를 통해 이루어집니다
+- 스마트 컨트랙트 지갑 주소는 종종 결정론적이어서 [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492)를 통해 배포 전에 서명 지원이 가능합니다
 
-## High-level flow
+## 전체 흐름
 
-In this guide, we'll walk through the high-level flow of signing and verifying messages using Base Account.
+이 가이드에서는 Base Account를 사용하여 메시지를 서명하고 검증하는 전체 흐름을 살펴봅니다.
 
 ```mermaid
 sequenceDiagram
@@ -53,12 +54,11 @@ sequenceDiagram
     AppServer-->>Browser: verification result
 ```
 
-## Implementation
+## 구현
 
-For the purposes of this guide, we'll use a simple example of a typed data payload that contains a permission
-to spend user's funds (see [Spend Permissions](/base-account/improve-ux/spend-permissions))
+이 가이드에서는 사용자의 자금을 사용할 퍼미션이 포함된 간단한 타입드 데이터 페이로드를 예시로 사용합니다 ([스펜드 퍼미션](/base-account/improve-ux/spend-permissions) 참고).
 
-### Code Snippets
+### 코드 스니펫
 
 <CodeGroup>
 ```ts Browser (SDK)
@@ -169,7 +169,7 @@ export async function verifyTypedData(req, res) {
 ```
 </CodeGroup>
 
-## Example Express Server
+## Express 서버 예시
 
 ```ts title="server/typed-data.ts"
 import express from 'express';
@@ -249,10 +249,10 @@ app.post('/typed-data/verify', async (req, res) => {
 app.listen(3001, () => console.log('Typed data server listening on :3001'));
 ```
 
-## Best Practices
+## 모범 사례
 
-### Domain Separation
-Always use unique domain parameters to prevent signature replay across different applications:
+### 도메인 분리
+서로 다른 애플리케이션 간의 서명 재생을 방지하기 위해 항상 고유한 도메인 파라미터를 사용하세요:
 
 ```tsx
 const domain = {
@@ -263,8 +263,8 @@ const domain = {
 };
 ```
 
-### Nonce Management
-Include nonces to prevent replay attacks:
+### 논스 관리
+재생 공격을 방지하기 위해 논스를 포함하세요:
 
 ```tsx
 // Generate unique nonces
@@ -274,8 +274,8 @@ const nonce = crypto.randomBytes(16).toString('hex');
 const usedNonces = new Set(); // Use Redis/DB in production
 ```
 
-### Expiry Times
-Always include expiry timestamps for time-bound signatures:
+### 만료 시간
+시간 제한 서명을 위해 항상 만료 타임스탬프를 포함하세요:
 
 ```tsx
 const expiry = Math.floor(Date.now() / 1000) + 3600; // 1 hour

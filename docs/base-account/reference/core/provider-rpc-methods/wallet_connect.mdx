@@ -1,42 +1,44 @@
 ---
 title: "wallet_connect"
-description: "Connect wallet and request account access"
+description: "지갑을 연결하고 계정 접근 권한을 요청하는 Coinbase Wallet 전용 메서드입니다."
 ---
 
-Custom Coinbase Wallet method for establishing connection
+import PolicyBanner from "/snippets/PolicyBanner.mdx";
+
+지갑 연결을 수립하기 위한 Coinbase Wallet 전용 메서드입니다.
 
 <Info>
-Requests that the wallet connects to the dApp and provides account access. This is similar to `eth_requestAccounts` but provides additional connection features.
+지갑이 dApp에 연결되고 계정 접근 권한을 제공하도록 요청합니다. 기본 동작은 `eth_requestAccounts`와 비슷하지만, 추가 연결 기능을 함께 요청할 수 있습니다.
 </Info>
 
-## Parameters
+## 파라미터
 
 <ParamField body="options" type="object">
-Optional configuration object for the connection.
+연결에 사용할 선택적 설정 객체입니다.
 
-<Expandable title="Options properties">
+<Expandable title="옵션 속성">
 <ParamField body="version" type="string">
-The wallet connect version to use.
+사용할 wallet connect 버전입니다.
 </ParamField>
 
 <ParamField body="jsonrpc" type="string">
-The JSON-RPC version (typically "2.0").
+JSON-RPC 버전입니다. 보통 `"2.0"`을 사용합니다.
 </ParamField>
 
 <ParamField body="capabilities" type="object">
-Optional capabilities to request during connection, such as signInWithEthereum for authentication.
+연결 시 함께 요청할 선택적 capability 집합입니다. 예를 들어 인증을 위한 `signInWithEthereum`를 요청할 수 있습니다.
 
-<Expandable title="Available capabilities">
+<Expandable title="사용 가능한 capability">
 <ParamField body="signInWithEthereum" type="object">
-Request SIWE (Sign-In With Ethereum) authentication during connection.
+연결 과정에서 SIWE(Sign-In With Ethereum) 인증을 요청합니다.
 
-<Expandable title="signInWithEthereum properties">
+<Expandable title="signInWithEthereum 속성">
 <ParamField body="nonce" type="string" required>
-A unique random string to prevent replay attacks.
+재전송 공격을 방지하기 위한 고유한 랜덤 문자열입니다.
 </ParamField>
 
 <ParamField body="chainId" type="string" required>
-The chain ID as a hexadecimal string (e.g., "0x2105" for Base Mainnet).
+16진수 문자열 형태의 체인 ID입니다. 예: Base Mainnet은 `"0x2105"`입니다.
 </ParamField>
 </Expandable>
 </ParamField>
@@ -45,34 +47,34 @@ The chain ID as a hexadecimal string (e.g., "0x2105" for Base Mainnet).
 </Expandable>
 </ParamField>
 
-## Returns
+## 반환값
 
 <ResponseField name="result" type="object">
-Connection result object containing account information and capabilities results.
+계정 정보와 capability 결과를 담은 연결 결과 객체입니다.
 
-<Expandable title="Result properties">
+<Expandable title="결과 속성">
 <ResponseField name="accounts" type="array">
-Array of connected account objects.
+연결된 계정 객체 배열입니다.
 
-<Expandable title="Account object properties">
+<Expandable title="계정 객체 속성">
 <ResponseField name="address" type="string">
-The account address.
+계정 주소입니다.
 </ResponseField>
 
 <ResponseField name="capabilities" type="object">
-Capabilities results if requested during connection.
+연결 시 요청한 capability가 있다면 그 결과가 포함됩니다.
 
-<Expandable title="Capabilities results">
+<Expandable title="Capability 결과">
 <ResponseField name="signInWithEthereum" type="object">
-SIWE authentication result if requested.
+요청한 경우 SIWE 인증 결과가 반환됩니다.
 
-<Expandable title="signInWithEthereum result">
+<Expandable title="signInWithEthereum 결과">
 <ResponseField name="message" type="string">
-The SIWE-formatted message that was signed.
+서명된 SIWE 형식 메시지입니다.
 </ResponseField>
 
 <ResponseField name="signature" type="string">
-The cryptographic signature of the message.
+메시지의 암호학적 서명입니다.
 </ResponseField>
 </Expandable>
 </ResponseField>
@@ -82,11 +84,11 @@ The cryptographic signature of the message.
 </ResponseField>
 
 <ResponseField name="chainId" type="string">
-The current chain ID as a hexadecimal string.
+현재 체인 ID의 16진수 문자열입니다.
 </ResponseField>
 
 <ResponseField name="isConnected" type="boolean">
-Whether the wallet is connected.
+지갑이 연결되었는지 여부입니다.
 </ResponseField>
 </Expandable>
 </ResponseField>
@@ -167,31 +169,29 @@ Whether the wallet is connected.
 ```
 </ResponseExample>
 
-## Error Handling
+## 오류 처리
 
-| Code | Message                        | Description |
-| ---- | ------------------------------ | ----------- |
-| 4001 | User rejected the request      | User denied the connection request |
-| 4100 | Requested method not supported | The method is not supported by the wallet |
-| 4200 | Wallet not available           | The wallet is not installed or available |
-| -32602 | Invalid params                 | Invalid nonce or chainId in signInWithEthereum capability |
+| Code | Message | 설명 |
+| ---- | ------- | ---- |
+| 4001 | User rejected the request | 사용자가 연결 요청을 거부했습니다. |
+| 4100 | Requested method not supported | 지갑이 이 메서드를 지원하지 않습니다. |
+| 4200 | Wallet not available | 지갑이 설치되어 있지 않거나 사용할 수 없습니다. |
+| -32602 | Invalid params | `signInWithEthereum` capability의 `nonce` 또는 `chainId`가 올바르지 않습니다. |
 
 <Warning>
-This is a Coinbase Wallet-specific method and may not be available in other wallets.
+이 메서드는 Coinbase Wallet 전용이며 다른 지갑에서는 제공되지 않을 수 있습니다.
 </Warning>
 
 <Info>
-After successful connection, the wallet will emit connection events and provide access to account information.
+연결이 성공하면 지갑은 연결 이벤트를 발생시키고 계정 정보에 접근할 수 있게 합니다.
 </Info>
 
 <Tip>
-When using the `signInWithEthereum` capability, always generate a fresh, unique nonce for each authentication attempt to prevent replay attacks. The signature can be verified on your backend using libraries like viem.
+`signInWithEthereum` capability를 사용할 때는 재전송 공격을 막기 위해 매 인증 시도마다 새로운 nonce를 생성하세요. 생성된 서명은 `viem` 같은 라이브러리로 백엔드에서 검증할 수 있습니다.
 </Tip>
 
-## Usage with Capabilities
+## Capability와 함께 사용하기
 
-You can use the `wallet_connect` with the [`signInWithEthereum`](/base-account/reference/core/capabilities/signInWithEthereum.mdx) capability to authenticate the user.
-
-import PolicyBanner from "/snippets/PolicyBanner.mdx";
+`wallet_connect`는 `signInWithEthereum` capability와 함께 사용해 사용자를 인증할 수 있습니다.
 
 <PolicyBanner />

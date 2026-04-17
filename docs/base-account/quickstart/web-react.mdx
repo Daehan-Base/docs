@@ -1,15 +1,16 @@
 ---
 title: "Web (Next.js)"
-description: "Quickly add Sign in with Base and Base Pay to any Next.js app"
+description: "Next.js 앱에 Base 로그인과 Base Pay를 빠르게 추가하는 방법을 알아보세요."
+keywords: ["Base Account", "베이스 어카운트", "Next.js", "React", "퀵스타트", "quickstart", "Base Pay", "USDC 결제", "Sign in with Base"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx"
 
-This quick-start shows the **minimum** code required to add Sign in with Base (SIWB) and Base Pay to any Next.js app using the Base Account SDK.
+이 퀵스타트는 Base Account SDK를 사용하여 Next.js 앱에 Base 로그인(SIWB)과 Base Pay를 추가하는 **최소한의** 코드를 보여줍니다.
 
-## 1. Create a new Next.js app
+## 1. 새 Next.js 앱 생성
 
-If you're starting fresh, create a new Next.js app:
+새로 시작하는 경우, 새 Next.js 앱을 생성합니다:
 
 <CodeGroup>
 ```bash npm
@@ -33,9 +34,9 @@ cd base-account-quickstart
 ```
 </CodeGroup>
 
-When prompted during setup, you can choose the default options or customize as needed. For this quickstart, the default settings work perfectly.
+설정 중 프롬프트가 나타나면 기본 옵션을 선택하거나 필요에 따라 커스터마이즈 하세요. 이 퀵스타트에서는 기본 설정으로 충분합니다.
 
-## 2. Install the SDK
+## 2. SDK 설치
 
 <CodeGroup>
 ```bash npm
@@ -56,14 +57,14 @@ bun add @base-org/account @base-org/account-ui
 </CodeGroup>
 
 <Tip>
-**Got a peer dependency error?**
+**피어 의존성 오류가 발생하나요?**
 
-Use `--legacy-peer-deps` flag if you get a peer dependency error.
+피어 의존성 오류가 발생하면 `--legacy-peer-deps` 플래그를 사용하세요.
 </Tip>
 
-## 3. Create the main component
+## 3. 메인 컴포넌트 생성
 
-Replace the contents of `app/page.tsx` (or `app/page.js` if not using TypeScript) with this component:
+`app/page.tsx` (TypeScript를 사용하지 않는 경우 `app/page.js`)의 내용을 아래 컴포넌트로 교체하세요:
 
 ```jsx title="app/page.tsx" lineNumbers
 'use client';
@@ -205,37 +206,37 @@ export default function Home() {
 ```
 
 <Note>
-**Note:**
+**참고:**
 
-Make sure to replace `0xRecipientAddress` with your recipient address.
+`0xRecipientAddress`를 실제 수신자 주소로 교체해야 합니다.
 </Note>
 
 <Tip>
-**Base Pay and SIWB are independent**
+**Base Pay와 SIWB는 독립적입니다**
 
-You DO NOT need to use SIWB to use Base Pay. You can just call the `pay()` function without any additional setup.
+Base Pay를 사용하기 위해 SIWB를 반드시 사용할 필요는 없습니다. 추가 설정 없이 `pay()` 함수만 호출하면 됩니다.
 </Tip>
 
-## 4. Start your app
+## 4. 앱 실행
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000, click **Sign in with Base** (optional) and then **Pay**, approve the transaction, and you've sent 5 USDC on Base Sepolia—done! 🎉
+http://localhost:3000을 열고, **Sign in with Base** (선택 사항)를 클릭한 후 **Pay**를 클릭하고 트랜잭션을 승인하면 Base Sepolia에서 5 USDC를 전송 완료! 🎉
 
-**Note:** If you have an existing Next.js app, just install the SDK (`npm install @base-org/account @base-org/account-ui`) and add the component above to your project. For other React frameworks, you can adapt this component as needed.
+**참고:** 기존 Next.js 앱이 있는 경우, SDK(`npm install @base-org/account @base-org/account-ui`)만 설치하고 위 컴포넌트를 프로젝트에 추가하면 됩니다. 다른 React 프레임워크에서도 이 컴포넌트를 적절히 응용할 수 있습니다.
 
-## Next steps
+## 다음 단계
 
-* **[Authenticate Users](/base-account/guides/authenticate-users)** - strong authentication by setting up Sign in with Base with backend verification
-* **[Accept Payments](/base-account/guides/accept-payments)** explore all the features of Base Pay
-* **[Sign in with Base Button](/base-account/reference/ui-elements/sign-in-with-base-button)** – use the Sign in with Base Button component to quickly add authentication to your app
-* **[Base Pay Button](/base-account/reference/ui-elements/base-pay-button)** – use the Base Pay Button component to quickly add payments to your app
+* **[사용자 인증](/base-account/guides/authenticate-users)** - 백엔드 검증과 함께 Base 로그인을 설정하여 강력한 인증 구현
+* **[결제 수락](/base-account/guides/accept-payments)** - Base Pay의 모든 기능 탐색
+* **[Base로 로그인 가이드](/base-account/guides/authenticate-users)** – Sign in with Base 흐름과 서버 검증 구성
+* **[Base Pay 가이드](/base-account/guides/accept-payments)** – Base Pay 버튼과 결제 완료 처리 흐름
 
 <Warning>
-**Please Follow the Brand Guidelines** 
+**브랜드 가이드라인을 준수해 주세요** 
 
-If you intend on using the `SignInWithBaseButton` or `BasePayButton`, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+`SignInWithBaseButton` 또는 `BasePayButton`을 사용하려면 애플리케이션 전반의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 
 </Warning>

@@ -1,41 +1,42 @@
 ---
-title: "Use Spend Permissions"
-description: "Learn how to use Spend Permissions to allow a trusted spender to spend user assets"
+title: "스펜드 퍼미션 사용"
+description: "신뢰할 수 있는 지출자가 사용자 자산을 지출할 수 있도록 스펜드 퍼미션을 사용하는 방법 알아보기"
+keywords: ["스펜드 퍼미션", "Base Account", "자동화", "결제", "구독"]
 ---
 
-## Overview
+## 개요
 
-Spend Permissions let you designate a trusted `spender` that can move assets out of a user's Base Account on their behalf.
+스펜드 퍼미션을 통해 신뢰할 수 있는 `spender`를 지정하여 사용자를 대신해 Base Account에서 자산을 이동할 수 있습니다.
 
-After the user signs the permission, the `spender` can initiate transfers within the limits you define — no additional prompts, pop-ups, or signatures needed from the user. This powers seamless experiences such as subscription renewals, algorithmic trading, and automated payouts.
+사용자가 퍼미션에 서명하면, `spender`는 정의한 한도 내에서 추가 프롬프트, 팝업, 사용자 서명 없이 전송을 시작할 수 있습니다. 이를 통해 구독 갱신, 알고리즘 거래, 자동화된 지불과 같은 원활한 경험이 가능합니다.
 
-Read more about the Spend Permission Manager contract and supported chains on [GitHub](https://github.com/coinbase/spend-permissions).
+Spend Permission Manager 컨트랙트와 지원 체인에 대해 자세히 알아보려면 [GitHub](https://github.com/coinbase/spend-permissions)을 참조하세요.
 
 <Callout type="info">
-  Spend Permissions for Base App Apps are coming soon and will be supported in a future update.
+  Base App 앱을 위한 스펜드 퍼미션은 곧 출시될 예정이며 향후 업데이트에서 지원될 것입니다.
 </Callout>
 
 <Note>
-If you're using Sub Accounts, learn how Base Account can automatically fund Sub Accounts and optionally skip approval prompts using [Auto Spend Permissions](/base-account/improve-ux/sub-accounts#auto-spend-permissions).
+서브 어카운트를 사용하고 있다면, Base Account가 서브 어카운트에 자동으로 자금을 지원하고 선택적으로 승인 프롬프트를 건너뛸 수 있는 [자동 스펜드 퍼미션](/base-account/improve-ux/sub-accounts#auto-spend-permissions)을 확인해 보세요.
 </Note>
 
-## Usage
+## 사용법
 
-### Request a Spend Permission
+### 스펜드 퍼미션 요청
 
-You create an EIP-712 payload that describes the permission and ask the user to sign it. Store the resulting signature along with the permission data so you can register the permission on-chain later. The SDK helper below handles construction and signing for you.
+퍼미션을 설명하는 EIP-712 페이로드를 생성하고 사용자에게 서명을 요청합니다. 나중에 온체인에서 퍼미션을 등록할 수 있도록 퍼미션 데이터와 함께 서명 결과를 저장합니다. 아래 SDK 헬퍼가 구성과 서명을 처리해 줍니다.
 
-| Field Name  | Type      | Description                                                                              |
+| 필드명 | 타입 | 설명 |
 | ----------- | --------- | ---------------------------------------------------------------------------------------- |
-| `account`   | `address` | Smart account this spend permission is valid for                                         |
-| `spender`   | `address` | Entity that can spend `account`'s tokens                                                 |
-| `token`     | `address` | Token address (ERC-7528 native token or ERC-20 contract)                                 |
-| `allowance` | `uint160` | Maximum allowed value to spend within each `period`                                      |
-| `period`    | `uint48`  | Time duration for resetting used `allowance` on a recurring basis (seconds)              |
-| `start`     | `uint48`  | Timestamp this spend permission is valid starting at (inclusive, unix seconds)           |
-| `end`       | `uint48`  | Timestamp this spend permission is valid until (exclusive, unix seconds)                 |
-| `salt`      | `uint256` | Arbitrary data to differentiate unique spend permissions with otherwise identical fields |
-| `extraData` | `bytes`   | Arbitrary data to attach to a spend permission which may be consumed by the `spender`    |
+| `account` | `address` | 이 스펜드 퍼미션이 유효한 스마트 계정 |
+| `spender` | `address` | `account`의 토큰을 지출할 수 있는 주체 |
+| `token` | `address` | 토큰 주소 (ERC-7528 네이티브 토큰 또는 ERC-20 컨트랙트) |
+| `allowance` | `uint160` | 각 `period` 내에서 지출할 수 있는 최대 허용 값 |
+| `period` | `uint48` | 사용된 `allowance`를 반복적으로 초기화하는 시간 기간 (초) |
+| `start` | `uint48` | 이 스펜드 퍼미션이 유효하기 시작하는 타임스탬프 (포함, Unix 초) |
+| `end` | `uint48` | 이 스펜드 퍼미션이 유효한 마지막 타임스탬프 (미포함, Unix 초) |
+| `salt` | `uint256` | 동일한 필드를 가진 고유한 스펜드 퍼미션을 구별하기 위한 임의 데이터 |
+| `extraData` | `bytes` | `spender`가 소비할 수 있는 스펜드 퍼미션에 첨부되는 임의 데이터 |
 
 ```tsx
 import { requestSpendPermission } from "@base-org/account/spend-permission";
@@ -43,7 +44,7 @@ import { createBaseAccountSDK } from "@base-org/account";
 import { base } from "viem/chains";
 
 const sdk = createBaseAccountSDK({
-  appName: 'Base Account SDK Demo',
+  appName: 'Base Account SDK 데모',
   appLogoUrl: 'https://base.org/logo.png',
   appChainIds: [base.id],
 });
@@ -52,7 +53,7 @@ const permission = await requestSpendPermission({
   account: "0x...",
   spender: "0x...",
   token: "0x...",
-  chainId: 8453, // or any other supported chain
+  chainId: 8453, // 또는 지원되는 다른 체인
   allowance: 1_000_000n,
   periodInDays: 30,
   provider: sdk.getProvider(),
@@ -61,29 +62,29 @@ const permission = await requestSpendPermission({
 console.log("Spend Permission:", permission);
 ```
 
-### Use the Spend Permission
+### 스펜드 퍼미션 사용
 
-Using a permission is 2 steps:
+퍼미션을 사용하는 것은 2단계입니다:
 
-1. **Prepare the calls** — Call `prepareSpendCallData` with the permission and the requested `amount`.
-2. **Submit the calls** — Submit the calls using your app's spender account.
+1. **콜 준비** — 퍼미션과 요청된 `amount`로 `prepareSpendCallData`를 호출합니다.
+2. **콜 제출** — 앱의 spender 계정을 사용하여 콜을 제출합니다.
 
-`prepareSpendCallData` returns an array of calls needed to spend the tokens:
+`prepareSpendCallData`는 토큰을 지출하는 데 필요한 콜 배열을 반환합니다:
 
-- `approveWithSignature` — When the permission is not yet registered onchain, this call would be prepended to the `spend` call.
-- `spend` — The call to spend the tokens from the user's Base Account.
+- `approveWithSignature` — 퍼미션이 아직 온체인에 등록되지 않은 경우, 이 콜이 `spend` 콜 앞에 추가됩니다.
+- `spend` — 사용자의 Base Account에서 토큰을 지출하는 콜.
 
 ```tsx
 import { prepareSpendCallData } from "@base-org/account/spend-permission";
 
-// returns [approveWithSignatureCall, spendCall]
+// [approveWithSignatureCall, spendCall] 반환
 const spendCalls = await prepareSpendCallData({
   permission,
-  amount, // optional; omit to spend the remaining allowance
+  amount, // 선택사항; 생략하면 남은 한도를 지출
 });
 
-// If your app spender account supports wallet_sendCalls, submit them in batch using wallet_sendCalls
-// this is an example on how to do it using wallet_sendCalls in provider interface
+// 앱 spender 계정이 wallet_sendCalls를 지원하는 경우, wallet_sendCalls를 사용하여 배치로 제출
+// 이것은 provider 인터페이스에서 wallet_sendCalls를 사용하는 예입니다
 await provider.request({
   method: "wallet_sendCalls",
   params: [
@@ -96,8 +97,8 @@ await provider.request({
   ],
 });
 
-// If your app spender account doesn't support wallet_sendCalls, submit them in order using eth_sendTransaction
-// this is an example on how to do it using eth_sendTransaction in provider interface
+// 앱 spender 계정이 wallet_sendCalls를 지원하지 않는 경우, eth_sendTransaction을 사용하여 순서대로 제출
+// 이것은 provider 인터페이스에서 eth_sendTransaction을 사용하는 예입니다
 await Promise.all(
   spendCalls.map((call) =>
     provider.request({
@@ -114,20 +115,20 @@ await Promise.all(
 ```
 
 <Note>
-**About the `spendCalls` array**
+**`spendCalls` 배열에 대하여**
 
-This array has 2 calls when submitting the permission onchain for *the first time*.
-When the permission is already registered onchain, this array has only 1 call (the `spend` call).
+이 배열은 *처음으로* 온체인에 퍼미션을 제출할 때 2개의 콜을 가집니다.
+퍼미션이 이미 온체인에 등록된 경우, 이 배열에는 1개의 콜(`spend` 콜)만 있습니다.
 
-For most use cases, you don't need to worry about this.
+대부분의 사용 사례에서는 이에 대해 걱정할 필요가 없습니다.
 </Note>
 
-### Revoke a Spend Permission
+### 스펜드 퍼미션 취소
 
-You can revoke a permission in two ways:
+두 가지 방법으로 퍼미션을 취소할 수 있습니다:
 
-- Request user approval via request to user's Base Account using `requestRevoke`.
-- Revoke silently from your app's spender by submitting the call returned from `prepareRevokeCallData`.
+- `requestRevoke`를 사용하여 사용자의 Base Account에 요청을 통해 사용자 승인을 요청합니다.
+- `prepareRevokeCallData`에서 반환된 콜을 제출하여 앱의 spender에서 자동으로 취소합니다.
 
 ```tsx
 import {
@@ -135,19 +136,19 @@ import {
   prepareRevokeCallData,
 } from "@base-org/account/spend-permission";
 
-// Option A: User-initiated revoke (wallet popup)
+// 옵션 A: 사용자 시작 취소 (지갑 팝업)
 try {
   const hash = await requestRevoke(permission);
-  console.log("Revoke succeeded", hash);
+  console.log("취소 성공", hash);
 } catch {
-  console.warn("Revoke was rejected or failed");
+  console.warn("취소가 거부되었거나 실패했습니다");
 }
 
-// Option B: Silent revoke by your app's spender account
+// 옵션 B: 앱의 spender 계정에 의한 자동 취소
 const revokeCall = await prepareRevokeCallData(permission);
 
-// Submit the revoke call using your app's spender account
-// this is an example on how to do it using wallet_sendCalls in provider interface
+// 앱의 spender 계정을 사용하여 취소 콜 제출
+// 이것은 provider 인터페이스에서 wallet_sendCalls를 사용하는 예입니다
 await provider.request({
   method: "wallet_sendCalls",
   params: [
@@ -160,8 +161,8 @@ await provider.request({
   ],
 });
 
-// If your app spender account doesn't support wallet_sendCalls, submit the revoke call using eth_sendTransaction
-// this is an example on how to do it using eth_sendTransaction in provider interface
+// 앱 spender 계정이 wallet_sendCalls를 지원하지 않는 경우, eth_sendTransaction을 사용하여 취소 콜 제출
+// 이것은 provider 인터페이스에서 eth_sendTransaction을 사용하는 예입니다
 await provider.request({
   method: "eth_sendTransaction",
   params: [
@@ -173,17 +174,17 @@ await provider.request({
 });
 ```
 
-## API Reference
+## API 참조
 
-- [requestSpendPermission](/base-account/reference/spend-permission-utilities/requestSpendPermission)
-- [prepareSpendCallData](/base-account/reference/spend-permission-utilities/prepareSpendCallData)
-- [requestRevoke](/base-account/reference/spend-permission-utilities/requestRevoke)
-- [prepareRevokeCallData](/base-account/reference/spend-permission-utilities/prepareRevokeCallData)
-- [fetchPermissions](/base-account/reference/spend-permission-utilities/fetchPermissions)
-- [fetchPermission](/base-account/reference/spend-permission-utilities/fetchPermission)
-- [getPermissionStatus](/base-account/reference/spend-permission-utilities/getPermissionStatus)
+- `requestSpendPermission`
+- `prepareSpendCallData`
+- `requestRevoke`
+- `prepareRevokeCallData`
+- `fetchPermissions`
+- `fetchPermission`
+- `getPermissionStatus`
 
-## Complete Integration Example
+## 완전한 통합 예제
 
 ```typescript
 import {
@@ -200,24 +201,23 @@ import { createBaseAccountSDK } from "@base-org/account";
 import { base } from "viem/chains";
 
 const sdk = createBaseAccountSDK({
-  appName: 'Base Account SDK Demo',
+  appName: 'Base Account SDK 데모',
   appLogoUrl: 'https://base.org/logo.png',
   appChainIds: [base.id],
 });
 
 const spender = "0xAppSpenderAddress";
 
-// 1) Fetch a specific permission by its hash
-// Use fetchPermission when you already know the permission hash
-// (e.g., stored from a previous session or passed as a parameter)
+// 1) 해시로 특정 퍼미션 가져오기
+// 이미 퍼미션 해시를 알고 있을 때 fetchPermission을 사용합니다
+// (예: 이전 세션에서 저장했거나 파라미터로 전달됨)
 const permission = await fetchPermission({
   permissionHash: "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
   provider: sdk.getProvider(),
 });
 
-// Alternative: Fetch all permissions for a spender
-// Use fetchPermissions when you need to see all available permissions
-// and want to choose which one to use
+// 대안: spender의 모든 퍼미션 가져오기
+// 모든 사용 가능한 퍼미션을 확인하고 사용할 것을 선택할 때 fetchPermissions를 사용합니다
 // const permissions = await fetchPermissions({
 //   account: "0xUserBaseAccountAddress",
 //   chainId: 84532,
@@ -227,29 +227,29 @@ const permission = await fetchPermission({
 // const permission = permissions.at(0);
 
 // ========================================
-// When there IS an existing permission
+// 기존 퍼미션이 있는 경우
 // ========================================
 
-// 2. check the status of permission
+// 2. 퍼미션 상태 확인
 try {
   const { isActive, remainingSpend } = await getPermissionStatus(permission);
   const amount = 1000n;
 
   if (!isActive || remainingSpend < amount) {
-    throw new Error("No spend permission available");
+    throw new Error("사용 가능한 스펜드 퍼미션이 없습니다");
   }
 } catch {
-  throw new Error("No spend permission available");
+  throw new Error("사용 가능한 스펜드 퍼미션이 없습니다");
 }
 
-// 3. prepare the calls
+// 3. 콜 준비
 const [approveCall, spendCall] = await prepareSpendCallData({
   permission,
   amount,
 });
 
-// 4. execute the calls using your app's spender account
-// this is an example using wallet_sendCalls, in production it could be using eth_sendTransaction.
+// 4. 앱의 spender 계정을 사용하여 콜 실행
+// 이것은 wallet_sendCalls를 사용한 예입니다. 프로덕션에서는 eth_sendTransaction을 사용할 수 있습니다.
 await provider.request({
   method: "wallet_sendCalls",
   params: [
@@ -263,10 +263,10 @@ await provider.request({
 });
 
 // ========================================
-// When there is NOT an existing permission
+// 기존 퍼미션이 없는 경우
 // ========================================
 
-// 2. request a spend permission to use
+// 2. 사용할 스펜드 퍼미션 요청
 const newPermission = await requestSpendPermission({
   account: "0xUserBaseAccountAddress",
   spender,
@@ -277,14 +277,14 @@ const newPermission = await requestSpendPermission({
   provider: sdk.getProvider(),
 });
 
-// 3. prepare the calls
+// 3. 콜 준비
 const spendCalls = await prepareSpendCallData({
   permission: newPermission,
   amount: 1_000n,
 });
 
-// 4. execute the calls using your app's spender account
-// this is an example using eth_sendTransaction. If your app account supports wallet_sendCalls, use wallet_sendCalls to batch the calls instead.
+// 4. 앱의 spender 계정을 사용하여 콜 실행
+// 이것은 eth_sendTransaction을 사용한 예입니다. 앱 계정이 wallet_sendCalls를 지원하면, wallet_sendCalls를 사용하여 콜을 배치로 처리하세요.
 await Promise.all(
   spendCalls.map((call) =>
     provider.request({
@@ -300,18 +300,18 @@ await Promise.all(
 );
 
 // ========================================
-// Request user to revoke spend permission
+// 사용자에게 스펜드 퍼미션 취소 요청
 // ========================================
 
 try {
   const hash = await requestRevoke(permission);
-  console.log("Revoke succeeded", hash);
+  console.log("취소 성공", hash);
 } catch {
-  throw new Error("Revoke failed");
+  throw new Error("취소 실패");
 }
 
 // ========================================
-// Revoke spend permission in the background
+// 백그라운드에서 스펜드 퍼미션 취소
 // ========================================
 
 const revokeCall = await prepareRevokeCallData(permission);
@@ -329,33 +329,33 @@ await provider.request({
 });
 ```
 
-## Example Use Case
+## 활용 사례 예제
 
-Let's say you're building an AI agent that can autonomously purchase [Zora Creator Coins](https://docs.zora.co/coins) using secure [Spend Permissions](/base-account/improve-ux/spend-permissions) on Base.
+Base에서 보안 [스펜드 퍼미션](/base-account/improve-ux/spend-permissions)을 사용하여 자율적으로 [Zora Creator Coins](https://docs.zora.co/coins)를 구매할 수 있는 AI 에이전트를 구축한다고 가정해 보겠습니다.
 
-This example demonstrates how to combine Base Account's [Spend Permissions](/base-account/improve-ux/spend-permissions) with Coinbase Developer Platform (CDP) [Server Wallets](https://docs.cdp.coinbase.com/server-wallets/v2/introduction/quickstart) and [Trade API](https://docs.cdp.coinbase.com/trade-api/quickstart) for seamless, gas-free AI agent transactions.
+이 예제는 Base Account의 [스펜드 퍼미션](/base-account/improve-ux/spend-permissions)을 Coinbase Developer Platform(CDP) [서버 지갑](https://docs.cdp.coinbase.com/server-wallets/v2/introduction/quickstart) 및 [Trade API](https://docs.cdp.coinbase.com/trade-api/quickstart)와 결합하여 원활하고 가스 없는 AI 에이전트 트랜잭션을 구현하는 방법을 보여줍니다.
 
 <Frame>
 
   <img
     src="/images/base-account/spend-permissions-agent.png"
-    alt="Spend Permissions Agent Interface"
+    alt="스펜드 퍼미션 에이전트 인터페이스"
   />
 </Frame>
 
 <CardGroup cols={2}>
   <Card
-    title="Live Demo"
+    title="라이브 데모"
     icon="rocket"
     href="https://base-agent-spend-permissions.vercel.app"
   >
-    Try the live application and see spend permissions in action
+    라이브 애플리케이션을 사용해 보고 스펜드 퍼미션이 작동하는 것을 확인하세요
   </Card>
   <Card
-    title="Source Code"
+    title="소스 코드"
     icon="github"
     href="https://github.com/base/demos/tree/master/base-account/agent-spend-permissions"
   >
-    Explore the complete implementation on GitHub
+    GitHub에서 완전한 구현을 탐색하세요
   </Card>
 </CardGroup>

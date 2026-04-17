@@ -1,31 +1,32 @@
 ---
-title: "Batch Transactions"
-description: "Send multiple onchain calls in a single transaction with Wagmi and Base Account"
+title: "배치 트랜잭션"
+description: "Wagmi와 Base Account로 단일 트랜잭션에서 여러 온체인 콜 전송하기"
+keywords: ["Wagmi", "Base Account", "배치 트랜잭션", "sendCalls", "EIP-5792"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-Learn how to send multiple onchain calls in a single transaction with Wagmi and Base Account.
+Wagmi와 Base Account로 단일 트랜잭션에서 여러 온체인 콜을 전송하는 방법을 알아보세요.
 
-## Overview
+## 개요
 
-[Wagmi](https://wagmi.sh/) is a collection of React hooks for Ethereum Virtual Machine (EVM) compatible networks that makes it easy to work with wallets, contracts, transactions, and signing. Base Account integrates perfectly with Wagmi, allowing you to use all your familiar hooks.
+[Wagmi](https://wagmi.sh/)는 EVM(Ethereum Virtual Machine) 호환 네트워크를 위한 React 훅 모음으로, 지갑, 컨트랙트, 트랜잭션, 서명 작업을 쉽게 처리할 수 있게 해줍니다. Base Account는 Wagmi와 완벽하게 통합되어 친숙한 훅을 모두 사용할 수 있습니다.
 
 
-You can jump ahead and use the [Base Account Wagmi Template](https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template) to get started.
+[Base Account Wagmi 템플릿](https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template)으로 바로 시작할 수 있습니다.
 
 <GithubRepoCard
-  title="Base Account Wagmi Template"
+  title="Base Account Wagmi 템플릿"
   githubUrl="https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template"
 />
 
-## Setup
+## 설정
 
-Make sure you have [set up Wagmi with Base Account](/base-account/framework-integrations/wagmi/setup) before following this guide.
+이 가이드를 따르기 전에 [Wagmi와 Base Account를 설정](/base-account/framework-integrations/wagmi/setup)했는지 확인하세요.
 
-## Basic Batch Transaction
+## 기본 배치 트랜잭션
 
-Send multiple ETH transfers in a single transaction by creating a component that uses the `sendCalls` method and adding a button to trigger the transaction.
+`sendCalls` 메서드를 사용하는 컴포넌트를 만들고 트랜잭션을 트리거하는 버튼을 추가하여 단일 트랜잭션에서 여러 ETH 전송을 보냅니다.
 
 <CodeGroup>
 ```tsx components/BatchTransactions.tsx expandable
@@ -36,10 +37,10 @@ import { useSendCalls } from "wagmi";
 import { encodeFunctionData, parseUnits } from "viem";
 import { baseSepolia } from "wagmi/chains";
 
-// USDC contract address on Base Sepolia
+// Base Sepolia의 USDC 컨트랙트 주소
 const USDC_ADDRESS = "0x036CbD53842c5426634e7929541eC2318f3dCF7e";
 
-// ERC20 ABI for the transfer function
+// transfer 함수를 위한 ERC20 ABI
 const erc20Abi = [
   {
     inputs: [
@@ -61,27 +62,27 @@ export function BatchTransactions() {
 
   async function handleBatchTransfer() {
     try {
-      // Encode the first transfer call
+      // 첫 번째 전송 콜 인코딩
       const call1Data = encodeFunctionData({
         abi: erc20Abi,
         functionName: "transfer",
         args: [
           "0x2211d1D0020DAEA8039E46Cf1367962070d77DA9",
-          parseUnits(amount1, 6), // USDC has 6 decimals
+          parseUnits(amount1, 6), // USDC는 소수점 6자리
         ],
       });
 
-      // Encode the second transfer call
+      // 두 번째 전송 콜 인코딩
       const call2Data = encodeFunctionData({
         abi: erc20Abi,
         functionName: "transfer",
         args: [
           "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
-          parseUnits(amount2, 6), // USDC has 6 decimals
+          parseUnits(amount2, 6), // USDC는 소수점 6자리
         ],
       });
 
-      // Prepare capabilities object if paymaster is enabled
+      // 페이마스터 활성화 시 capabilities 객체 준비
       const capabilities = usePaymaster
         ? {
             paymasterService: {
@@ -90,7 +91,7 @@ export function BatchTransactions() {
           }
         : undefined;
 
-      // Send the batch of calls
+      // 배치 콜 전송
       sendCalls({
         calls: [
           {
@@ -112,11 +113,11 @@ export function BatchTransactions() {
 
   return (
     <div>
-      <h2>Batch USDC Transfers</h2>
+      <h2>USDC 배치 전송</h2>
 
       <div>
         <div>
-          <label>Amount 1 (USDC):</label>
+          <label>금액 1 (USDC):</label>
           <input
             type="number"
             value={amount1}
@@ -128,7 +129,7 @@ export function BatchTransactions() {
         </div>
 
         <div>
-          <label>Amount 2 (USDC):</label>
+          <label>금액 2 (USDC):</label>
           <input
             type="number"
             value={amount2}
@@ -146,25 +147,25 @@ export function BatchTransactions() {
               checked={usePaymaster}
               onChange={(e) => setUsePaymaster(e.target.checked)}
             />
-            Use Paymaster (sponsor gas fees)
+            페이마스터 사용 (가스 후원)
           </label>
         </div>
 
         <button onClick={handleBatchTransfer} disabled={isPending}>
-          {isPending ? "Sending..." : "Send Batch Transfer"}
+          {isPending ? "전송 중..." : "배치 전송"}
         </button>
       </div>
 
-      {isPending && <div>Transaction pending...</div>}
+      {isPending && <div>트랜잭션 처리 중...</div>}
 
       {isSuccess && data && (
         <div>
-          <p>Batch sent successfully!</p>
-          <p>Batch ID: {data.id}</p>
+          <p>배치 전송 성공!</p>
+          <p>배치 ID: {data.id}</p>
         </div>
       )}
 
-      {error && <div>Error: {error.message}</div>}
+      {error && <div>오류: {error.message}</div>}
     </div>
   );
 }
@@ -184,25 +185,25 @@ function App() {
   return (
     <>
       <div>
-        <h2>Account</h2>
+        <h2>계정</h2>
 
         <div>
-          status: {account.status}
+          상태: {account.status}
           <br />
-          addresses: {JSON.stringify(account.addresses)}
+          주소: {JSON.stringify(account.addresses)}
           <br />
-          chainId: {account.chainId}
+          체인 ID: {account.chainId}
         </div>
 
         {account.status === "connected" && (
           <button type="button" onClick={() => disconnect()}>
-            Disconnect
+            연결 해제
           </button>
         )}
       </div>
 
       <div>
-        <h2>Connect</h2>
+        <h2>연결</h2>
         {connectors.map((connector) => {
           if (connector.name === "Base Account") {
             return (
@@ -234,8 +235,7 @@ export default App;
 </CodeGroup>
 
 <Tip>
-**You don't need to "Connect the wallet" first**
+**먼저 "지갑 연결"을 할 필요가 없습니다**
 
-Base Account allows you to prompt the user for sending the transaction using the `sendCalls` method without needing to "Connect the wallet" (ie. using `eth_requestAccounts`) first.
+Base Account를 사용하면 먼저 "지갑 연결"(즉, `eth_requestAccounts` 사용)을 하지 않아도 `sendCalls` 메서드를 사용하여 트랜잭션 전송을 위한 사용자 프롬프트를 표시할 수 있습니다.
 </Tip>
-

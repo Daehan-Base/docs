@@ -1,25 +1,25 @@
 ---
-title: "Resources for AI agents"
-description: "Base-first resources for AI agents, including docs indexes, MCP access, skills, and recommended starting points"
-keywords: ["AI agents", "LLM", "MCP", "Model Context Protocol", "llms.txt", "skills", "Claude Code", "Cursor", "agent wallet", "onchain AI", "Base documentation", "x402"]
+title: "AI 에이전트를 위한 리소스"
+description: "AI 에이전트를 위한 Base 우선 리소스: 문서 인덱스, MCP 접근, 스킬, 추천 시작 지점"
+keywords: ["AI 에이전트", "에이전트", "LLM", "MCP", "Model Context Protocol", "llms.txt", "스킬", "Claude Code", "Cursor", "에이전트 지갑", "온체인 AI", "Base 문서", "x402", "AI agents", "onchain AI", "Base documentation", "skills"]
 ---
 
 <Note>
-Fetch the complete documentation index at [https://docs.base.org/llms.txt](https://docs.base.org/llms.txt).
-Use this file to discover all available pages before exploring further.
+전체 문서 인덱스를 [https://docs.base.org/llms.txt](https://docs.base.org/llms.txt)에서 가져오세요.
+이 파일을 통해 더 깊이 탐색하기 전에 사용 가능한 모든 페이지를 확인할 수 있습니다.
 </Note>
 
-# Resources for AI agents
+# AI 에이전트를 위한 리소스
 
-Use this page as the starting point when you want an AI assistant to build on Base. It covers three ways to give an assistant Base context: static docs files, a live MCP connection, and installable skills. You'll also find recommended entry points for common workflows.
+Base 위에서 빌드하는 AI 어시스턴트를 사용하고자 할 때 이 페이지를 시작점으로 활용하세요. 어시스턴트에게 Base 컨텍스트를 제공하는 세 가지 방법, 즉 정적 문서 파일, 라이브 MCP 연결, 설치 가능한 스킬을 다룹니다. 일반적인 워크플로우에 대한 추천 시작 지점도 안내합니다.
 
-## Quick setup
+## 빠른 설정
 
-Get your agent connected to Base docs in one command. Pick the method that fits your tool.
+한 줄 명령어로 에이전트를 Base 문서에 연결하세요. 사용하는 도구에 맞는 방법을 선택하세요.
 
-### MCP server 
+### MCP 서버
 
-A live connection lets your assistant search and read Base docs on demand, so it always has current information.
+라이브 연결을 통해 어시스턴트가 필요할 때마다 Base 문서를 검색하고 읽을 수 있어 항상 최신 정보를 제공합니다.
 
 <CodeGroup>
 ```sh Claude Code
@@ -41,53 +41,53 @@ codex mcp add base-docs --url https://docs.base.org/mcp
 ```
 </CodeGroup>
 
-See the [full MCP setup guide](/get-started/docs-mcp) for Cursor, Windsurf, and other editors.
+Cursor, Windsurf 및 기타 에디터를 위한 [전체 MCP 설정 가이드](/get-started/docs-mcp)를 참조하세요.
 
-### Static docs files
+### 정적 문서 파일
 
-Use these when you want to load context in a single fetch rather than maintaining a live connection.
+라이브 연결을 유지하는 대신 단일 요청으로 컨텍스트를 로드하고 싶을 때 사용하세요.
 
-| File | What it contains | When to use it |
+| 파일 | 포함 내용 | 사용 시기 |
 | --- | --- | --- |
-| [`llms.txt`](https://docs.base.org/llms.txt) | Page index with titles and descriptions | Discovering which docs exist before going deeper |
-| [`llms-full.txt`](https://docs.base.org/llms-full.txt) | Complete documentation in one file | Giving an assistant broad context in one shot |
+| [`llms.txt`](https://docs.base.org/llms.txt) | 제목 및 설명이 있는 페이지 인덱스 | 더 깊이 탐색하기 전에 어떤 문서가 있는지 확인할 때 |
+| [`llms-full.txt`](https://docs.base.org/llms-full.txt) | 하나의 파일로 된 전체 문서 | 어시스턴트에게 한 번에 넓은 컨텍스트를 제공할 때 |
 
-Every docs page is also available as plain Markdown. Append `.md` to any URL:
+모든 문서 페이지는 일반 Markdown으로도 사용할 수 있습니다. 모든 URL에 `.md`를 추가하세요:
 
 ```txt
 https://docs.base.org/get-started/resources-for-ai-agents.md
 ```
 
-### Skills
+### 스킬
 
-Skills are installable agent workflows for common Base tasks, including connecting to Base, deploying contracts, integrating Base Account, running a node, and more. They give your assistant step-by-step procedural guidance instead of requiring it to piece together docs on its own.
+스킬은 Base 연결, 컨트랙트 배포, Base Account 통합, 노드 실행 등 일반적인 Base 작업을 위한 설치 가능한 에이전트 워크플로우입니다. 에이전트가 문서를 직접 조합하는 대신 단계별 절차 안내를 제공합니다.
 
 ```sh
 npx skills install base/skills -g
 ```
 
-Browse available skills in the [Base skills repository](https://github.com/base/skills).
+[Base 스킬 저장소](https://github.com/base/skills)에서 사용 가능한 스킬을 확인하세요.
 
-## Recommended starting points
+## 추천 시작 지점
 
-Once your agent has docs context, point it at the section that matches what you're building:
+에이전트가 문서 컨텍스트를 갖추면 빌드하는 내용에 맞는 섹션을 안내하세요:
 
-| What you're doing | Start here |
+| 작업 | 시작 위치 |
 | --- | --- |
-| Building an AI agent on Base | [AI Agents overview](/ai-agents) |
-| Setting up agent wallets and signing | [Wallet setup](/ai-agents/setup/wallet-setup) |
-| Adding payments or onchain transactions | [Pay for services with x402](/ai-agents/payments/pay-for-services-with-x402) |
-| Verifying identity between agents and services | [Agent registration & identity](/ai-agents/setup/agent-registration) |
-| Using AI tools with Base Account | [Base Account quickstart for AI tools](/base-account/quickstart/ai-tools-available-for-devs) |
-| Deploying contracts | [Deploy on Base](/base-chain/quickstart/deploy-on-base) |
-| Building an app on Base | [Build a Base app](/get-started/build-app) |
+| Base 위에서 AI 에이전트 빌드 | [AI 에이전트 개요](/ai-agents/index) |
+| 에이전트 지갑 및 서명 설정 | [지갑 설정](/ai-agents/setup/wallet-setup) |
+| 결제 또는 온체인 트랜잭션 추가 | [x402로 서비스 결제](/ai-agents/payments/pay-for-services-with-x402) |
+| 에이전트와 서비스 간 신원 검증 | [에이전트 등록 & 신원](/ai-agents/setup/agent-registration) |
+| Base Account로 AI 도구 사용 | [AI 도구를 위한 Base Account 퀵스타트](/base-account/quickstart/ai-tools-available-for-devs) |
+| 컨트랙트 배포 | [Base에 배포](/base-chain/quickstart/deploy-on-base) |
+| Base 앱 빌드 | [Base 앱 빌드](/get-started/build-app) |
 
-## Example prompts
+## 예시 프롬프트
 
-Copy these into your assistant to test that everything is working:
+어시스턴트에 복사하여 모든 것이 작동하는지 테스트해 보세요:
 
-- "Deploy my ERC-20 contract to Base Sepolia and verify it on Basescan."
-- "Add Sign in with Base to my Next.js app using wagmi."
-- "Set up a wallet for my AI agent that can hold USDC and sign transactions autonomously."
-- "Create an app with a USDC payment flow."
-- "Build an agent that pays for API requests using the x402 protocol."
+- "Base Sepolia에 ERC-20 컨트랙트를 배포하고 Basescan에서 검증하세요."
+- "wagmi를 사용하여 Next.js 앱에 Sign in with Base를 추가하세요."
+- "USDC를 보유하고 트랜잭션에 자율적으로 서명할 수 있는 AI 에이전트용 지갑을 설정하세요."
+- "USDC 결제 플로우가 있는 앱을 만드세요."
+- "x402 프로토콜을 사용하여 API 요청 비용을 지불하는 에이전트를 빌드하세요."

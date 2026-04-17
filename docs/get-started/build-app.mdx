@@ -1,26 +1,27 @@
 ---
-title: "Build an app on Base"
-description: "A step-by-step guide to building a Next.js tally app on Base using wagmi and viem, with wallet connection, contract reads and writes, and batch transaction support."
+title: "Base에서 앱 빌드하기"
+description: "wagmi와 viem을 사용하여 Base 위에서 Next.js 집계 앱을 처음부터 빌드하는 단계별 가이드. 지갑 연결, 컨트랙트 읽기/쓰기, 배치 트랜잭션 지원 포함."
+keywords: ["Base 앱 빌드", "Next.js", "wagmi", "viem", "스마트 컨트랙트", "지갑 연결", "배치 트랜잭션", "EIP-5792", "온체인", "build app", "wallet connection", "batch transactions", "smart contract", "onchain"]
 ---
 
-This guide walks you through building an onchain tally app on Base from scratch. You will connect wallets, read and write to a smart contract, detect wallet capabilities, and fall back gracefully for wallets that do not support batching.
+이 가이드는 Base 위에서 온체인 집계 앱을 처음부터 빌드하는 과정을 안내합니다. 지갑을 연결하고, 스마트 컨트랙트를 읽고 쓰고, 지갑 기능을 감지하고, 배치를 지원하지 않는 지갑에 대한 우아한 폴백을 처리합니다.
 
-## What you'll build
+## 빌드할 것
 
-- A Next.js app that connects wallets and handles connection state
-- Contract reads and writes against a deployed counter on Base Sepolia
-- Batch transaction support for smart wallets via EIP-5792
-- A graceful fallback for wallets that do not support batching
+- 지갑을 연결하고 연결 상태를 처리하는 Next.js 앱
+- Base Sepolia에 배포된 카운터에 대한 컨트랙트 읽기 및 쓰기
+- EIP-5792를 통한 스마트 지갑의 배치 트랜잭션 지원
+- 배치를 지원하지 않는 지갑을 위한 우아한 폴백
 
 <Tip>
-Base is a fast, low-cost Ethereum L2 built to bring the next billion users onchain. Low gas fees make batch transactions practical and real-time UX possible. Every pattern in this guide works on any EVM chain.
+Base는 다음 10억 명의 사용자를 온체인으로 데려오기 위해 구축된 빠르고 저렴한 Ethereum L2입니다. 낮은 가스 수수료로 배치 트랜잭션이 실용적이고 실시간 UX가 가능해집니다. 이 가이드의 모든 패턴은 모든 EVM 체인에서 작동합니다.
 </Tip>
 
-## Steps
+## 단계
 
 <Steps>
-  <Step title="Set up your project">
-    Create a new Next.js app and install the required dependencies.
+  <Step title="프로젝트 설정">
+    새 Next.js 앱을 만들고 필요한 의존성을 설치합니다.
 
     ```bash Terminal
     npx create-next-app@latest my-base-app --typescript --tailwind --app
@@ -29,8 +30,8 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
   </Step>
 
-  <Step title="Configure Wagmi for Base">
-    Create the Wagmi config with Base Sepolia, then wrap your app in the required providers.
+  <Step title="Base를 위한 Wagmi 설정">
+    Base Sepolia로 Wagmi 설정을 만들고 앱을 필요한 프로바이더로 감쌉니다.
 
     ```typescript config/wagmi.ts lines expandable
     import { http, createConfig, createStorage, cookieStorage } from 'wagmi'
@@ -60,7 +61,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
 
     <Note>
-    `ssr: true` combined with `cookieStorage` prevents Next.js hydration mismatches. The `baseAccount` connector connects users via the [Base Account SDK](/base-account/overview/what-is-base-account) smart wallet — you will detect its capabilities in step 7. The `injected` connector handles browser extension wallets like MetaMask.
+    `ssr: true`와 `cookieStorage`의 조합은 Next.js 하이드레이션 불일치를 방지합니다. `baseAccount` 커넥터는 [Base Account SDK](/base-account/overview/what-is-base-account) 스마트 지갑을 통해 사용자를 연결하며, 7단계에서 기능을 감지합니다. `injected` 커넥터는 MetaMask 같은 브라우저 확장 지갑을 처리합니다.
     </Note>
 
     ```typescript app/providers.tsx lines expandable
@@ -84,11 +85,11 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     }
     ```
 
-    Wrap your root layout with `<Providers>`.
+    루트 레이아웃을 `<Providers>`로 감쌉니다.
   </Step>
 
-  <Step title="Connect wallets">
-    Create a component that handles all four wallet connection states.
+  <Step title="지갑 연결">
+    네 가지 지갑 연결 상태를 모두 처리하는 컴포넌트를 만듭니다.
 
     ```typescript components/ConnectWallet.tsx lines expandable
     'use client'
@@ -100,7 +101,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
       const { connect, connectors } = useConnect()
       const { disconnect } = useDisconnect()
 
-      if (isReconnecting) return <div>Reconnecting...</div>
+      if (isReconnecting) return <div>재연결 중...</div>
 
       if (!isConnected) {
         return (
@@ -111,7 +112,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
                 onClick={() => connect({ connector })}
                 disabled={isConnecting}
               >
-                Connect {connector.name}
+                {connector.name} 연결
               </button>
             ))}
           </div>
@@ -123,19 +124,19 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
           <span className="font-mono text-sm">
             {address?.slice(0, 6)}...{address?.slice(-4)}
           </span>
-          <button onClick={() => disconnect()}>Disconnect</button>
+          <button onClick={() => disconnect()}>연결 해제</button>
         </div>
       )
     }
     ```
 
     <Note>
-    `useAccount` exposes four states: `isConnecting`, `isReconnecting`, `isConnected`, and `isDisconnected`. Checking only `isConnected` causes UI flashes on page load — handle all four.
+    `useAccount`는 `isConnecting`, `isReconnecting`, `isConnected`, `isDisconnected` 네 가지 상태를 노출합니다. `isConnected`만 확인하면 페이지 로드 시 UI가 깜박입니다 — 네 가지 모두 처리하세요.
     </Note>
   </Step>
 
-  <Step title="Deploy a contract with Foundry">
-    Install Foundry and initialize a contracts directory inside your project.
+  <Step title="Foundry로 컨트랙트 배포">
+    Foundry를 설치하고 프로젝트 내에 contracts 디렉토리를 초기화합니다.
 
     ```bash Terminal
     mkdir contracts && cd contracts
@@ -145,20 +146,20 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
 
     <Note>
-    The `--no-git` flag prevents Foundry from initialising a nested git repository inside your project.
+    `--no-git` 플래그는 Foundry가 프로젝트 내에 중첩된 git 저장소를 초기화하는 것을 방지합니다.
     </Note>
 
-    Configure Base Sepolia in your environment file.
+    환경 파일에 Base Sepolia를 설정합니다.
 
     ```bash contracts/.env
     BASE_SEPOLIA_RPC_URL="https://sepolia.base.org"
     ```
 
     <Note>
-    If `https://sepolia.base.org` is unreachable, use an alternative public endpoint such as `https://base-sepolia-rpc.publicnode.com`. For production apps, use a dedicated RPC provider.
+    `https://sepolia.base.org`에 접근할 수 없는 경우 `https://base-sepolia-rpc.publicnode.com`과 같은 대체 공개 엔드포인트를 사용하세요. 프로덕션 앱의 경우 전용 RPC 프로바이더를 사용하세요.
     </Note>
 
-    Load the variable and import your deployer key securely.
+    변수를 로드하고 배포자 키를 안전하게 가져옵니다.
 
     ```bash Terminal
     source .env
@@ -166,11 +167,11 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
 
     <Warning>
-    Never share or commit your private key. `cast wallet import` stores it in `~/.foundry/keystores`, which is not tracked by git.
+    개인 키를 절대 공유하거나 커밋하지 마세요. `cast wallet import`는 git에서 추적되지 않는 `~/.foundry/keystores`에 키를 저장합니다.
     </Warning>
 
     <Note>
-    `cast wallet import --interactive` requires a TTY (interactive terminal). In scripted or CI environments, pass the key directly instead:
+    `cast wallet import --interactive`는 TTY(인터랙티브 터미널)가 필요합니다. 스크립트나 CI 환경에서는 키를 직접 전달하세요:
 
     ```bash Terminal
     forge create ./src/Counter.sol:Counter \
@@ -179,7 +180,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
     </Note>
 
-    Deploy the contract.
+    컨트랙트를 배포합니다.
 
     ```bash Terminal
     forge create ./src/Counter.sol:Counter \
@@ -187,17 +188,17 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
       --account deployer
     ```
 
-    Verify the deployment by reading the initial counter value.
+    초기 카운터 값을 읽어 배포를 확인합니다.
 
     ```bash Terminal
     cast call <CONTRACT_ADDRESS> "number()(uint256)" --rpc-url $BASE_SEPOLIA_RPC_URL
     ```
 
-    You need testnet ETH to pay for deployment. Get free Base Sepolia ETH from one of the [network faucets](/base-chain/network-information/network-faucets).
+    배포 비용을 지불하려면 테스트넷 ETH가 필요합니다. [네트워크 파우셋](/base-chain/network-information/network-faucets)에서 무료 Base Sepolia ETH를 받으세요.
   </Step>
 
-  <Step title="Read contract data">
-    Define your contract address and ABI, then read the current counter value.
+  <Step title="컨트랙트 데이터 읽기">
+    컨트랙트 주소와 ABI를 정의한 다음 현재 카운터 값을 읽습니다.
 
     ```typescript config/counter.ts lines expandable
     export const COUNTER_ADDRESS = '0x...' as const
@@ -221,7 +222,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
 
     <Note>
-    `as const` is required. Without it, wagmi cannot infer function names, argument types, or return types from the ABI.
+    `as const`는 필수입니다. 이것이 없으면 wagmi가 ABI에서 함수 이름, 인수 타입, 반환 타입을 추론할 수 없습니다.
     </Note>
 
     ```typescript components/CounterDisplay.tsx lines expandable
@@ -239,20 +240,20 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
         chainId: baseSepolia.id,
       })
 
-      if (isLoading && count === undefined) return <p>Loading...</p>
-      if (isError && count === undefined) return <p>Failed to read contract</p>
+      if (isLoading && count === undefined) return <p>로딩 중...</p>
+      if (isError && count === undefined) return <p>컨트랙트 읽기 실패</p>
 
       return <p className="text-5xl font-bold">{count?.toString()}</p>
     }
     ```
 
     <Note>
-    `isError` can be `true` while `data` still holds a valid cached value from a previous successful fetch. Always gate error renders on `data === undefined` so stale data is preferred over an error message.
+    `isError`가 `true`여도 이전의 성공적인 페치에서 `data`에 유효한 캐시된 값이 남아 있을 수 있습니다. 오류 메시지보다 오래된 데이터가 선호되도록 항상 `data === undefined`를 조건으로 오류를 렌더링하세요.
     </Note>
   </Step>
 
-  <Step title="Write to a contract">
-    Send a transaction and surface all three confirmation states to the user.
+  <Step title="컨트랙트에 쓰기">
+    트랜잭션을 전송하고 세 가지 확인 상태를 사용자에게 표시합니다.
 
     ```typescript components/IncrementButton.tsx lines expandable
     'use client'
@@ -294,7 +295,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
       if (chainId !== baseSepolia.id) {
         return (
           <button onClick={() => switchChain({ chainId: baseSepolia.id })}>
-            {isSwitching ? 'Switching...' : 'Switch to Base Sepolia'}
+            {isSwitching ? '전환 중...' : 'Base Sepolia로 전환'}
           </button>
         )
       }
@@ -313,15 +314,15 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
             disabled={isPending || isConfirming}
           >
             {isPending
-              ? 'Confirm in Wallet...'
+              ? '지갑에서 확인 중...'
               : isConfirming
-              ? 'Confirming...'
-              : 'Increment'}
+              ? '확인 중...'
+              : '증가'}
           </button>
-          {isSuccess && <p>Confirmed!</p>}
+          {isSuccess && <p>확인 완료!</p>}
           {hash && (
             <a href={`https://sepolia.basescan.org/tx/${hash}`} target="_blank">
-              View on Basescan
+              Basescan에서 보기
             </a>
           )}
         </div>
@@ -330,18 +331,18 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
 
     <Note>
-    `useReadContract` caches its result and does not automatically refetch after a write. Use `queryClient.invalidateQueries` with the read's query key to trigger a single refetch when a transaction confirms.
+    `useReadContract`는 결과를 캐시하며 쓰기 후 자동으로 다시 가져오지 않습니다. 트랜잭션이 확인될 때 단일 재페치를 트리거하려면 읽기의 쿼리 키와 함께 `queryClient.invalidateQueries`를 사용하세요.
     </Note>
 
-    Surface three states to the user: waiting for wallet signature, waiting for on-chain confirmation, and success.
+    사용자에게 세 가지 상태를 표시합니다: 지갑 서명 대기, 온체인 확인 대기, 성공.
 
     <Warning>
-    Without `useSwitchChain`, calling `writeContract` while the wallet is on the wrong network causes wagmi to attempt a background chain switch. If the user misses or dismisses the wallet popup, the button stays at "Confirm in Wallet..." indefinitely with no error and no recovery path.
+    `useSwitchChain` 없이 잘못된 네트워크에서 `writeContract`를 호출하면 wagmi가 백그라운드 체인 전환을 시도합니다. 사용자가 지갑 팝업을 놓치거나 닫으면 버튼이 오류 없이 "지갑에서 확인 중..."에 무기한 머물게 됩니다.
     </Warning>
   </Step>
 
-  <Step title="Detect wallet capabilities">
-    Smart wallets support batch transactions via EIP-5792. EOAs do not. Detect support before attempting to batch.
+  <Step title="지갑 기능 감지">
+    스마트 지갑은 EIP-5792를 통해 배치 트랜잭션을 지원합니다. EOA는 지원하지 않습니다. 배치를 시도하기 전에 지원 여부를 감지하세요.
 
     ```typescript hooks/useWalletCapabilities.ts lines expandable
     import { useCapabilities } from 'wagmi'
@@ -365,14 +366,14 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     ```
 
     <Note>
-    `useChainId()` returns the wallet's current chain, not your deployment chain. A MetaMask user on Ethereum mainnet would get incorrect capability results. Always check capabilities against the chain where your contract is deployed.
+    `useChainId()`는 배포 체인이 아닌 지갑의 현재 체인을 반환합니다. Ethereum 메인넷에 있는 MetaMask 사용자는 잘못된 기능 결과를 얻게 됩니다. 항상 컨트랙트가 배포된 체인에 대한 기능을 확인하세요.
     </Note>
 
-    See [Batch Transactions with Wagmi](/base-account/framework-integrations/wagmi/batch-transactions) for a deeper look at EIP-5792 capability detection.
+    EIP-5792 기능 감지에 대한 자세한 내용은 [Wagmi를 사용한 배치 트랜잭션](/base-account/framework-integrations/wagmi/batch-transactions)을 참조하세요.
   </Step>
 
-  <Step title="Batch transactions with fallback">
-    Use `useSendCalls` for smart wallets and `useWriteContract` for EOAs. The component detects which path to take at render time.
+  <Step title="폴백을 포함한 배치 트랜잭션">
+    스마트 지갑에는 `useSendCalls`를, EOA에는 `useWriteContract`를 사용합니다. 컴포넌트는 렌더링 시점에 어떤 경로를 선택할지 감지합니다.
 
     ```typescript components/BatchIncrement.tsx lines expandable
     'use client'
@@ -406,7 +407,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
       const { isConnected } = useAccount()
       const { supportsBatching } = useWalletCapabilities()
 
-      if (!isConnected) return <p>Connect your wallet first.</p>
+      if (!isConnected) return <p>먼저 지갑을 연결하세요.</p>
 
       return supportsBatching ? <BatchFlow /> : <SequentialFlow />
     }
@@ -429,7 +430,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
       if (chainId !== baseSepolia.id) {
         return (
           <button onClick={() => switchChain({ chainId: baseSepolia.id })}>
-            {isSwitching ? 'Switching...' : 'Switch to Base Sepolia'}
+            {isSwitching ? '전환 중...' : 'Base Sepolia로 전환'}
           </button>
         )
       }
@@ -454,12 +455,12 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
             disabled={isPending || isConfirming}
           >
             {isPending
-              ? 'Confirm in Wallet...'
+              ? '지갑에서 확인 중...'
               : isConfirming
-              ? 'Confirming...'
-              : 'Increment x2 (Batch)'}
+              ? '확인 중...'
+              : 'x2 증가 (배치)'}
           </button>
-          {isSuccess && <p>Batch confirmed!</p>}
+          {isSuccess && <p>배치 확인 완료!</p>}
         </div>
       )
     }
@@ -481,7 +482,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
       if (chainId !== baseSepolia.id) {
         return (
           <button onClick={() => switchChain({ chainId: baseSepolia.id })}>
-            {isSwitching ? 'Switching...' : 'Switch to Base Sepolia'}
+            {isSwitching ? '전환 중...' : 'Base Sepolia로 전환'}
           </button>
         )
       }
@@ -498,19 +499,19 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
           }
           disabled={isPending || isConfirming}
         >
-          {isPending ? 'Confirm in Wallet...' : isConfirming ? 'Confirming...' : 'Increment'}
+          {isPending ? '지갑에서 확인 중...' : isConfirming ? '확인 중...' : '증가'}
         </button>
       )
     }
     ```
 
     <Warning>
-    Never call `useSendCalls` without first confirming `supportsBatching` is `true`. Calling it against an EOA will throw.
+    `supportsBatching`이 `true`인지 확인하지 않고 `useSendCalls`를 호출하지 마세요. EOA에 대해 호출하면 오류가 발생합니다.
     </Warning>
   </Step>
 
-  <Step title="Assemble the page">
-    Compose the components into a single page.
+  <Step title="페이지 조합">
+    컴포넌트들을 하나의 페이지로 구성합니다.
 
     ```typescript app/page.tsx lines expandable
     import { ConnectWallet } from '@/components/ConnectWallet'
@@ -520,7 +521,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     export default function Home() {
       return (
         <main className="min-h-screen flex flex-col items-center justify-center gap-8 p-8">
-          <h1 className="text-3xl font-bold">Onchain Tally</h1>
+          <h1 className="text-3xl font-bold">온체인 집계</h1>
           <ConnectWallet />
           <CounterDisplay />
           <BatchIncrement />
@@ -529,7 +530,7 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
     }
     ```
 
-    Start the development server.
+    개발 서버를 시작합니다.
 
     ```bash Terminal
     npm run dev
@@ -537,10 +538,10 @@ Base is a fast, low-cost Ethereum L2 built to bring the next billion users oncha
   </Step>
 </Steps>
 
-## Next steps
+## 다음 단계
 
-- **Go to mainnet** — add `base` to your `chains` array and transports in `config/wagmi.ts`, redeploy your contract to Base mainnet, and update `COUNTER_ADDRESS`.
-- **Sponsor gas** — use the `paymasterService` capability with `useSendCalls` to cover your users' transaction fees. See [Sponsor Gas](/base-account/improve-ux/sponsor-gas/paymasters).
-- **Batch read calls** — reduce RPC round trips by batching reads via viem's `multicall`.
-- **Optimistic updates** — update the UI before confirmation using TanStack Query's `onMutate` callback.
-- **Wagmi setup reference** — review the full [Wagmi setup guide](/base-account/framework-integrations/wagmi/setup) for additional configuration options.
+- **메인넷으로 이동** — `config/wagmi.ts`의 `chains` 배열과 트랜스포트에 `base`를 추가하고, 컨트랙트를 Base 메인넷에 재배포한 후 `COUNTER_ADDRESS`를 업데이트하세요.
+- **가스 스폰서** — `useSendCalls`와 `paymasterService` 기능을 사용하여 사용자의 트랜잭션 수수료를 대신 지불하세요. [가스 스폰서](/base-account/improve-ux/sponsor-gas/paymasters)를 참조하세요.
+- **읽기 호출 배치** — viem의 `multicall`을 통해 읽기를 배치하여 RPC 왕복을 줄이세요.
+- **낙관적 업데이트** — TanStack Query의 `onMutate` 콜백을 사용하여 확인 전에 UI를 업데이트하세요.
+- **Wagmi 설정 참조** — 추가 설정 옵션을 위해 전체 [Wagmi 설정 가이드](/base-account/framework-integrations/wagmi/setup)를 검토하세요.

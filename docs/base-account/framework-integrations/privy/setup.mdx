@@ -1,37 +1,36 @@
 ---
-title: "Setup"
-description: "Configure Privy with Base Account for your React application"
+title: "설정"
+description: "React 애플리케이션에서 Base Account와 함께 Privy 설정하기"
+keywords: ["Privy", "Base Account", "설정", "인증", "지갑 관리"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-Learn how to set up Privy with Base Account to enable seamless user authentication and wallet management.
+원활한 사용자 인증과 지갑 관리를 위해 Base Account와 함께 Privy를 설정하는 방법을 알아보세요.
 
-## Overview
+## 개요
 
-[Privy](https://www.privy.io/) provides user authentication and wallet management solutions for onchain applications.
-By integrating Privy with Base Account,
-you can access all the Privy hooks and methods
-while having access to the users of Base Account.
+[Privy](https://www.privy.io/)는 온체인 애플리케이션을 위한 사용자 인증 및 지갑 관리 솔루션을 제공합니다.
+Base Account와 Privy를 통합하면 Base Account 사용자에 대한 접근을 유지하면서 모든 Privy 훅과 메서드를 사용할 수 있습니다.
 
-### What you'll achieve
+### 달성할 내용
 
-By the end of this guide, you will:
+이 가이드를 마치면 다음을 할 수 있습니다:
 
-- Set up Privy with Base Account support
-- Have Base Account set up as the main authentication option
-- Be able to access Base Account SDK from Privy's React SDK
+- Base Account 지원으로 Privy 설정
+- Base Account를 주요 인증 옵션으로 설정
+- Privy의 React SDK에서 Base Account SDK에 접근
 
-You can jump ahead and use the [Base Account Privy Template](https://github.com/base/base-account-privy) to get started.
+[Base Account Privy 템플릿](https://github.com/base/base-account-privy)으로 바로 시작할 수 있습니다.
 
 <GithubRepoCard
-  title="Base Account Privy Template"
+  title="Base Account Privy 템플릿"
   githubUrl="https://github.com/base/base-account-privy"
 />
 
-## Installation
+## 설치
 
-### 1. Create a new Next.js project
+### 1. 새 Next.js 프로젝트 생성
 <CodeGroup>
 ```bash npm
 npx create-next-app@latest base-account-privy
@@ -44,71 +43,71 @@ cd base-account-privy
 ```
 </CodeGroup>
 
-### 2. Override the Base Account SDK version
+### 2. Base Account SDK 버전 오버라이드
 
-In order to access the latest version of the Base Account SDK, you need to override the Privy pinned version in your package.json file.
+최신 버전의 Base Account SDK에 접근하려면 package.json 파일에서 Privy가 고정한 버전을 오버라이드해야 합니다.
 
-To do this, you can use the following command to override it:
+다음 명령어로 오버라이드할 수 있습니다:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="latest"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "latest" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "latest" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 </CodeGroup>
 
-Or you can use a specific version by adding the version to the overrides:
+특정 버전을 사용하려면 오버라이드에 버전을 추가하세요:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="2.2.0"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "2.2.0" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
 </CodeGroup>
 
 <Tip>
-**If you're not starting a new projects**
+**새 프로젝트가 아닌 경우**
 
-Make sure to delete your `node_modules` and `package-lock.json` and run a new install to ensure the overrides are applied.
+오버라이드가 적용되도록 `node_modules`와 `package-lock.json`을 삭제하고 새로 설치해야 합니다.
 </Tip>
 
-### 3. Install the dependencies
+### 3. 의존성 설치
 
-Install the dependencies with your package manager of choice:
+원하는 패키지 매니저로 의존성을 설치합니다:
 
 <CodeGroup>
 ```bash npm
@@ -129,24 +128,24 @@ bun add @privy-io/react-auth @privy-io/chains @privy-io/wagmi-connector wagmi vi
 
 </CodeGroup>
 
-## Configuration
+## 설정
 
-### 1. Set up Environment Variables
+### 1. 환경 변수 설정
 
-Create a `.env.local` file in your project root:
+프로젝트 루트에 `.env.local` 파일을 생성합니다:
 
 ```bash
 NEXT_PUBLIC_PRIVY_APP_ID=your_privy_app_id
 ```
 
-Get your Privy App ID from the [Privy Dashboard](https://dashboard.privy.io/).
+Privy App ID는 [Privy 대시보드](https://dashboard.privy.io/)에서 가져옵니다.
 
-### 2. Configure Privy Provider
+### 2. Privy 프로바이더 설정
 
-Create your Privy configuration with Base Account as the default login method and update the layout to include the `PrivyProvider`.
+Base Account를 기본 로그인 방법으로 하는 Privy 설정을 생성하고, `PrivyProvider`를 포함하도록 레이아웃을 업데이트합니다.
 
 <CodeGroup>
-```tsx Create Provider (app/providers.tsx) expandable
+```tsx 프로바이더 생성 (app/providers.tsx) expandable
 "use client";
 
 import { PrivyProvider } from "@privy-io/react-auth";
@@ -169,7 +168,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   );
 }
 ```
-```tsx Add to Layout (app/layout.tsx) expandable
+```tsx 레이아웃에 추가 (app/layout.tsx) expandable
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -186,8 +185,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Privy Next demo",
-  description: "Generated by create next app",
+  title: "Privy Next 데모",
+  description: "create next app으로 생성됨",
 };
 
 export default function RootLayout({
@@ -208,11 +207,11 @@ export default function RootLayout({
 ```
 </CodeGroup>
 
-## Usage
+## 사용법
 
-### 1. Update the App Page
+### 1. 앱 페이지 업데이트
 
-Update the `app/page.tsx` file to show the authentication flow:
+인증 플로우를 표시하도록 `app/page.tsx` 파일을 업데이트합니다:
 
 ```tsx app/page.tsx expandable
 "use client";
@@ -223,7 +222,7 @@ import { ToastContainer } from "react-toastify";
 function Home() {
   const { ready, authenticated, logout, login } = usePrivy();
   if (!ready) {
-    return <div>Loading...</div>;
+    return <div>로딩 중...</div>;
   }
 
   return (
@@ -231,20 +230,20 @@ function Home() {
       {authenticated ? (
         <section className="w-full flex flex-col md:flex-row md:h-[calc(100vh-60px)]">
           <div className="flex-grow overflow-y-auto h-full p-4 pl-8">
-            <button className="button" onClick={logout}>Logout</button>
+            <button className="button" onClick={logout}>로그아웃</button>
           </div>
         </section>
       ) : (
         <section className="w-full flex flex-row justify-center items-center h-[calc(100vh-60px)] relative bg-gradient-to-b from-blue-600 to-blue-700">
           <div className="z-10 flex flex-col items-center justify-center w-full h-full px-4">
           <div className="flex h-10 items-center justify-center rounded-[20px] border border-white/20 bg-white/10 backdrop-blur-sm px-6 text-lg text-white font-abc-favorit">
-            Base × Privy Demo
+            Base × Privy 데모
           </div>
         <div className="text-center mt-4 text-white text-7xl font-medium font-abc-favorit leading-[81.60px]">
-          Build on Base
+          Base 위에서 구축
         </div>
             <div className="text-center text-white/90 text-xl font-normal leading-loose mt-8 max-w-2xl">
-              Get started building on Base with Privy&apos;s authentication and native Base Account support
+              Privy의 인증과 네이티브 Base Account 지원으로 Base 위에서 구축을 시작하세요
             </div>
             <button
               className="bg-white text-black mt-15 w-full max-w-md rounded-full px-4 py-2 font-medium hover:bg-gray-50 transition-colors lg:px-8 lg:py-4 lg:text-xl"
@@ -255,7 +254,7 @@ function Home() {
                 }, 150);
               }}
             >
-              Get started
+              시작하기
             </button>
           </div>
         </section>
@@ -282,9 +281,9 @@ function Home() {
 export default Home;
 ```
 
-### 2. Run the project locally
+### 2. 로컬에서 프로젝트 실행
 
-You're done! You can now run the project locally:
+완료되었습니다! 이제 로컬에서 프로젝트를 실행할 수 있습니다:
 
 <CodeGroup>
 ```bash npm
@@ -301,17 +300,17 @@ bun dev
 ```
 </CodeGroup>
 
-You should see a page that looks like this:
+다음과 같은 페이지가 표시됩니다:
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/Privy-Base-Account.png" alt="Base × Privy Demo" style={{ width: '600px', height: 'auto' }} />
+  <img src="/images/base-account/Privy-Base-Account.png" alt="Base × Privy 데모" style={{ width: '600px', height: 'auto' }} />
 </div>
 
-### 3. Get the Base Account SDK instance (Optional)
+### 3. Base Account SDK 인스턴스 가져오기 (선택사항)
 
-You can access the Base Account SDK from Privy using the `useBaseAccount` hook.
+`useBaseAccount` 훅을 사용하여 Privy에서 Base Account SDK에 접근할 수 있습니다.
 
-```tsx Get the SDK instance
+```tsx SDK 인스턴스 가져오기
 import { useBaseAccountSdk } from '@privy-io/react-auth';
 
 const { baseAccountSdk } = useBaseAccountSdk();

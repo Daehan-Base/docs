@@ -1,68 +1,68 @@
 ---
-title: "Wallet Setup for Agents"
-description: "Give your AI agent a dedicated wallet on Base to hold funds, send payments, sign messages, and interact with onchain protocols securely."
-keywords: ["AI agent wallet", "Bankr wallet", "CDP agentic wallet", "Sponge wallet", "onchain AI agent", "agent wallet setup"]
+title: "에이전트 지갑 설정"
+description: "AI 에이전트에게 Base에서 자금 보유, 결제 전송, 메시지 서명, 온체인 프로토콜과의 안전한 상호작용을 위한 전용 지갑을 제공합니다."
+keywords: ["AI 에이전트 지갑", "Bankr 지갑", "CDP 에이전틱 지갑", "Sponge 지갑", "온체인 AI 에이전트", "에이전트 지갑 설정", "AI agent wallet", "agent wallet setup", "onchain AI agent"]
 ---
 
 import { WalletSetupDemo } from "/snippets/WalletSetupDemo.jsx"
 
-An onchain wallet gives your agent the ability to hold funds, authorize transactions, and sign messages. Without one, your agent can read data but can't pay for services, receive payments, or prove its identity.
+온체인 지갑은 에이전트가 자금을 보유하고, 트랜잭션을 승인하고, 메시지에 서명할 수 있는 능력을 부여합니다. 지갑 없이는 에이전트가 데이터를 읽을 수는 있지만 서비스 비용 지불, 결제 수락, 신원 증명이 불가능합니다.
 
-## Mock Demo
+## 모의 데모
 
 <WalletSetupDemo />
 
-## Why your agent needs a dedicated wallet
+## 에이전트에게 전용 지갑이 필요한 이유
 
-An AI agent *could* generate its own wallet by creating a random private key through prompting, but this is unsafe:
+AI 에이전트는 프롬프트를 통해 임의의 개인 키를 생성하는 방식으로 자체 지갑을 만들 수 있지만, 이는 안전하지 않습니다:
 
-- The private key appears in the agent's conversation context, where it can be logged, cached, or leaked through middleware
-- Any system with access to the agent's prompt history could extract the key
-- If the key is compromised, all funds in the wallet are permanently lost
+- 개인 키가 에이전트의 대화 컨텍스트에 나타나며, 미들웨어에 의해 로그되거나 캐시되거나 유출될 수 있습니다
+- 에이전트의 프롬프트 기록에 접근할 수 있는 모든 시스템이 키를 추출할 수 있습니다
+- 키가 탈취되면 지갑의 모든 자금이 영구적으로 손실됩니다
 
-Dedicated wallet services solve this by managing keys in secure infrastructure separated from your agent's runtime. Your agent requests transactions without ever seeing the private key.
+전용 지갑 서비스는 에이전트의 런타임과 분리된 안전한 인프라에서 키를 관리함으로써 이 문제를 해결합니다. 에이전트는 개인 키를 직접 보지 않고 트랜잭션을 요청합니다.
 
-## Choose a wallet
+## 지갑 선택
 
 <AccordionGroup>
   <Accordion title="Bankr">
-    Every Bankr agent gets a cross-chain wallet on Base, Ethereum, Solana, Polygon, and Unichain. Gas is sponsored on supported chains. Built-in swap tools make Bankr ideal for trading agents.
+    모든 Bankr 에이전트는 Base, Ethereum, Solana, Polygon, Unichain에서 크로스체인 지갑을 제공받습니다. 지원 체인에서는 가스가 스폰서됩니다. 내장된 스왑 도구가 있어 트레이딩 에이전트에 이상적입니다.
 
-    Install the Bankr skill from your agent chat:
+    에이전트 채팅에서 Bankr 스킬을 설치합니다:
 
     ```text
     install the bankr skill from https://github.com/BankrBot/skills
     ```
 
-    Create a dedicated account at [bankr.bot](https://bankr.bot) and generate an API key at [bankr.bot/api](https://bankr.bot/api). Don't use your personal Bankr account — keep your agent's wallet separate.
+    [bankr.bot](https://bankr.bot)에서 전용 계정을 생성하고 [bankr.bot/api](https://bankr.bot/api)에서 API 키를 발급받으세요. 개인 Bankr 계정을 사용하지 마세요 — 에이전트의 지갑은 별도로 유지하세요.
 
-    [Bankr docs →](https://docs.bankr.bot)
+    [Bankr 문서 →](https://docs.bankr.bot)
   </Accordion>
 
   <Accordion title="CDP Agentic Wallet">
-    Coinbase's standalone wallet for AI agents. Authentication is via email OTP — no API keys required in your agent. Private keys stay in Coinbase's secure infrastructure. Native x402 payment support is built in.
+    AI 에이전트를 위한 Coinbase의 독립형 지갑입니다. 인증은 이메일 OTP 방식 — 에이전트에 API 키가 필요하지 않습니다. 개인 키는 Coinbase의 안전한 인프라에 보관됩니다. 기본 x402 결제 지원이 내장되어 있습니다.
 
-    Install the pre-built wallet skills:
+    사전 구축된 지갑 스킬을 설치합니다:
 
     ```bash Terminal
     npx skills add coinbase/agentic-wallet-skills
     ```
 
-    Then ask your agent to authenticate:
+    그런 다음 에이전트에게 인증을 요청합니다:
 
     ```text
     Sign in to my wallet with your@email.com
     ```
 
-    Skills include: `authenticate-wallet`, `fund`, `send-usdc`, `trade`, `pay-for-service`, `monetize-service`, and more. Operates on Base.
+    스킬에는 `authenticate-wallet`, `fund`, `send-usdc`, `trade`, `pay-for-service`, `monetize-service` 등이 포함됩니다. Base에서 운영됩니다.
 
-    [CDP Agentic Wallet docs →](https://docs.cdp.coinbase.com/agentic-wallet/welcome)
+    [CDP Agentic Wallet 문서 →](https://docs.cdp.coinbase.com/agentic-wallet/welcome)
   </Accordion>
 
   <Accordion title="Sponge Wallet">
-    A multi-chain agent wallet with native x402 payment handling, built-in token swaps, and cross-chain bridges across Base, Ethereum, and Solana. Sponge's x402 proxy handles discovery, payment, and retries automatically.
+    기본 x402 결제 처리, 내장된 토큰 스왑, Base, Ethereum, Solana에 걸친 크로스체인 브릿지를 갖춘 멀티체인 에이전트 지갑입니다. Sponge의 x402 프록시가 검색, 결제, 재시도를 자동으로 처리합니다.
 
-    Register your agent to get a wallet immediately:
+    에이전트를 등록하면 즉시 지갑을 받을 수 있습니다:
 
     ```bash Terminal
     curl -X POST https://api.wallet.paysponge.com/api/agents/register \
@@ -71,39 +71,39 @@ Dedicated wallet services solve this by managing keys in secure infrastructure s
       -d '{"name": "my-agent", "agentFirst": true}'
     ```
 
-    Store the returned `apiKey`:
+    반환된 `apiKey`를 저장합니다:
 
     ```bash Terminal
     export SPONGE_API_KEY=sponge_live_...
     ```
 
-    [Sponge Wallet docs →](https://wallet.paysponge.com/skill.md)
+    [Sponge Wallet 문서 →](https://wallet.paysponge.com/skill.md)
   </Accordion>
 </AccordionGroup>
 
 <Tip>
-**Claude Code, Codex, and OpenCode users** — the wallet skills above work with any skills-enabled AI coding tool. Run the same `npx skills add` command from within your coding tool to get the same onchain capabilities.
+**Claude Code, Codex, OpenCode 사용자** — 위의 지갑 스킬은 스킬을 지원하는 모든 AI 코딩 도구에서 작동합니다. 코딩 도구 내에서 동일한 `npx skills add` 명령을 실행하면 동일한 온체인 기능을 사용할 수 있습니다.
 </Tip>
 
-## What your agent can do with a wallet
+## 지갑으로 에이전트가 할 수 있는 것
 
-Once your agent has a wallet, it can:
+에이전트에 지갑이 생기면 다음과 같은 작업이 가능합니다:
 
-- **Hold <Tooltip tip="Cryptocurrencies pegged to a stable asset like the US dollar (e.g., USDC). 1 USDC is designed to always equal $1.">stablecoins</Tooltip>**: receive and store USDC or other tokens
-- **Send and receive payments**: transfer funds to other wallets, pay for API access, or receive payments for services
-- **Sign messages**: cryptographically prove that a message or request came from your agent (used for identity verification)
-- **Interact with protocols**: call <Tooltip tip="Programs deployed onchain that automatically execute when conditions are met. They power everything from token swaps to lending.">smart contracts</Tooltip> to swap tokens, provide liquidity, or use other onchain services
+- **<Tooltip tip="미국 달러와 같은 안정적인 자산에 페깅된 암호화폐 (예: USDC). 1 USDC는 항상 $1과 동일하도록 설계됩니다.">스테이블코인</Tooltip> 보유**: USDC 또는 기타 토큰을 수신 및 저장
+- **결제 전송 및 수신**: 다른 지갑으로 자금 이체, API 접근 비용 지불, 서비스에 대한 결제 수신
+- **메시지 서명**: 메시지나 요청이 에이전트에서 왔음을 암호학적으로 증명 (신원 검증에 사용)
+- **프로토콜과 상호작용**: <Tooltip tip="조건이 충족되면 자동으로 실행되는 온체인 배포 프로그램입니다. 토큰 스왑부터 대출까지 모든 것을 지원합니다.">스마트 컨트랙트</Tooltip>를 호출하여 토큰 스왑, 유동성 제공, 또는 기타 온체인 서비스 이용
 
 <iframe
   className="w-full aspect-video rounded-xl"
   src="https://www.youtube.com/embed/G3yn8g4mf-s?si=jRsLzFPS_cui9-gF"
-  title="Agent wallets on Base"
+  title="Base의 에이전트 지갑"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
 ></iframe>
 
-## Next step
+## 다음 단계
 
-<Card title="Agent registration" icon="arrow-right" href="/ai-agents/setup/agent-registration">
-  Register your agent for discoverability and identity verification.
+<Card title="에이전트 등록" icon="arrow-right" href="/ai-agents/setup/agent-registration">
+  검색 가능성과 신원 검증을 위해 에이전트를 등록합니다.
 </Card>

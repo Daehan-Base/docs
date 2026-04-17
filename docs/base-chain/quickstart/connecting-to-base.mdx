@@ -1,123 +1,124 @@
 ---
-title: 'Connecting to Base'
-description: Documentation about Base Mainnet and Base Testnet. This page covers network information for the Base network, including network names, descriptions, RPC endpoints, chain IDs, currency symbols, and block explorers.
+title: 'Base에 연결하기'
+description: 'Base 메인넷 및 Base 테스트넷에 대한 문서입니다. 네트워크 이름, 설명, RPC 엔드포인트, 체인 ID, 통화 기호, 블록 탐색기 등 Base 네트워크 정보를 다룹니다.'
+keywords: ['Base 연결', 'RPC 엔드포인트', '체인 ID', 'Base 메인넷', 'Base Sepolia', '지갑 설정', 'connecting to base', 'network configuration']
 ---
 
-## Base Mainnet
+## Base 메인넷
 
-| Name                        | Value                                                                                                                     |
+| 이름                        | 값                                                                                                                     |
 | :-------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
-| Network Name                | Base Mainnet                                                                                                              |
-| Description                 | The public mainnet for Base.                                                                                              |
-| RPC Endpoint                | [https://mainnet.base.org](https://mainnet.base.org)<br/>_Rate limited and not for production systems._                   |
-| Flashblocks RPC Endpoint    | [ https://mainnet-preconf.base.org]( https://mainnet-preconf.base.org)<br/>_Rate limited and not for production systems._ |
-| Chain ID                    | 8453                                                                                                                      |
-| Currency Symbol             | ETH                                                                                                                       |
-| Block Explorer              | [https://base.blockscout.com/](https://base.blockscout.com/)                                                              |
+| 네트워크 이름               | Base Mainnet                                                                                                              |
+| 설명                        | Base의 공개 메인넷.                                                                                                        |
+| RPC 엔드포인트              | [https://mainnet.base.org](https://mainnet.base.org)<br/>_속도 제한이 있으며 프로덕션 시스템에는 적합하지 않습니다._         |
+| Flashblocks RPC 엔드포인트  | [ https://mainnet-preconf.base.org]( https://mainnet-preconf.base.org)<br/>_속도 제한이 있으며 프로덕션 시스템에는 적합하지 않습니다._ |
+| 체인 ID                     | 8453                                                                                                                      |
+| 통화 기호                   | ETH                                                                                                                       |
+| 블록 탐색기                 | [https://base.blockscout.com/](https://base.blockscout.com/)                                                              |
 
-## Base Testnet (Sepolia)
+## Base 테스트넷 (Sepolia)
 
-| Name                        | Value                                                                                                                     |
+| 이름                        | 값                                                                                                                     |
 | :-------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
-| Network Name                | Base Sepolia                                                                                                              |
-| Description                 | A public testnet for Base.                                                                                                |
-| RPC Endpoint                | [https://sepolia.base.org](https://sepolia.base.org)<br/>_Rate limited and not for production systems._                   |
-| Flashblocks RPC Endpoint    | [ https://sepolia-preconf.base.org]( https://sepolia-preconf.base.org)<br/>_Rate limited and not for production systems._ |
-| Chain ID                    | 84532                                                                                                                     |
-| Currency Symbol             | ETH                                                                                                                       |
-| Block Explorer              | [https://sepolia-explorer.base.org](https://sepolia-explorer.base.org)                                                    |
+| 네트워크 이름               | Base Sepolia                                                                                                              |
+| 설명                        | Base의 공개 테스트넷.                                                                                                      |
+| RPC 엔드포인트              | [https://sepolia.base.org](https://sepolia.base.org)<br/>_속도 제한이 있으며 프로덕션 시스템에는 적합하지 않습니다._         |
+| Flashblocks RPC 엔드포인트  | [ https://sepolia-preconf.base.org]( https://sepolia-preconf.base.org)<br/>_속도 제한이 있으며 프로덕션 시스템에는 적합하지 않습니다._ |
+| 체인 ID                     | 84532                                                                                                                     |
+| 통화 기호                   | ETH                                                                                                                       |
+| 블록 탐색기                 | [https://sepolia-explorer.base.org](https://sepolia-explorer.base.org)                                                    |
 
 <Note>
-L1 & L2 protocol and network-related smart contract deployments can be found on the [Base Contracts](/base-chain/network-information/base-contracts) page.
+L1 및 L2 프로토콜과 네트워크 관련 스마트 컨트랙트 배포 정보는 [Base 컨트랙트](/base-chain/network-information/base-contracts) 페이지에서 확인할 수 있습니다.
 </Note>
 
 
 <Note>
-For production systems, we recommend using a node from one of our [node partners](/base-chain/node-operators/node-providers), or [running your own Base node](/base-chain/node-operators/run-a-base-node).
+프로덕션 시스템의 경우, [노드 파트너](/base-chain/node-operators/node-providers) 중 하나의 노드를 사용하거나 [자체 Base 노드를 실행](/base-chain/node-operators/run-a-base-node)하는 것을 권장합니다.
 </Note>
 
-# Using Base with your wallet
+# 지갑으로 Base 사용하기
 
 ### Coinbase Wallet
 
-The [Coinbase Wallet](https://chrome.google.com/webstore/detail/coinbase-wallet-extension/hnfanknocfeofbddgcijnmhnfnkdnaad?hl=en) browser extension provides support for Base by default.
+[Coinbase Wallet](https://chrome.google.com/webstore/detail/coinbase-wallet-extension/hnfanknocfeofbddgcijnmhnfnkdnaad?hl=en) 브라우저 확장 프로그램은 기본적으로 Base를 지원합니다.
 
-To use Base with Coinbase Wallet:
+Coinbase Wallet에서 Base를 사용하려면:
 
-1. Open the Coinbase Wallet browser extension and log in to your account.
-2. Connect to an app using Coinbase Wallet.
-3. Open the network selection menu by clicking the network icon in the upper right-hand corner.
-4. Select **Base**.
+1. Coinbase Wallet 브라우저 확장 프로그램을 열고 계정에 로그인합니다.
+2. Coinbase Wallet을 사용하여 앱에 연결합니다.
+3. 오른쪽 상단 모서리의 네트워크 아이콘을 클릭하여 네트워크 선택 메뉴를 엽니다.
+4. **Base**를 선택합니다.
 
-Your active network should now be switched to Base.
+이제 활성 네트워크가 Base로 전환됩니다.
 
 
-### Other wallets
+### 기타 지갑
 
-Base can be added as a custom network to any EVM-compatible wallet (i.e. [MetaMask](https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn)).
+Base는 EVM 호환 지갑(예: [MetaMask](https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn))에 커스텀 네트워크로 추가할 수 있습니다.
 
 #### MetaMask
 
-To add Base as a custom network to MetaMask:
+MetaMask에 Base를 커스텀 네트워크로 추가하려면:
 
-1. Open the MetaMask browser extension.
-2. Open the network selection dropdown menu by clicking the dropdown button at the top of the extension.
-3. Click the **Add network** button.
-4. Click **Add a network manually**.
-5. In the **Add a network manually** dialog that appears, enter the following information for Base mainnet:
+1. MetaMask 브라우저 확장 프로그램을 엽니다.
+2. 확장 프로그램 상단의 드롭다운 버튼을 클릭하여 네트워크 선택 드롭다운 메뉴를 엽니다.
+3. **네트워크 추가** 버튼을 클릭합니다.
+4. **수동으로 네트워크 추가**를 클릭합니다.
+5. 나타나는 **수동으로 네트워크 추가** 대화 상자에서 Base 메인넷에 대한 다음 정보를 입력합니다:
 
-   | Name            | Value                                                        |
+   | 이름            | 값                                                           |
    | :-------------- | :----------------------------------------------------------- |
-   | Network Name    | Base Mainnet                                                 |
-   | Description     | The public mainnet for Base.                                 |
-   | RPC Endpoint    | [https://mainnet.base.org](https://mainnet.base.org)         |
-   | Chain ID        | 8453                                                         |
-   | Currency Symbol | ETH                                                          |
-   | Block Explorer  | [https://base.blockscout.com/](https://base.blockscout.com/) |
+   | 네트워크 이름   | Base Mainnet                                                 |
+   | 설명            | Base의 공개 메인넷.                                          |
+   | RPC 엔드포인트  | [https://mainnet.base.org](https://mainnet.base.org)         |
+   | 체인 ID         | 8453                                                         |
+   | 통화 기호       | ETH                                                          |
+   | 블록 탐색기     | [https://base.blockscout.com/](https://base.blockscout.com/) |
 
-6. Tap the Save button to save Base as a network.
+6. 저장 버튼을 탭하여 Base를 네트워크로 저장합니다.
 
-You should now be able to connect to the Base by selecting it from the network selection dropdown menu.
+이제 네트워크 선택 드롭다운 메뉴에서 Base를 선택하여 연결할 수 있습니다.
 
 
 
-## Testnet
+## 테스트넷
 
-#### Coinbase Wallet browser extension provides support for Base Sepolia testnet by default.
+#### Coinbase Wallet 브라우저 확장 프로그램은 기본적으로 Base Sepolia 테스트넷을 지원합니다.
 
-To use Base Sepolia with Coinbase Wallet:
+Coinbase Wallet에서 Base Sepolia를 사용하려면:
 
-1. Open the Coinbase Wallet browser extension and log in to your account.
-2. Connect to an app using Coinbase Wallet.
-3. Open the network selection menu by clicking the network icon in the upper right-hand corner.
-4. Click the **More networks** button.
-5. Navigate to the **Testnets** tab.
-6. Select **Base Sepolia**.
+1. Coinbase Wallet 브라우저 확장 프로그램을 열고 계정에 로그인합니다.
+2. Coinbase Wallet을 사용하여 앱에 연결합니다.
+3. 오른쪽 상단 모서리의 네트워크 아이콘을 클릭하여 네트워크 선택 메뉴를 엽니다.
+4. **더 많은 네트워크** 버튼을 클릭합니다.
+5. **테스트넷** 탭으로 이동합니다.
+6. **Base Sepolia**를 선택합니다.
 
-Your active network should now be switched to Base testnet.
+이제 활성 네트워크가 Base 테스트넷으로 전환됩니다.
 
-#### Other wallets
+#### 기타 지갑
 
-Base Sepolia can be added as a custom network to any EVM-compatible wallet (e.g., [MetaMask](https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn)).
+Base Sepolia는 EVM 호환 지갑(예: [MetaMask](https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn))에 커스텀 네트워크로 추가할 수 있습니다.
 
 #### MetaMask
 
-To add Base Sepolia as a custom network in MetaMask:
+MetaMask에 Base Sepolia를 커스텀 네트워크로 추가하려면:
 
-1. Open the MetaMask browser extension.
-2. Open the network selection dropdown menu by clicking the dropdown button at the top of the extension.
-3. Click the **Add network** button.
-4. Click **Add a network manually**.
-5. In the **Add a network manually** dialog that appears, enter the following information for the Base Sepolia testnet:
+1. MetaMask 브라우저 확장 프로그램을 엽니다.
+2. 확장 프로그램 상단의 드롭다운 버튼을 클릭하여 네트워크 선택 드롭다운 메뉴를 엽니다.
+3. **네트워크 추가** 버튼을 클릭합니다.
+4. **수동으로 네트워크 추가**를 클릭합니다.
+5. 나타나는 **수동으로 네트워크 추가** 대화 상자에서 Base Sepolia 테스트넷에 대한 다음 정보를 입력합니다:
 
-   | Name            | Sepolia                                                                |
+   | 이름            | Sepolia                                                                |
    | :-------------- | :--------------------------------------------------------------------- |
-   | Network Name    | Base Sepolia                                                           |
-   | RPC Endpoint    | [https://sepolia.base.org](https://sepolia.base.org)                   |
-   | Chain ID        | 84532                                                                  |
-   | Currency Symbol | ETH                                                                    |
-   | Block Explorer  | [https://sepolia-explorer.base.org](https://sepolia-explorer.base.org) |
+   | 네트워크 이름   | Base Sepolia                                                           |
+   | RPC 엔드포인트  | [https://sepolia.base.org](https://sepolia.base.org)                   |
+   | 체인 ID         | 84532                                                                  |
+   | 통화 기호       | ETH                                                                    |
+   | 블록 탐색기     | [https://sepolia-explorer.base.org](https://sepolia-explorer.base.org) |
 
-6. Tap the Save button to save Base Sepolia as a network.
+6. 저장 버튼을 탭하여 Base Sepolia를 네트워크로 저장합니다.
 
-You should now be able to connect to the Base testnet by selecting it from the network selection dropdown menu.
+이제 네트워크 선택 드롭다운 메뉴에서 Base를 선택하여 Base 테스트넷에 연결할 수 있습니다.

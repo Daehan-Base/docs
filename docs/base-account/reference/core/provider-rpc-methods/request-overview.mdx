@@ -1,10 +1,13 @@
 ---
-title: "Overview"
+title: "개요"
+description: "Base Account provider의 request 메서드와 지원되는 RPC 인터페이스를 개괄합니다."
 ---
 
-The `request` method allows apps to make Ethereum RPC requests to the wallet.
+import PolicyBanner from "/snippets/PolicyBanner.mdx";
 
-## Specification
+`request` 메서드는 앱이 지갑에 Ethereum RPC 요청을 보낼 수 있도록 합니다.
+
+## 명세
 
 ```ts
 interface RequestArguments {
@@ -47,7 +50,7 @@ interface BaseAccountSDK {
 }
 ```
 
-### Example
+### 예시
 
 <CodeGroup>
 ```ts example.ts
@@ -75,17 +78,17 @@ const provider = sdk.getProvider();
 ```
 </CodeGroup>
 
-## Request Handling
+## Request 처리 방식
 
-Requests are handled in one of three ways
+요청은 다음 세 가지 방식 중 하나로 처리됩니다.
 
-1. Sent to the Wallet application (Wallet mobile app, extension, or popup window).
-2. Handled locally by the SDK.
-3. Passed onto default RPC provider for the given chain, if it exists.
+1. 지갑 애플리케이션(모바일 앱, 확장 프로그램, 또는 팝업 창)으로 전달됩니다.
+2. SDK가 로컬에서 직접 처리합니다.
+3. 해당 체인에 기본 RPC provider가 있으면 그 provider로 전달됩니다.
 
-### 1. Sent to the Wallet application
+### 1. 지갑 애플리케이션으로 전달되는 요청
 
-The following RPC requests are sent to the Wallet application:
+다음 RPC 요청은 지갑 애플리케이션으로 전달됩니다.
 
 - [`personal_sign`](/base-account/reference/core/provider-rpc-methods/personal_sign)
 - [`eth_sendTransaction`](/base-account/reference/core/provider-rpc-methods/eth_sendTransaction)
@@ -103,9 +106,9 @@ The following RPC requests are sent to the Wallet application:
 - [`coinbase_fetchPermissions`](/base-account/reference/core/provider-rpc-methods/coinbase_fetchPermissions)
 - [`coinbase_fetchPermission`](/base-account/reference/core/provider-rpc-methods/coinbase_fetchPermission)
 
-### 2. Handled Locally by the SDK
+### 2. SDK가 로컬에서 처리하는 요청
 
-The following requests are handled locally by the SDK, with no external calls:
+다음 요청은 외부 호출 없이 SDK가 직접 처리합니다.
 
 - [`eth_requestAccounts`](/base-account/reference/core/provider-rpc-methods/eth_requestAccounts)
 - [`eth_accounts`](/base-account/reference/core/provider-rpc-methods/eth_accounts)
@@ -113,9 +116,9 @@ The following requests are handled locally by the SDK, with no external calls:
 - [`eth_chainId`](/base-account/reference/core/provider-rpc-methods/eth_chainId)
 - [`web3_clientVersion`](/base-account/reference/core/provider-rpc-methods/web3_clientVersion)
 
-### 3. Passed to RPC Provider
+### 3. RPC provider로 전달되는 요청
 
-Standard Ethereum RPC methods are passed to the configured RPC provider for the current chain, including:
+표준 Ethereum RPC 메서드는 현재 체인에 설정된 RPC provider로 전달됩니다. 대표적으로 다음이 포함됩니다.
 
 - [`eth_getBalance`](/base-account/reference/core/provider-rpc-methods/eth_getBalance)
 - [`eth_blockNumber`](/base-account/reference/core/provider-rpc-methods/eth_blockNumber)
@@ -138,7 +141,5 @@ Standard Ethereum RPC methods are passed to the configured RPC provider for the 
 - [`eth_getUncleCountByBlockHash`](/base-account/reference/core/provider-rpc-methods/eth_getUncleCountByBlockHash)
 - [`eth_getUncleCountByBlockNumber`](/base-account/reference/core/provider-rpc-methods/eth_getUncleCountByBlockNumber)
 - [`eth_sendRawTransaction`](/base-account/reference/core/provider-rpc-methods/eth_sendRawTransaction)
-
-import PolicyBanner from "/snippets/PolicyBanner.mdx";
 
 <PolicyBanner />

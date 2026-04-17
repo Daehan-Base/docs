@@ -1,95 +1,96 @@
 ---
-title: "Base Builder Codes"
-description: "Attribute onchain activity to your app, wallet or agent with Builder Codes."
+title: "Base 빌더 코드"
+description: "빌더 코드로 온체인 활동을 앱, 지갑, 에이전트에 귀속시키세요."
+keywords: ["빌더 코드", "builder codes", "ERC-8021", "온체인", "onchain", "귀속", "attribution", "NFT", "리워드", "rewards", "Base.dev"]
 ---
 
-## What Are Builder Codes
+## 빌더 코드란
 
-Base Builder Codes are an ERC-721 NFT collection where unique codes (e.g. "abc123") are minted to help identify builders onchain.
+Base 빌더 코드는 ERC-721 NFT 컬렉션으로, 고유 코드(예: "abc123")가 온체인에서 빌더를 식별하는 데 도움을 주기 위해 민팅됩니다.
 
-Each code has associated metadata. Onchain metadata primarily includes a "payout address" where each code declares where potential rewards should be sent to. Offchain metadata includes more details about the app including its name and site.
+각 코드에는 관련 메타데이터가 있습니다. 온체인 메타데이터에는 주로 "지급 주소"가 포함되어 잠재적인 리워드가 어디로 전송되어야 하는지를 선언합니다. 오프체인 메타데이터에는 앱 이름과 사이트를 포함한 더 자세한 정보가 담겨 있습니다.
 
 <Tip>
-  Get your Builder Code by registering on [base.dev](https://base.dev/). You can find your code under **Settings** → **Builder Code**.
+  [base.dev](https://base.dev/)에서 등록하여 빌더 코드를 받으세요. **설정** → **빌더 코드**에서 코드를 확인할 수 있습니다.
 </Tip>
 
-## Integration Guides
+## 통합 가이드
 
 <CardGroup cols={3}>
-  <Card title="For App Developers" icon="code" href="/apps/builder-codes/app-developers">
-    Integrate Builder Codes using Wagmi or Viem
+  <Card title="앱 개발자용" icon="code" href="/apps/builder-codes/app-developers">
+    Wagmi 또는 Viem을 사용하여 빌더 코드 통합
   </Card>
-  <Card title="For Wallet Developers" icon="wallet" href="/apps/builder-codes/wallet-developers">
-    Implement the dataSuffix capability
+  <Card title="지갑 개발자용" icon="wallet" href="/apps/builder-codes/wallet-developers">
+    dataSuffix 기능 구현
   </Card>
-  <Card title="For Agent Developers" icon="robot" href="/apps/builder-codes/agent-developers">
-    Attribute your AI agent's transactions via the API
+  <Card title="에이전트 개발자용" icon="robot" href="/apps/builder-codes/agent-developers">
+    API를 통해 AI 에이전트의 트랜잭션 귀속
   </Card>
 </CardGroup>
 
-## Benefits
+## 혜택
 
-- **Rewards:** If your app drives transactions, Builder Codes let Base automatically attribute that usage back to you, unlocking rewards as the program expands.
-- **Analytics:** Reliably track onchain usage, user acquisition, and conversion metrics in Base.dev.
-- **Visibility:** Apps with Builder Codes can show up in discovery surfaces like App Leaderboards, Base App store, and ecosystem spotlights.
+- **리워드:** 앱이 트랜잭션을 유도하면, 빌더 코드를 통해 Base가 해당 사용량을 자동으로 귀속시킬 수 있으며, 프로그램 확장에 따라 리워드가 제공됩니다.
+- **분석:** base.dev에서 온체인 사용량, 사용자 획득, 전환 지표를 안정적으로 추적합니다.
+- **가시성:** 빌더 코드가 있는 앱은 앱 리더보드, Base 앱 스토어, 에코시스템 스포트라이트와 같은 발견 서비스에 노출될 수 있습니다.
 
 ## FAQ
 
-### Do I Need to Modify My Smart Contracts?
+### 스마트 컨트랙트를 수정해야 하나요?
 
-**No.** The attribution suffix is appended to the end of transaction calldata. Smart contracts execute normally and ignore the extra data. Attribution is extracted by offchain indexers after the fact.
+**아니요.** 귀속 서픽스는 트랜잭션 calldata 끝에 추가됩니다. 스마트 컨트랙트는 정상적으로 실행되며 추가 데이터를 무시합니다. 귀속은 오프체인 인덱서에 의해 사후에 추출됩니다.
 
-This means:
+즉:
 
-- Any existing smart contract automatically supports ERC-8021
-- No upgrades or redeployments required
-- Zero impact on contract execution
+- 기존 스마트 컨트랙트는 자동으로 ERC-8021을 지원합니다
+- 업그레이드나 재배포가 필요 없습니다
+- 컨트랙트 실행에 전혀 영향을 미치지 않습니다
 
-### How Much Additional Gas Do Builder Codes Cost?
+### 빌더 코드는 가스를 얼마나 추가로 사용하나요?
 
-The ERC-8021 suffix adds a negligible amount of gas to each transaction at 16 gas per non-zero byte.
+ERC-8021 서픽스는 비영 바이트당 16 가스로 각 트랜잭션에 무시할 수 있을 정도의 가스를 추가합니다.
 
-### Will Builder Codes Expose My Identity?
+### 빌더 코드가 내 신원을 노출하나요?
 
-**No.** Builder Codes only associate transactions with your application—they don't expose any wallet information that isn't already public onchain.
+**아니요.** 빌더 코드는 트랜잭션을 애플리케이션과 연결할 뿐이며, 이미 온체인에 공개된 것 이상의 지갑 정보를 노출하지 않습니다.
 
-### Can I Use ERC-8021 with Externally Owned Accounts (EOAs)?
+### 외부 소유 계정(EOA)에서 ERC-8021을 사용할 수 있나요?
 
-**Yes.** ERC-8021 works with both EOAs and smart contract wallets.
+**네.** ERC-8021은 EOA와 스마트 컨트랙트 지갑 모두에서 작동합니다.
 
-### How Do I Verify That My Transaction Was Properly Attributed?
+### 트랜잭션이 올바르게 귀속되었는지 어떻게 확인하나요?
 
-**1. Check base.dev**
+**1. base.dev 확인**
 
-- Visit [base.dev](https://base.dev)
-- Select **Onchain** from the transaction type dropdown
-- Under the Total Transactions section, attribution counts increment when transactions with your code are processed
+- [base.dev](https://base.dev) 방문
+- 트랜잭션 유형 드롭다운에서 **Onchain** 선택
+- 총 트랜잭션 섹션에서 코드가 포함된 트랜잭션이 처리되면 귀속 카운트가 증가합니다
 
-**2. Use a Block Explorer (Basescan, Etherscan, etc.)**
+**2. 블록 탐색기 사용 (Basescan, Etherscan 등)**
 
-- Find your transaction hash
-- View the input data field
-- Verify the last 16 bytes are the `8021` repeating
-- Decode the suffix to confirm your Builder Code is present
+- 트랜잭션 해시 찾기
+- 입력 데이터 필드 확인
+- 마지막 16바이트가 `8021` 반복인지 확인
+- 서픽스를 디코딩하여 빌더 코드가 있는지 확인
 
-**3. Open Source Tools**
+**3. 오픈 소스 도구**
 
-- Use the [Builder Code Validation](https://builder-code-checker.vercel.app/) tool
-- Select transaction type
-- Enter the transaction or UserOperation hash
-- Click the **Check Attribution** button
+- [빌더 코드 검증](https://builder-code-checker.vercel.app/) 도구 사용
+- 트랜잭션 유형 선택
+- 트랜잭션 또는 UserOperation 해시 입력
+- **Check Attribution** 버튼 클릭
 
-### Which Wallets Currently Support ERC-8021?
+### 현재 ERC-8021을 지원하는 지갑은 어떤 것이 있나요?
 
-**EOAs:**
+**EOA:**
 
-All EOA wallets support `dataSuffix` by default.
+모든 EOA 지갑은 기본적으로 `dataSuffix`를 지원합니다.
 
-**Smart Wallets:**
+**스마트 지갑:**
 
-Wallets supporting ERC-5792 can use the `DataSuffixCapability` for clean suffix appending.
+ERC-5792를 지원하는 지갑은 깔끔한 서픽스 추가를 위해 `DataSuffixCapability`를 사용할 수 있습니다.
 
-<Accordion title="Example Code">
+<Accordion title="예시 코드">
   ```javascript
   await wallet.sendCalls({
     calls: [
@@ -105,19 +106,18 @@ Wallets supporting ERC-5792 can use the `DataSuffixCapability` for clean suffix 
   ```
 </Accordion>
 
-**Embedded Wallets:**
+**임베디드 지갑:**
 
-- **Privy** - Embedded wallet solution with ERC-8021 capability
-- **Turnkey** - Infrastructure for programmatic wallets
+- **Privy** - ERC-8021 기능이 있는 임베디드 지갑 솔루션
+- **Turnkey** - 프로그래밍 방식 지갑을 위한 인프라
 
-## Additional Resources
+## 추가 리소스
 
-- [Official ERC-8021 Proposal](https://eip.tools/eip/8021)
-- [Builder Code Validation Tool](https://builder-code-checker.vercel.app/)
+- [공식 ERC-8021 제안](https://eip.tools/eip/8021)
+- [빌더 코드 검증 도구](https://builder-code-checker.vercel.app/)
 
-## Give Feedback!
+## 피드백을 남겨주세요!
 
 <Note>
-  Base is constantly working to improve the Builder Codes experience. If you
-  have any feedback, please let the team know [here](https://t.co/zwvtmXXzGz).
+  Base는 빌더 코드 경험을 지속적으로 개선하고 있습니다. 피드백이 있으시면 [여기](https://t.co/zwvtmXXzGz)에서 팀에게 알려주세요.
 </Note>

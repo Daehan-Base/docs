@@ -1,11 +1,15 @@
-# Overview
+---
+title: "개요"
+description: "Base Account SDK가 제공하는 Ethereum provider와 request 처리 방식을 간단히 소개합니다."
+---
 
-## Introduction
+## 소개
 
-CoinbaseWalletProvider is an [JavaScript Ethereum provider](https://eips.ethereum.org/EIPS/eip-1193).
-It allows JavaScript applications to make Ethereum RPC requests, via its `request` method.
-These requests will be handled in one of three ways
+`CoinbaseWalletProvider`는 [JavaScript Ethereum provider](https://eips.ethereum.org/EIPS/eip-1193)입니다.
+JavaScript 애플리케이션은 이 provider의 `request` 메서드를 통해 Ethereum RPC 요청을 보낼 수 있습니다.
 
-1. Sent to the Wallet (Wallet mobile app, extension, or popup window).
-2. Handled locally
-3. Passed onto default RPC provider for the given chain, if it exists.
+이 요청은 다음 세 가지 방식 중 하나로 처리됩니다.
+
+1. 지갑(모바일 앱, 확장 프로그램, 또는 팝업 창)으로 전달됩니다.
+2. 로컬에서 직접 처리됩니다.
+3. 해당 체인에 기본 RPC provider가 있으면 그쪽으로 전달됩니다.

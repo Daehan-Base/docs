@@ -1,53 +1,53 @@
 ---
 title: "Spend Permissions"
+description: "Spend Permissions 온체인 컨트랙트 구조와 주요 필드를 설명합니다."
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx"
 
-You can find the open-source contracts repository by clicking the button below:
+아래 버튼을 클릭하면 오픈소스 컨트랙트 저장소를 확인할 수 있습니다.
 
 <GithubRepoCard title="Spend Permissions" githubUrl="https://github.com/coinbase/spend-permissions" />
 
-### Structs
+### 구조체
 
 #### `SpendPermission`
 
-Defines the complete parameters of a spend permission.
+지출 권한의 전체 파라미터를 정의합니다.
 
 <Warning>
-  The fields of the `SpendPermission` structure must be strictly ordered as
-  defined below.
+  `SpendPermission` 구조체의 필드는 아래 정의된 순서를 정확히 따라야 합니다.
 </Warning>
 
-| Field       | Type      | Description                                                                                |
-| ----------- | --------- | ------------------------------------------------------------------------------------------ |
-| `account`   | `address` | Smart account this spend permission is valid for.                                          |
-| `spender`   | `address` | Entity that can spend `account`'s tokens.                                                  |
-| `token`     | `address` | Token address (ERC-7528 native token address or ERC-20 contract).                          |
-| `allowance` | `uint160` | Maximum allowed value to spend within each `period`.                                       |
-| `period`    | `uint48`  | Time duration for resetting used `allowance` on a recurring basis (seconds).               |
-| `start`     | `uint48`  | Timestamp this spend permission is valid starting at (unix seconds).                       |
-| `end`       | `uint48`  | Timestamp this spend permission is valid until (unix seconds).                             |
-| `salt`      | `uint256` | An arbitrary salt to differentiate unique spend permissions with otherwise identical data. |
-| `extraData` | `bytes`   | Arbitrary data to include in the permission.                                               |
+| 필드 | 타입 | 설명 |
+| ---- | ---- | ---- |
+| `account` | `address` | 이 지출 권한이 유효한 스마트 계정입니다. |
+| `spender` | `address` | `account`의 토큰을 지출할 수 있는 주체입니다. |
+| `token` | `address` | 토큰 주소입니다. ERC-7528 네이티브 토큰 주소 또는 ERC-20 컨트랙트 주소를 사용합니다. |
+| `allowance` | `uint160` | 각 `period` 동안 지출할 수 있는 최대 한도입니다. |
+| `period` | `uint48` | 사용된 `allowance`를 주기적으로 초기화하는 시간 길이입니다. 단위는 초입니다. |
+| `start` | `uint48` | 이 지출 권한이 유효해지는 시작 시각입니다. Unix 초 단위를 사용합니다. |
+| `end` | `uint48` | 이 지출 권한이 유효한 종료 시각입니다. Unix 초 단위를 사용합니다. |
+| `salt` | `uint256` | 나머지 데이터가 같더라도 서로 다른 지출 권한을 구분하기 위한 임의 salt 값입니다. |
+| `extraData` | `bytes` | 권한에 포함할 임의 데이터입니다. |
 
 #### `PeriodSpend`
 
-Describes the cumulative spend for the current active period.
+현재 활성 기간 동안 누적된 지출량을 설명합니다.
 
-| Field   | Type      | Description                              |
-| ------- | --------- | ---------------------------------------- |
-| `start` | `uint48`  | Start time of the period (unix seconds). |
-| `end`   | `uint48`  | End time of the period (unix seconds).   |
-| `spend` | `uint160` | Accumulated spend amount for period.     |
+| 필드 | 타입 | 설명 |
+| ---- | ---- | ---- |
+| `start` | `uint48` | 기간 시작 시각입니다. Unix 초 단위를 사용합니다. |
+| `end` | `uint48` | 기간 종료 시각입니다. Unix 초 단위를 사용합니다. |
+| `spend` | `uint160` | 해당 기간 동안 누적된 지출 금액입니다. |
 
 ---
 
-### Contract functions
+### 컨트랙트 함수
 
 #### `approve`
 
-Approve a spend permission via a direct call from the `account`. Only callable by the `account` specified in the spend permission.
+`account`에서 직접 호출해 지출 권한을 승인합니다. `SpendPermission`에 지정된 `account`만 호출할 수 있습니다.
 
 ```solidity
 function approve(SpendPermission calldata spendPermission) external;
@@ -57,7 +57,7 @@ function approve(SpendPermission calldata spendPermission) external;
 
 #### `approveWithSignature`
 
-Approve a spend permission via a signature from the `account` owner. Compatible with [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492) signatures for automatic account creation if needed.
+`account` 소유자의 서명으로 지출 권한을 승인합니다. 필요 시 자동 계정 생성을 지원하는 [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492) 서명과 호환됩니다.
 
 ```solidity
 function approveWithSignature(SpendPermission calldata spendPermission, bytes calldata signature) external;
@@ -67,7 +67,7 @@ function approveWithSignature(SpendPermission calldata spendPermission, bytes ca
 
 #### `spend`
 
-Spend tokens using a spend permission, transferring them from the `account` to the `spender`. Only callable by the `spender` specified in the permission.
+지출 권한을 사용해 `account`에서 `spender`로 토큰을 전송합니다. 권한에 지정된 `spender`만 호출할 수 있습니다.
 
 ```solidity
 function spend(SpendPermission memory spendPermission, uint160 value) external;
@@ -77,7 +77,7 @@ function spend(SpendPermission memory spendPermission, uint160 value) external;
 
 #### `revoke`
 
-Revoke a spend permission, permanently disabling its use. Only callable by the `account` specified in the spend permission.
+지출 권한을 영구적으로 비활성화합니다. 권한에 지정된 `account`만 호출할 수 있습니다.
 
 ```solidity
 function revoke(SpendPermission calldata spendPermission) external;
@@ -87,7 +87,7 @@ function revoke(SpendPermission calldata spendPermission) external;
 
 #### `revokeAsSpender`
 
-Revoke a spend permission, permanently disabling its use. Only callable by the `spender` specified in the spend permission.
+지출 권한을 영구적으로 비활성화합니다. 권한에 지정된 `spender`만 호출할 수 있습니다.
 
 ```solidity
 function revokeAsSpender(SpendPermission calldata spendPermission) external;
@@ -97,7 +97,7 @@ function revokeAsSpender(SpendPermission calldata spendPermission) external;
 
 #### `getHash`
 
-Generate a hash of a `SpendPermission` struct for signing, in accordance with [EIP-712](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md).
+[EIP-712](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md)에 따라 서명용 `SpendPermission` 구조체 해시를 생성합니다.
 
 ```solidity
 function getHash(SpendPermission memory spendPermission) public view returns (bytes32);
@@ -107,7 +107,7 @@ function getHash(SpendPermission memory spendPermission) public view returns (by
 
 #### `isApproved`
 
-Check if a spend permission is approved, regardless of whether the current time is within the valid time range of the permission.
+현재 시간이 권한의 유효 기간 안에 있는지와 무관하게, 해당 지출 권한이 승인되었는지 확인합니다.
 
 ```solidity
 function isApproved(SpendPermission memory spendPermission) public view returns (bool);
@@ -117,7 +117,7 @@ function isApproved(SpendPermission memory spendPermission) public view returns 
 
 #### `isRevoked`
 
-Check if a spend permission is revoked, regardless of whether the current time is within the valid time range of the permission.
+현재 시간이 권한의 유효 기간 안에 있는지와 무관하게, 해당 지출 권한이 철회되었는지 확인합니다.
 
 ```solidity
 function isRevoked(SpendPermission memory spendPermission) public view returns (bool);
@@ -127,7 +127,7 @@ function isRevoked(SpendPermission memory spendPermission) public view returns (
 
 #### `isValid`
 
-Check if a spend permission is approved and not revoked, regardless of whether the current time is within the valid time range of the permission.
+현재 시간이 권한의 유효 기간 안에 있는지와 무관하게, 해당 지출 권한이 승인되었고 철회되지 않았는지 확인합니다.
 
 ```solidity
 function isValid(SpendPermission memory spendPermission) public view returns (bool);
@@ -137,7 +137,7 @@ function isValid(SpendPermission memory spendPermission) public view returns (bo
 
 #### `getLastUpdatedPeriod`
 
-Retrieve the `start`, `end`, and accumulated `spend` for the last updated period of a spend permission.
+지출 권한의 마지막으로 갱신된 기간에 대한 `start`, `end`, 누적 `spend` 값을 조회합니다.
 
 ```solidity
 function getLastUpdatedPeriod(SpendPermission memory spendPermission) public view returns (PeriodSpend memory);
@@ -147,9 +147,7 @@ function getLastUpdatedPeriod(SpendPermission memory spendPermission) public vie
 
 #### `getCurrentPeriod`
 
-Retrieve the `start`, `end`, and accumulated `spend` for the current period of a spend permission.
-Reverts if the current time is outside the valid time range of the permission, but does not validate whether the
-spend permission has been approved or revoked.
+현재 기간에 대한 `start`, `end`, 누적 `spend` 값을 조회합니다. 현재 시간이 권한의 유효 기간 밖이면 revert되지만, 지출 권한이 승인되었는지 또는 철회되었는지는 검사하지 않습니다.
 
 ```solidity
 function getCurrentPeriod(SpendPermission memory spendPermission) public view returns (PeriodSpend memory);

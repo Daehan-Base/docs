@@ -1,31 +1,32 @@
 ---
-title: "Setup"
-description: "Configure Wagmi with Base Account connector for your React application"
+title: "설정"
+description: "React 애플리케이션에서 Base Account 커넥터로 Wagmi 설정하기"
+keywords: ["Wagmi", "Base Account", "설정", "React", "커넥터"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-Learn how to set up Wagmi with Base Account to enable Base Account SDK functionality with familiar React hooks.
+친숙한 React 훅으로 Base Account SDK 기능을 사용하기 위해 Wagmi와 Base Account를 설정하는 방법을 알아보세요.
 
-## Overview
+## 개요
 
-[Wagmi](https://wagmi.sh/) is a collection of React hooks for Ethereum Virtual Machine (EVM) compatible networks that makes it easy to work with wallets, contracts, transactions, and signing. Base Account integrates perfectly with Wagmi, allowing you to use all your familiar hooks.
+[Wagmi](https://wagmi.sh/)는 EVM(Ethereum Virtual Machine) 호환 네트워크를 위한 React 훅 모음으로, 지갑, 컨트랙트, 트랜잭션, 서명 작업을 쉽게 처리할 수 있게 해줍니다. Base Account는 Wagmi와 완벽하게 통합되어 친숙한 훅을 모두 사용할 수 있습니다.
 
 
-You can jump ahead and use the [Base Account Wagmi Template](https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template) to get started.
+[Base Account Wagmi 템플릿](https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template)으로 바로 시작할 수 있습니다.
 
 <GithubRepoCard
-  title="Base Account Wagmi Template"
+  title="Base Account Wagmi 템플릿"
   githubUrl="https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template"
 />
 
-## Installation
+## 설치
 
-### Option 1: New Wagmi Project
+### 옵션 1: 새 Wagmi 프로젝트
 
 <Steps>
-  <Step title="Create a new Wagmi Project">
-To create a new wagmi project, you can use the command line:
+  <Step title="새 Wagmi 프로젝트 생성">
+명령줄로 새 wagmi 프로젝트를 생성합니다:
 
 <CodeGroup>
 ```bash npm
@@ -48,54 +49,54 @@ bun create wagmi
 
   </Step>
 
-  <Step title="Override the Base Account SDK version">
-To get access to the latest version of the Base Account SDK within Wagmi, you can use the following command to override it:
+  <Step title="Base Account SDK 버전 오버라이드">
+Wagmi 내에서 최신 버전의 Base Account SDK에 접근하려면 다음 명령어로 오버라이드합니다:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="latest"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "latest" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "latest" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 </CodeGroup>
 
-Or you can use a specific version by adding the version to the overrides:
+특정 버전을 사용하려면 오버라이드에 버전을 추가하세요:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="2.2.0"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "2.2.0" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
@@ -103,8 +104,8 @@ npm pkg set overrides.@base-org/account="2.2.0"
 
 </Step>
 
-  <Step title="Install the dependencies">
-    Install the dependencies with your package manager of choice:
+  <Step title="의존성 설치">
+    원하는 패키지 매니저로 의존성을 설치합니다:
 <CodeGroup>
   ```bash npm
   npm install
@@ -124,70 +125,70 @@ npm pkg set overrides.@base-org/account="2.2.0"
 </Steps>
 
 <Tip>
-**If this is not your first install**
+**처음 설치가 아닌 경우**
 
-Make sure to delete your `node_modules` and `package-lock.json` and run a new install to ensure the overrides are applied.
+오버라이드가 적용되도록 `node_modules`와 `package-lock.json`을 삭제하고 새로 설치해야 합니다.
 
 </Tip>
 
-### Option 2: Existing Project
+### 옵션 2: 기존 프로젝트
 
 <Steps>
-  <Step title="Override the Base Account SDK version">
-    To get access to the latest version of the Base Account SDK within Wagmi, you can use the following command to override it:
+  <Step title="Base Account SDK 버전 오버라이드">
+    Wagmi 내에서 최신 버전의 Base Account SDK에 접근하려면 다음 명령어로 오버라이드합니다:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="latest"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "latest" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "latest" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "latest" }
 ```
 
 </CodeGroup>
 
-Or you can use a specific version by adding the version to the overrides:
+특정 버전을 사용하려면 오버라이드에 버전을 추가하세요:
 
 <CodeGroup>
 ```bash npm
 npm pkg set overrides.@base-org/account="2.2.0"
-# OR manually add to package.json:
+# 또는 package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash pnpm
-# pnpm requires manual addition to package.json:
+# pnpm은 package.json에 수동으로 추가해야 합니다:
 # "pnpm": { "overrides": { "@base-org/account": "2.2.0" } }
 ```
 
 ```bash yarn
-# yarn uses resolutions - add manually to package.json:
+# yarn은 resolutions를 사용합니다 - package.json에 수동으로 추가:
 # "resolutions": { "@base-org/account": "2.2.0" }
 ```
 
 ```bash bun
-# bun supports overrides - add manually to package.json:
+# bun은 overrides를 지원합니다 - package.json에 수동으로 추가:
 # "overrides": { "@base-org/account": "2.2.0" }
 ```
 
 </CodeGroup>
   </Step>
-  <Step title="Install the dependencies">
-    Install the dependencies with your package manager of choice:
+  <Step title="의존성 설치">
+    원하는 패키지 매니저로 의존성을 설치합니다:
     <CodeGroup>
 
     ```bash npm
@@ -207,16 +208,16 @@ npm pkg set overrides.@base-org/account="2.2.0"
 </Steps>
 
 <Tip>
-**If this is not your first install**
+**처음 설치가 아닌 경우**
 
-Make sure to delete your `node_modules` and `package-lock.json` and run a new install to ensure the overrides are applied.
+오버라이드가 적용되도록 `node_modules`와 `package-lock.json`을 삭제하고 새로 설치해야 합니다.
 </Tip>
 
-## Configuration
+## 설정
 
-### 1. Configure Wagmi with Base Account
+### 1. Base Account로 Wagmi 설정
 
-Create your Wagmi configuration with the Base Account connector configured for Base Account:
+Base Account 커넥터가 설정된 Wagmi 설정을 생성합니다:
 
 ```typescript app/wagmi.ts expandable
 import { cookieStorage, createConfig, createStorage, http } from "wagmi";
@@ -251,9 +252,9 @@ declare module "wagmi" {
 
 ```
 
-### 2. Wrap Your App
+### 2. 앱 래핑
 
-Wrap your application with the Wagmi provider and QueryClient provider:
+Wagmi 프로바이더와 QueryClient 프로바이더로 애플리케이션을 래핑합니다:
 
 <CodeGroup>
 ```tsx app/providers.tsx
@@ -311,9 +312,9 @@ export function Providers(props: {
 
 </CodeGroup>
 
-## Create a Simple Page (Sign in with Base)
+## 간단한 페이지 생성 (Base로 로그인)
 
-Create a simple landing page that uses Sign In With Base to authenticate the user
+Base로 로그인을 사용하여 사용자를 인증하는 간단한 랜딩 페이지를 생성합니다
 
 <CodeGroup>
 ```tsx app/components/SignInWithBase.tsx expandable
@@ -334,12 +335,12 @@ export function SignInWithBase({ connector }: SignInWithBaseProps) {
     const provider = await connector.getProvider();
     if (provider) {
       try {
-        // Generate a fresh nonce (this will be overwritten with the backend nonce)
+        // 새로운 nonce 생성 (백엔드 nonce로 덮어씌워질 예정)
         const clientNonce =
           Math.random().toString(36).substring(2, 15) +
           Math.random().toString(36).substring(2, 15);
         console.log("clientNonce", clientNonce);
-        // Connect with SIWE to get signature, message, and address
+        // 서명, 메시지, 주소를 가져오기 위해 SIWE로 연결
         const accounts = await (provider as any).request({
           method: "wallet_connect",
           params: [
@@ -348,14 +349,14 @@ export function SignInWithBase({ connector }: SignInWithBaseProps) {
               capabilities: {
                 signInWithEthereum: {
                   nonce: clientNonce,
-                  chainId: "0x2105", // Base Mainnet - 8453
+                  chainId: "0x2105", // Base 메인넷 - 8453
                 },
               },
             },
           ],
         });
 
-        // Verify the signature on the backend
+        // 백엔드에서 서명 검증
         /*
         const walletAddress = accounts.accounts[0].address;
         const signature =
@@ -374,17 +375,17 @@ export function SignInWithBase({ connector }: SignInWithBaseProps) {
 
         const result = await verifyResponse.json();
         */
-        const result={success:true, address:accounts[0].address} // Mock response
+        const result={success:true, address:accounts[0].address} // 목업 응답
 
         if (result.success) {
-          setVerificationResult(`Verified! Address: ${result.address}`);
+          setVerificationResult(`검증 완료! 주소: ${result.address}`);
         } else {
-          setVerificationResult(`Verification failed: ${result.error}`);
+          setVerificationResult(`검증 실패: ${result.error}`);
         }
       } catch (err) {
         console.error("Error:", err);
         setVerificationResult(
-          `Error: ${err instanceof Error ? err.message : "Unknown error"}`
+          `오류: ${err instanceof Error ? err.message : "알 수 없는 오류"}`
         );
       }
     } else {
@@ -423,25 +424,25 @@ function App() {
   return (
     <>
       <div>
-        <h2>Account</h2>
+        <h2>계정</h2>
 
         <div>
-          status: {account.status}
+          상태: {account.status}
           <br />
-          addresses: {JSON.stringify(account.addresses)}
+          주소: {JSON.stringify(account.addresses)}
           <br />
-          chainId: {account.chainId}
+          체인 ID: {account.chainId}
         </div>
 
         {account.status === "connected" && (
           <button type="button" onClick={() => disconnect()}>
-            Disconnect
+            연결 해제
           </button>
         )}
       </div>
 
       <div>
-        <h2>Connect</h2>
+        <h2>연결</h2>
         {connectors.map((connector) => {
           if (connector.name === "Base Account") {
             return (
@@ -473,16 +474,16 @@ export default App;
 </CodeGroup>
 
 <Warning>
-This is a simple example to get you started.
-You will need to add your own backend logic to verify the signature and authenticate the user.
+이것은 시작을 위한 간단한 예제입니다.
+서명을 검증하고 사용자를 인증하기 위한 백엔드 로직을 추가해야 합니다.
 
-You can find a complete example in the [Base Account Wagmi Template](https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template).
+완전한 예제는 [Base Account Wagmi 템플릿](https://github.com/base/demos/tree/master/base-account/base-account-wagmi-template)에서 확인할 수 있습니다.
 </Warning>
 
 
-## Run the Wagmi App
+## Wagmi 앱 실행
 
-Run the application with your package manager of choice:
+원하는 패키지 매니저로 애플리케이션을 실행합니다:
 
 <CodeGroup>
 ```bash npm
@@ -500,15 +501,15 @@ bun run dev
 </CodeGroup>
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/wagmi-siwb.png" alt="Wagmi Setup" style={{ width: '500px', height: 'auto' }} />
+  <img src="/images/base-account/wagmi-siwb.png" alt="Wagmi 설정" style={{ width: '500px', height: 'auto' }} />
 </div>
 <div style={{ textAlign: 'center', fontStyle: 'italic', marginBottom: '2rem' }}>
-  What you will see when you navigate to the page
+  페이지를 탐색할 때 표시되는 화면
 </div>
 
-## Next Steps
+## 다음 단계
 
-Now that you have Wagmi configured with Base Account, you can:
+Base Account로 Wagmi를 설정했다면 이제 다음을 할 수 있습니다:
 
-- [Connect users with Sign in with Base](/base-account/framework-integrations/wagmi/sign-in-with-base)
-- [Access the Base Account provider](/base-account/framework-integrations/wagmi/other-use-cases)
+- [Base로 로그인으로 사용자 연결](/base-account/framework-integrations/wagmi/sign-in-with-base)
+- [Base Account 프로바이더 접근](/base-account/framework-integrations/wagmi/other-use-cases)

@@ -1,70 +1,70 @@
 ---
 title: 'eth_simulateV1'
 sidebarTitle: 'eth_simulateV1'
-description: 'Simulates one or more transaction bundles against the current pre-confirmed Flashblock state. Only available on Flashblocks endpoints.'
+description: '현재 사전 확인된 Flashblock 상태를 기준으로 하나 이상의 트랜잭션 번들을 시뮬레이션합니다. Flashblocks 엔드포인트에서만 사용할 수 있습니다.'
 ---
 
-Simulates one or more transaction bundles against the current pre-confirmed Flashblock state. Supports state overrides, multi-block simulation, and optional transfer tracing.
+현재 사전 확인된 Flashblock 상태를 기준으로 하나 이상의 트랜잭션 번들을 시뮬레이션합니다. 상태 오버라이드, 멀티블록 시뮬레이션, 선택적 전송 추적을 지원합니다.
 
 <Info>
-Only available on Flashblocks endpoints: `https://mainnet-preconf.base.org` / `https://sepolia-preconf.base.org`.
+Flashblocks 엔드포인트에서만 사용할 수 있습니다: `https://mainnet-preconf.base.org` / `https://sepolia-preconf.base.org`.
 </Info>
 
-## Parameters
+## 파라미터
 
 <ParamField body="simulationPayload" type="object" required>
-  The simulation configuration.
+  시뮬레이션 설정입니다.
 
-  <Expandable title="Simulation payload fields">
+  <Expandable title="시뮬레이션 payload 필드">
     <ParamField body="blockStateCalls" type="array" required>
-      Array of block state call objects. Each object represents one simulated block.
+      블록 상태 호출 객체 배열입니다. 각 객체는 시뮬레이션할 블록 하나를 나타냅니다.
 
-      <Expandable title="Block state call fields">
+      <Expandable title="블록 상태 호출 필드">
         <ParamField body="calls" type="array">
-          Array of transaction call objects to simulate within this block.
+          이 블록 안에서 시뮬레이션할 트랜잭션 호출 객체 배열입니다.
         </ParamField>
         <ParamField body="stateOverrides" type="object">
-          Per-address state overrides applied before simulation (e.g., balance, nonce, code, storage). Optional.
+          시뮬레이션 전에 적용할 주소별 상태 오버라이드입니다(예: balance, nonce, code, storage). 선택 사항입니다.
         </ParamField>
         <ParamField body="blockOverrides" type="object">
-          Block-level overrides (e.g., `number`, `timestamp`). Optional.
+          블록 수준 오버라이드입니다(예: `number`, `timestamp`). 선택 사항입니다.
         </ParamField>
       </Expandable>
     </ParamField>
     <ParamField body="traceTransfers" type="boolean">
-      If `true`, ETH transfer events are included as logs in the result. Defaults to `false`.
+      `true`이면 ETH 전송 이벤트를 결과의 로그에 포함합니다. 기본값은 `false`입니다.
     </ParamField>
     <ParamField body="validation" type="boolean">
-      If `true`, transaction validation (nonce, balance) is enforced. Defaults to `false`.
+      `true`이면 트랜잭션 검증(nonce, balance)을 강제합니다. 기본값은 `false`입니다.
     </ParamField>
   </Expandable>
 </ParamField>
 
 <ParamField body="blockParameter" type="string" required>
-  Use `"pending"` to simulate against the current Flashblock state.
+  현재 Flashblock 상태를 기준으로 시뮬레이션하려면 `"pending"`을 사용합니다.
 </ParamField>
 
-## Returns
+## 반환값
 
 <ResponseField name="result" type="array">
-  Array of simulated block results, one per entry in `blockStateCalls`.
+  `blockStateCalls`의 각 항목에 대응하는 시뮬레이션 블록 결과 배열입니다.
 
-  <Expandable title="Block result fields">
+  <Expandable title="블록 결과 필드">
     <ResponseField name="calls" type="array">
-      Array of individual call results.
+      개별 호출 결과 배열입니다.
 
-      <Expandable title="Call result fields">
-        <ResponseField name="status" type="string">`"0x1"` for success, `"0x0"` for failure.</ResponseField>
-        <ResponseField name="gasUsed" type="string">Gas used as a hexadecimal integer.</ResponseField>
-        <ResponseField name="returnData" type="string">Hex-encoded return data.</ResponseField>
-        <ResponseField name="logs" type="array">Logs emitted (including ETH transfer logs if `traceTransfers` is `true`).</ResponseField>
-        <ResponseField name="error" type="string">Revert reason if the call failed. Optional.</ResponseField>
+      <Expandable title="호출 결과 필드">
+        <ResponseField name="status" type="string">성공이면 `"0x1"`, 실패이면 `"0x0"`입니다.</ResponseField>
+        <ResponseField name="gasUsed" type="string">16진수 정수 형태의 사용 가스량입니다.</ResponseField>
+        <ResponseField name="returnData" type="string">16진수로 인코딩된 반환 데이터입니다.</ResponseField>
+        <ResponseField name="logs" type="array">발생한 로그입니다(`traceTransfers`가 `true`이면 ETH 전송 로그 포함).</ResponseField>
+        <ResponseField name="error" type="string">호출이 실패한 경우의 revert 사유입니다. 선택 사항입니다.</ResponseField>
       </Expandable>
     </ResponseField>
   </Expandable>
 </ResponseField>
 
-## Example
+## 예시
 
 <CodeGroup>
 ```bash cURL

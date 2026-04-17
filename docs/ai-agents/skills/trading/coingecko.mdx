@@ -1,28 +1,28 @@
 ---
-title: "CoinGecko"
-description: "Skill for fetching live crypto price feeds, market cap, and OHLCV data via x402 — no API key required"
-keywords: ["CoinGecko skill", "price feed skill", "crypto market data x402 skill", "agent data source skill", "CoinGecko x402 agent"]
+title: "CoinGecko 가격 데이터 스킬"
+description: "x402를 통해 실시간 암호화폐 가격 피드, 시가 총액, OHLCV 데이터를 가져오는 스킬 — API 키 불필요"
+keywords: ["CoinGecko 스킬", "가격 피드 스킬", "암호화폐 시장 데이터 x402 스킬", "에이전트 데이터 소스 스킬", "CoinGecko x402 에이전트", "CoinGecko skill", "price feed skill", "crypto market data x402 skill"]
 ---
 
-CoinGecko provides cryptocurrency price feeds, market cap data, and historical OHLCV via x402-enabled endpoints. Your agent pays per call in USDC — no API key, no subscription, no rate-limit tier.
+CoinGecko는 x402 지원 엔드포인트를 통해 암호화폐 가격 피드, 시가 총액 데이터, 역사적 OHLCV를 제공합니다. 에이전트가 USDC로 호출별 결제를 처리합니다 — API 키도, 구독도, 속도 제한 티어도 없습니다.
 
-## Install
+## 설치
 
-Access CoinGecko data through your existing wallet skill:
+기존 지갑 스킬을 통해 CoinGecko 데이터에 접근합니다:
 
-- **CDP Agentic Wallet** — use the `pay-for-service` skill (`npx skills add coinbase/agentic-wallet-skills`)
-- **Sponge Wallet** — use the built-in x402 proxy (no extra install)
-- **Bankr** — prompt directly, Bankr handles discovery and payment
+- **CDP Agentic Wallet** — `pay-for-service` 스킬 사용 (`npx skills add coinbase/agentic-wallet-skills`)
+- **Sponge Wallet** — 내장 x402 프록시 사용 (추가 설치 불필요)
+- **Bankr** — 직접 프롬프트하면 Bankr이 검색과 결제를 처리
 
-## What the skill covers
+## 스킬이 포함하는 기능
 
-| Data | Description |
+| 데이터 | 설명 |
 |------|-------------|
-| **Price feeds** | Current price for any asset in USD or other currencies |
-| **Market data** | Market cap, volume, and circulating supply |
-| **Historical OHLCV** | Open/high/low/close/volume over any time range |
+| **가격 피드** | USD 또는 기타 통화로 모든 자산의 현재 가격 |
+| **시장 데이터** | 시가 총액, 거래량, 유통 공급량 |
+| **역사적 OHLCV** | 모든 시간 범위의 시가/고가/저가/종가/거래량 |
 
-## Example prompts
+## 예시 프롬프트
 
 ```text
 Get the current ETH price from CoinGecko
@@ -40,7 +40,7 @@ Fetch the 7-day OHLCV for Bitcoin from CoinGecko
 What's the market cap of Ethereum?
 ```
 
-## Reference
+## 레퍼런스
 
-- [pay-for-service skill →](https://docs.cdp.coinbase.com/agentic-wallet/skills/pay-for-service)
-- [CoinGecko API docs →](https://docs.coingecko.com)
+- [pay-for-service 스킬 →](https://docs.cdp.coinbase.com/agentic-wallet/skills/pay-for-service)
+- [CoinGecko API 문서 →](https://docs.coingecko.com)

@@ -1,22 +1,23 @@
 ---
-title: "Batch Transactions"
+title: "배치 트랜잭션"
+description: "Base Account에서 배치 트랜잭션을 구성하고 전송하는 방법을 설명합니다."
 ---
 
-With Base Account, you can send multiple onchain calls in a single transaction. Doing so improves the UX of multi-step interactions by reducing them to a single click. A common example of where you might want to leverage batch transactions is an ERC-20 `approve` followed by a swap.
+Base Account를 사용하면 단일 트랜잭션에서 여러 온체인 콜을 전송할 수 있습니다. 이를 통해 여러 단계의 상호작용을 단 한 번의 클릭으로 줄여 UX를 향상시킵니다. 배치 트랜잭션을 활용하고 싶은 일반적인 예는 ERC-20 `approve` 이후 스왑입니다.
 
-You can submit batch transactions by using the `wallet_sendCalls` RPC method, defined in [EIP-5792](https://eips.ethereum.org/EIPS/eip-5792).
+[EIP-5792](https://eips.ethereum.org/EIPS/eip-5792)에 정의된 `wallet_sendCalls` RPC 메서드를 사용하여 배치 트랜잭션을 제출할 수 있습니다.
 
 
 <Tip>
-**Do you prefer video content?**
+**동영상 콘텐츠를 선호하시나요?**
 
-There is a video guide that covers the implementation in detail in the [last section of this page](#video-guide).
+이 페이지의 [마지막 섹션](#video-guide)에 구현을 자세히 다루는 동영상 가이드가 있습니다.
 
 </Tip>
 
-## Installation
+## 설치
 
-Install the Base Account SDK:
+Base Account SDK를 설치합니다:
 
 <CodeGroup>
 ```bash npm
@@ -37,35 +38,35 @@ bun add @base-org/account
 
 </CodeGroup>
 
-## Setup
+## 설정
 
-### Initialize the SDK
+### SDK 초기화
 
-Import and create the Base Account SDK instance:
+Base Account SDK 인스턴스를 가져오고 생성합니다:
 
 ```tsx batchTransactions.tsx
 import { createBaseAccountSDK } from "@base-org/account";
 
 const sdk = createBaseAccountSDK({
-  appName: "Base Account SDK Demo",
+  appName: "Base Account SDK 데모",
   appLogoUrl: "https://base.org/logo.png",
 });
 
 const provider = sdk.getProvider();
 ```
 
-## Basic Batch Transaction
+## 기본 배치 트랜잭션
 
-### Simple Multiple Transfers
+### 간단한 다중 전송
 
-Send multiple ETH transfers in a single transaction:
+단일 트랜잭션에서 여러 ETH 전송을 보냅니다:
 
 ```tsx batchTransactions.tsx expandable
 import { createBaseAccountSDK, getCryptoKeyAccount } from "@base-org/account";
 import { numberToHex, parseEther } from "viem";
 
 const sdk = createBaseAccountSDK({
-  appName: "Batch Transaction Demo",
+  appName: "배치 트랜잭션 데모",
   appLogoUrl: "https://base.org/logo.png",
 });
 
@@ -73,25 +74,25 @@ const provider = sdk.getProvider();
 
 async function sendBatchTransfers() {
   try {
-    // Get crypto account
+    // 크립토 계정 가져오기
     const cryptoAccount = await getCryptoKeyAccount();
     const fromAddress = cryptoAccount?.account?.address;
 
-    // Prepare batch calls
+    // 배치 콜 준비
     const calls = [
       {
         to: "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
         value: numberToHex(parseEther("0.001")), // 0.001 ETH
-        data: "0x", // Empty data for simple transfer
+        data: "0x", // 간단한 전송을 위한 빈 데이터
       },
       {
         to: "0x742d35Cc6634C0532925a3b844Bc9e7595f6E456",
         value: numberToHex(parseEther("0.001")), // 0.001 ETH
-        data: "0x", // Empty data for simple transfer
+        data: "0x", // 간단한 전송을 위한 빈 데이터
       },
     ];
 
-    // Send batch transaction
+    // 배치 트랜잭션 전송
     const result = await provider.request({
       method: "wallet_sendCalls",
       params: [
@@ -99,7 +100,7 @@ async function sendBatchTransfers() {
           version: "2.0.0",
           from: fromAddress,
           chainId: numberToHex(base.constants.CHAIN_IDS.base),
-          atomicRequired: true, // All calls must succeed or all fail
+          atomicRequired: true, // 모든 콜이 성공하거나 모두 실패
           calls: calls,
         },
       ],
@@ -114,11 +115,11 @@ async function sendBatchTransfers() {
 }
 ```
 
-## Contract Interactions
+## 컨트랙트 상호작용
 
-### ERC-20 Approve and Mint an NFT (ERC-721)
+### ERC-20 승인 및 NFT(ERC-721) 민팅
 
-A common pattern is to approve the NFT contract to move your ERC-20 and then mint an NFT (ERC-721):
+일반적인 패턴은 NFT 컨트랙트가 ERC-20을 이동하도록 승인한 다음 NFT(ERC-721)를 민팅하는 것입니다:
 
 ```tsx batchTransactions.tsx expandable
 import {
@@ -128,7 +129,7 @@ import {
 } from "@base-org/account";
 import { numberToHex, parseUnits, encodeFunctionData } from "viem";
 
-// ERC-20 ABI for approve
+// approve를 위한 ERC-20 ABI
 const erc20Abi = [
   {
     inputs: [
@@ -142,7 +143,7 @@ const erc20Abi = [
   },
 ] as const;
 
-// ERC721 ABI for the mint function
+// mint 함수를 위한 ERC721 ABI
 const erc721Abi = [
   {
     inputs: [
@@ -156,15 +157,15 @@ const erc721Abi = [
   },
 ] as const;
 
-// USDC contract address on Base Sepolia
+// Base Sepolia의 USDC 컨트랙트 주소
 const USDC_ADDRESS = "0x036CbD53842c5426634e7929541eC2318f3dCF7e";
 
-// NFT contract address on Base Sepolia
-const NFT_CONTRACT_ADDRESS = "0x82039e7C37D7aAc98D0F4d0A762F4E0d8c8DC273";
+// Base Sepolia의 NFT 컨트랙트 주소
+const NFT_CONTRACT_ADDRESS = "0x82039e7C37D7aAac98D0F4d0A762F4E0d8c8DC273";
 
 async function approveAndTransfer() {
   const sdk = createBaseAccountSDK({
-    appName: "ERC-20 Batch Demo",
+    appName: "ERC-20 배치 데모",
     appLogoUrl: "https://base.org/logo.png",
   });
 
@@ -172,17 +173,17 @@ async function approveAndTransfer() {
   const cryptoAccount = await getCryptoKeyAccount();
   const fromAddress = cryptoAccount?.account?.address;
 
-  // Encode the first approve call - approve USDC to NFT contract
+  // 첫 번째 approve 콜 인코딩 - NFT 컨트랙트에 USDC 승인
   const call1Data = encodeFunctionData({
     abi: erc20Abi,
     functionName: "approve",
     args: [
       NFT_CONTRACT_ADDRESS,
-      parseUnits("1000", 6), // USDC has 6 decimals
+      parseUnits("1000", 6), // USDC는 소수점 6자리
     ],
   });
 
-  // Encode the second call - mint NFT to the user's address
+  // 두 번째 콜 인코딩 - 사용자 주소로 NFT 민팅
   const call2Data = encodeFunctionData({
     abi: erc721Abi,
     functionName: "mint",
@@ -215,11 +216,11 @@ async function approveAndTransfer() {
 }
 ```
 
-## Advanced Features
+## 고급 기능
 
-### Checking Wallet Capabilities
+### 지갑 기능 확인
 
-Before sending batch transactions, you can check if the wallet supports atomic batching:
+배치 트랜잭션을 보내기 전에 지갑이 원자적 배치를 지원하는지 확인할 수 있습니다:
 
 ```tsx batchTransactions.tsx expandable
 async function checkCapabilities() {
@@ -237,10 +238,10 @@ async function checkCapabilities() {
     const baseCapabilities = capabilities[base.constants.CHAIN_IDS.base];
 
     if (baseCapabilities?.atomicBatch?.supported) {
-      console.log("Atomic batching is supported");
+      console.log("원자적 배치가 지원됩니다");
       return true;
     } else {
-      console.log("Atomic batching is not supported");
+      console.log("원자적 배치가 지원되지 않습니다");
       return false;
     }
   } catch (error) {
@@ -250,9 +251,9 @@ async function checkCapabilities() {
 }
 ```
 
-### Non-Atomic Batching
+### 비원자적 배치
 
-Sometimes you want calls to execute sequentially, even if some fail:
+일부 실패해도 콜을 순차적으로 실행하고 싶을 때:
 
 ```tsx batchTransactions.tsx expandable
 const result = await provider.request({
@@ -262,16 +263,16 @@ const result = await provider.request({
       version: "2.0.0",
       from: fromAddress,
       chainId: numberToHex(base.constants.CHAIN_IDS.base),
-      atomicRequired: false, // Allow partial execution
+      atomicRequired: false, // 부분 실행 허용
       calls: calls,
     },
   ],
 });
 ```
 
-## Getting the Batch Transaction Result
+## 배치 트랜잭션 결과 가져오기
 
-`wallet_getCallsStatus` returns the execution status for a batch you previously submitted with `wallet_sendCalls`. Capture the `callsId` returned by `wallet_sendCalls`, then poll for the batch status until it is confirmed or fails.
+`wallet_getCallsStatus`는 이전에 `wallet_sendCalls`로 제출한 배치의 실행 상태를 반환합니다. `wallet_sendCalls`가 반환한 `callsId`를 캡처한 다음 배치가 확인되거나 실패할 때까지 상태를 폴링합니다.
 
 ```tsx batchTransactions.tsx lines expandable
 async function trackBatchTransaction(
@@ -304,27 +305,27 @@ async function trackBatchTransaction(
     });
 
     if (status.status === 200) {
-      console.log("Batch completed successfully", status.receipts);
+      console.log("배치 완료", status.receipts);
     } else if (status.status === 100) {
-      console.log("Batch still pending", status.id);
+      console.log("배치 대기 중", status.id);
     } else {
-      console.error("Batch failed", status.status);
+      console.error("배치 실패", status.status);
     }
 
     return status;
   } catch (error: any) {
     if (error.code === 4200) {
-      throw new Error("No batch found for the provided callsId.");
+      throw new Error("제공된 callsId에 대한 배치를 찾을 수 없습니다.");
     }
 
     if (error.code === 4100) {
       throw new Error(
-        "The connected wallet does not support wallet_getCallsStatus."
+        "연결된 지갑이 wallet_getCallsStatus를 지원하지 않습니다."
       );
     }
 
     if (error.code === -32602) {
-      throw new Error("The callsId parameter is invalid.");
+      throw new Error("callsId 파라미터가 유효하지 않습니다.");
     }
 
     throw error;
@@ -332,22 +333,22 @@ async function trackBatchTransaction(
 }
 ```
 
-You can learn more about `wallet_getCallsStatus` in the [reference documentation](/base-account/reference/core/provider-rpc-methods/wallet_getCallsStatus).
+`wallet_getCallsStatus`는 제출한 배치 호출의 상태를 조회할 때 사용합니다.
 
 <Tip>
-**Need more control over gas?**
+**가스에 대한 더 많은 제어가 필요하신가요?**
 
-You can override the gas limit for individual calls in a batch using the [`gasLimitOverride`](/base-account/reference/core/capabilities/gasLimitOverride) capability. This is useful for calls with nondeterministic gas consumption, such as swaps. See the [capabilities overview](/base-account/reference/core/capabilities/overview) for the full list of supported capabilities.
+`gasLimitOverride` 기능을 사용하여 배치의 개별 콜에 대한 가스 한도를 재정의할 수 있습니다. 이는 스왑과 같이 비결정적 가스 소비가 있는 콜에 유용합니다. 지원되는 기능은 사용 중인 지갑 및 프로바이더 설정과 함께 확인하세요.
 
 </Tip>
 
-## Video Guide
+## 동영상 가이드
 
 <iframe
   width="560"
   height="315"
   src="https://www.youtube.com/embed/UGB0j_eHsNU?si=vfxwKY63Y9vhQpgS"
-  title="YouTube video player"
+  title="YouTube 동영상 플레이어"
   frameborder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
   referrerpolicy="strict-origin-when-cross-origin"

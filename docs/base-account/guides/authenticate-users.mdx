@@ -1,34 +1,35 @@
 ---
-title: "Authenticate Users"
-description: "Let a user click “Sign in with Base,” prove ownership of their onchain account, and give your server everything it needs to create a session – using open standards and no passwords"
+title: "사용자 인증"
+description: "사용자가 'Base로 로그인' 버튼을 클릭하여 온체인 어카운트 소유권을 증명하고, 비밀번호 없이 개방형 표준으로 서버에 세션을 생성하는 방법을 알아보세요."
+keywords: ["Base Account", "베이스 어카운트", "인증", "authentication", "Sign in with Base", "SIWE", "지갑 서명", "wallet signature"]
 ---
 
 import { BasePayButton } from "/snippets/BasePayButton.mdx";
 import { SignInWithBaseButton } from "/snippets/SignInWithBaseButton.mdx";
 
-## Why wallet signatures instead of passwords?
+## 비밀번호 대신 지갑 서명을 사용하는 이유
 
-1. **No new passwords** – authentication happens with the key the user already controls.
-2. **Nothing to steal or reuse** – each login is a one-off, domain-bound signature that never leaves the user’s device.
-3. **Wallet-agnostic** – works in any EIP-1193 wallet (browser extension, mobile deep-link, embedded provider) and follows the open ["Sign in with Ethereum" (SIWE) EIP-4361](https://eips.ethereum.org/EIPS/eip-4361) standard.
+1. **새로운 비밀번호 불필요** – 사용자가 이미 보유한 키로 인증이 이루어집니다.
+2. **탈취하거나 재사용할 것이 없음** – 각 로그인은 사용자 디바이스를 벗어나지 않는 일회성 도메인 바인딩 서명입니다.
+3. **지갑 무관** – 모든 EIP-1193 지갑(브라우저 확장, 모바일 딥링크, 임베디드 프로바이더)에서 동작하며 개방형 ["Sign in with Ethereum" (SIWE) EIP-4361](https://eips.ethereum.org/EIPS/eip-4361) 표준을 따릅니다.
 
-Base Accounts build on those standards so you can reuse any SIWE tooling – while still benefiting from passkeys, session keys, and smart-wallet security.
+Base Account는 이 표준을 기반으로 구축되어 있어 기존 SIWE 도구를 재사용하면서도 패스키, 세션 키, 스마트 지갑 보안의 이점을 누릴 수 있습니다.
 
 <Warning>
-**Please Follow the Brand Guidelines**
+**브랜드 가이드라인을 준수해 주세요**
 
-If you intend on using the `SignInWithBaseButton`, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+`SignInWithBaseButton`을 사용하려면 애플리케이션 전반의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 
 </Warning>
 
 <Tip>
-**Do you prefer video content?**
+**영상 콘텐츠를 선호하시나요?**
 
-There is a video guide that covers the implementation in detail in the [last section of this page](#video-guide).
+이 페이지 [마지막 섹션](#video-guide)에서 구현 내용을 자세히 다루는 영상 가이드를 확인하세요.
 
 </Tip>
 
-## High-level flow
+## 전체 흐름
 
 ```mermaid
 sequenceDiagram
@@ -57,17 +58,17 @@ sequenceDiagram
 ```
 
 <Note type="info">
-**Undeployed Smart Wallets?**
+**미배포 스마트 지갑?**
 
-Base Account signatures include the [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492) wrapper so they can be verified even before the wallet contract is deployed. Viem’s [`verifyMessage`](https://viem.sh/docs/actions/public/verifyMessage) and [`verifyTypedData`](https://viem.sh/docs/actions/public/verifyTypedData) handle this automatically.
+Base Account 서명에는 [ERC-6492](https://eips.ethereum.org/EIPS/eip-6492) 래퍼가 포함되어 있어 지갑 컨트랙트가 배포되기 전에도 검증이 가능합니다. Viem의 [`verifyMessage`](https://viem.sh/docs/actions/public/verifyMessage)와 [`verifyTypedData`](https://viem.sh/docs/actions/public/verifyTypedData)가 이를 자동으로 처리합니다.
 
 </Note>
 
-## Implementation
+## 구현
 
-### Install Dependencies
+### 의존성 설치
 
-Make sure to install the dependencies:
+의존성을 설치합니다:
 
 <CodeGroup>
 
@@ -89,7 +90,7 @@ bun add @base-org/account @base-org/account-ui
 
 </CodeGroup>
 
-### Code Snippets
+### 코드 스니펫
 
 <CodeGroup>
 ```ts Browser (SDK) expandable
@@ -162,23 +163,19 @@ export async function verifySig(req, res) {
 </CodeGroup>
 
 <Note type="tip">
-  If using the above code beyond Base Account, note that not every wallet
-  supports the new [<code>wallet_connect</code>{" "}
-  method](/base-account/reference/core/provider-rpc-methods/wallet_connect) yet.
-  If the call throws [<code>method_not_supported</code>], fall back to using{" "}
-  <code>eth_requestAccounts</code> and <code>personal_sign</code>.
+  위 코드를 Base Account 외에도 사용하는 경우, 모든 지갑이 새로운 <code>wallet_connect</code>{" "}
+  메서드를 아직 지원하지 않는다는 점에 유의하세요.
+  호출이 [<code>method_not_supported</code>]를 발생시키면 <code>eth_requestAccounts</code>와 <code>personal_sign</code>을 사용하도록 폴백하세요.
 </Note>
 
 <Note type="tip">
-  To avoid [popup
-  blockers](/base-account/more/troubleshooting/usage-details/popups#default-blocking-behavior),
-  fetch or generate the nonce <strong>before</strong> the user presses "Sign in
-  with Base" (for example on page load). For security, the only requirement is
-  that your backend keeps track of every nonce and refuses any that are reused –
-  regardless of where it originated.
+  [팝업
+  차단](/base-account/more/troubleshooting/usage-details/popups#default-blocking-behavior)을 피하려면
+  사용자가 "Base로 로그인" 버튼을 누르기 <strong>전에</strong> (예: 페이지 로드 시) 논스를 가져오거나 생성하세요.
+  보안을 위해, 백엔드가 모든 논스를 추적하고 재사용된 논스를 거부하기만 하면 됩니다. 논스의 출처는 관계없습니다.
 </Note>
 
-### Example Express Server
+### Express 서버 예시
 
 ```ts title="server/auth.ts" expandable
 import crypto from "crypto";
@@ -220,9 +217,9 @@ app.post("/auth/verify", async (req, res) => {
 app.listen(3001, () => console.log("Auth server listening on :3001"));
 ```
 
-## Add the Base Sign In With Base Button
+## Base Sign In With Base 버튼 추가
 
-Use the pre-built component for a native look-and-feel:
+네이티브 룩앤필을 위해 사전 제작된 컴포넌트를 사용하세요:
 
 ```tsx title="App.tsx"
 import { SignInWithBaseButton } from "@base-org/account-ui/react";
@@ -237,16 +234,16 @@ export function App() {
 }
 ```
 
-See full props and theming options in the [Button Reference](/base-account/reference/ui-elements/sign-in-with-base-button) and [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines).
+전체 props 및 테마 옵션은 `SignInWithBaseButton` 컴포넌트 타입과 이 페이지의 예시를 참고하세요.
 
 <Warning>
-**Please Follow the Brand Guidelines**
+**브랜드 가이드라인을 준수해 주세요**
 
-If you intend on using the `SignInWithBaseButton`, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+`SignInWithBaseButton`을 사용하려면 애플리케이션 전반의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 
 </Warning>
 
-## Video Guide
+## 영상 가이드
 
 <iframe
   width="560"

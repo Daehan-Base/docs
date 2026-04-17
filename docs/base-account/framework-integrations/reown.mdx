@@ -1,31 +1,32 @@
 ---
 title: "Reown"
-description: "Integrate Base Account with Reown AppKit for your React application"
+description: "React 애플리케이션에서 Base Account와 Reown AppKit 통합하기"
+keywords: ["Reown", "AppKit", "WalletConnect", "Base Account", "지갑 연결"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-## Overview
+## 개요
 
-[Reown AppKit](https://reown.com/appkit) (formerly WalletConnect) is a library for adding wallet connections to your onchain applications. It provides a polished modal interface with support for multiple wallets, email authentication, and social logins.
+[Reown AppKit](https://reown.com/appkit) (구 WalletConnect)은 온체인 애플리케이션에 지갑 연결을 추가하는 라이브러리입니다. 여러 지갑, 이메일 인증, 소셜 로그인을 지원하는 세련된 모달 인터페이스를 제공합니다.
 
-By integrating Reown with Base Account, you can provide users with seamless onboarding through Base's native smart wallet while maintaining access to other sign in methods.
+Reown과 Base Account를 통합하면 다른 로그인 방법에 대한 접근을 유지하면서 Base의 네이티브 스마트 지갑을 통해 사용자에게 원활한 온보딩을 제공할 수 있습니다.
 
-### What you'll achieve
+### 달성할 내용
 
-By the end of this guide, you will:
+이 가이드를 마치면 다음을 할 수 있습니다:
 
-* Set up Reown AppKit with Base Account as a featured wallet option
-* Configure the modal to prioritize Base Account in the wallet list
-* Optionally add a custom Coinbase Wallet connector for legacy SDK access
+* Base Account를 추천 지갑 옵션으로 Reown AppKit 설정
+* 지갑 목록에서 Base Account를 우선시하도록 모달 설정
+* 레거시 SDK 접근을 위한 커스텀 Coinbase Wallet 커넥터 선택적 추가
 
-You can jump ahead and use the Base Account Reown Template to get started:
+아래 Base Account Reown 템플릿으로 바로 시작할 수 있습니다:
 
-<GithubRepoCard title="Base Account Reown Template" githubUrl="https://github.com/base/demos/tree/master/base-account/base-account-reown" />
+<GithubRepoCard title="Base Account Reown 템플릿" githubUrl="https://github.com/base/demos/tree/master/base-account/base-account-reown" />
 
-## Installation
+## 설치
 
-After [creating a new Next.js project](https://nextjs.org/docs/app/getting-started/installation), install the required dependencies:
+[새 Next.js 프로젝트 생성](https://nextjs.org/docs/app/getting-started/installation) 후 필요한 의존성을 설치합니다:
 
 <CodeGroup>
 ```bash npm
@@ -45,27 +46,27 @@ bun add @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @tanstack/react-que
 ```
 </CodeGroup>
 
-## Get Your Reown Project ID
+## Reown 프로젝트 ID 획득
 
-Before you can use Reown AppKit, you need to obtain a project ID from Reown Cloud.
+Reown AppKit을 사용하려면 Reown Cloud에서 프로젝트 ID를 획득해야 합니다.
 
-1. Visit [Reown Cloud Dashboard](https://dashboard.walletconnect.com/)
-2. Sign up for a free account or log in if you already have one
-3. Create a new project and copy the project ID
+1. [Reown Cloud 대시보드](https://dashboard.walletconnect.com/) 방문
+2. 무료 계정에 가입하거나 이미 계정이 있으면 로그인
+3. 새 프로젝트를 생성하고 프로젝트 ID를 복사합니다
 
-## Configuration
+## 설정
 
-### 1. Set up Environment Variables
+### 1. 환경 변수 설정
 
-Create a `.env.local` file in your project root:
+프로젝트 루트에 `.env.local` 파일을 생성합니다:
 
 ```bash .env.local
 NEXT_PUBLIC_PROJECT_ID=your_project_id_here
 ```
 
-### 2. Configure the Wagmi Adapter
+### 2. Wagmi 어댑터 설정
 
-Create a config file to set up the Wagmi adapter with your networks:
+네트워크와 함께 Wagmi 어댑터를 설정하는 설정 파일을 생성합니다:
 
 ```typescript src/config/index.ts
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
@@ -89,9 +90,9 @@ export const wagmiAdapter = new WagmiAdapter({
 export const config = wagmiAdapter.wagmiConfig
 ```
 
-### 3. Create the AppKit Provider
+### 3. AppKit 프로바이더 생성
 
-Create a context provider that initializes AppKit and wraps your application:
+AppKit을 초기화하고 애플리케이션을 래핑하는 컨텍스트 프로바이더를 생성합니다:
 
 ```tsx src/context/index.tsx expandable
 'use client'
@@ -111,7 +112,7 @@ const metadata = {
   icons: ['https://myapp.com/icon.png']
 }
 
-// Base Account wallet ID
+// Base Account 지갑 ID
 const BASE_ACCOUNT_WALLET_ID = 'fd20dc426fb37566d803205b19bbc1d4096b248ac04548e3cfb6b3a38bd033aa'
 
 export const modal = createAppKit({
@@ -122,12 +123,12 @@ export const modal = createAppKit({
   themeMode: 'light',
   features: {
     analytics: true,
-    connectMethodsOrder: ['wallet', 'email', 'social'], // Wallets appear first
+    connectMethodsOrder: ['wallet', 'email', 'social'], // 지갑이 먼저 표시
   },
   themeVariables: {
-    '--w3m-accent': '#0052FF', // Base blue
+    '--w3m-accent': '#0052FF', // Base 블루
   },
-  // Prioritize Base Account wallet
+  // Base Account 지갑 우선 표시
   featuredWalletIds: [BASE_ACCOUNT_WALLET_ID],
   includeWalletIds: [BASE_ACCOUNT_WALLET_ID],
   allWallets: 'SHOW',
@@ -147,9 +148,9 @@ function ContextProvider({ children, cookies }: { children: ReactNode; cookies: 
 export default ContextProvider
 ```
 
-### 4. Add Provider to Layout
+### 4. 레이아웃에 프로바이더 추가
 
-Update your root layout to use the context provider:
+컨텍스트 프로바이더를 사용하도록 루트 레이아웃을 업데이트합니다:
 
 ```tsx src/app/layout.tsx expandable
 import type { Metadata } from 'next'
@@ -181,14 +182,14 @@ export default async function RootLayout({
 ```
 
 <Tip>
-To learn more about configuration options for Reown AppKit, please refer to the [Reown AppKit documentation](https://docs.reown.com/appkit).
+Reown AppKit의 설정 옵션에 대해 자세히 알아보려면 [Reown AppKit 문서](https://docs.reown.com/appkit)를 참조하세요.
 </Tip>
 
-## Usage
+## 사용법
 
-### Using the AppKit Button
+### AppKit 버튼 사용
 
-Reown provides a web component for the connect button. Create a component to use it:
+Reown은 연결 버튼을 위한 웹 컴포넌트를 제공합니다. 사용할 컴포넌트를 생성합니다:
 
 ```tsx src/components/ConnectButton.tsx
 'use client'
@@ -198,7 +199,7 @@ export default function ConnectButton() {
 }
 ```
 
-Then use it in your page:
+그런 다음 페이지에서 사용합니다:
 
 ```tsx src/app/page.tsx
 import ConnectButton from '@/components/ConnectButton'
@@ -212,7 +213,7 @@ export default function Home() {
 }
 ```
 
-### Run the project locally
+### 로컬에서 프로젝트 실행
 
 <CodeGroup>
 ```bash npm
@@ -232,23 +233,23 @@ bun dev
 ```
 </CodeGroup>
 
-You should see a page with a connect button. Clicking it will open the Reown modal with Base Account as the featured wallet option.
+연결 버튼이 있는 페이지가 표시됩니다. 클릭하면 Base Account를 추천 지갑 옵션으로 표시하는 Reown 모달이 열립니다.
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/reown-base-account.png" alt="Reown AppKit with Base Account" style={{ width: '600px', height: 'auto' }} />
+  <img src="/images/base-account/reown-base-account.png" alt="Base Account가 있는 Reown AppKit" style={{ width: '600px', height: 'auto' }} />
 </div>
 
-## Adding Coinbase Wallet SDK Connector
+## Coinbase Wallet SDK 커넥터 추가
 
-If you need access to the legacy Coinbase Wallet SDK (for EOA wallet support), you can add a custom connector alongside Base Account.
+레거시 Coinbase Wallet SDK(EOA 지갑 지원)에 접근이 필요한 경우 Base Account와 함께 커스텀 커넥터를 추가할 수 있습니다.
 
 <Warning>
-Base Account uses the newer Base Account SDK. If your application specifically requires the legacy Coinbase Wallet SDK features, you can add a custom connector as shown below.
+Base Account는 최신 Base Account SDK를 사용합니다. 애플리케이션에 레거시 Coinbase Wallet SDK 기능이 특별히 필요한 경우 아래와 같이 커스텀 커넥터를 추가할 수 있습니다.
 </Warning>
 
-### Update the Wagmi Adapter
+### Wagmi 어댑터 업데이트
 
-Modify your config to include the Coinbase Wallet connector:
+Coinbase Wallet 커넥터를 포함하도록 설정을 수정합니다:
 
 ```typescript src/config/index.ts expandable
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
@@ -264,7 +265,7 @@ if (!projectId) {
 
 export const networks = [base, arbitrum] as [AppKitNetwork, ...AppKitNetwork[]]
 
-// Add custom Coinbase Wallet connector for legacy SDK access
+// 레거시 SDK 접근을 위한 커스텀 Coinbase Wallet 커넥터 추가
 const connectors = [
   coinbaseWallet({
     appName: 'My Base App',
@@ -277,18 +278,18 @@ export const wagmiAdapter = new WagmiAdapter({
   ssr: true,
   projectId,
   networks,
-  connectors, // Add custom connectors
+  connectors, // 커스텀 커넥터 추가
 })
 
 export const config = wagmiAdapter.wagmiConfig
 ```
 
-### Coinbase Wallet Preference Options
+### Coinbase Wallet 선호도 옵션
 
-The `preference` option controls which wallet type is displayed:
+`preference` 옵션은 표시되는 지갑 유형을 제어합니다:
 
-| Option | Description |
+| 옵션 | 설명 |
 | ------ | ----------- |
-| `all` | Shows both Smart Wallet and EOA options (default) |
-| `smartWalletOnly` | Only shows Coinbase Smart Wallet popup |
-| `eoaOnly` | Only shows EOA Browser Extension or Mobile Coinbase Wallet |
+| `all` | 스마트 지갑과 EOA 옵션 모두 표시 (기본값) |
+| `smartWalletOnly` | Coinbase 스마트 지갑 팝업만 표시 |
+| `eoaOnly` | EOA 브라우저 확장 또는 모바일 Coinbase 지갑만 표시 |

@@ -1,45 +1,46 @@
 ---
-title: "Sign in with Base"
-description: "Implement Base Account authentication using the proper SIWE flow with Wagmi"
+title: "Base로 로그인"
+description: "Wagmi에서 올바른 SIWE 플로우를 사용하여 Base Account 인증 구현하기"
+keywords: ["Wagmi", "Base Account", "SIWE", "인증", "로그인"]
 ---
 
-Learn how to implement Sign in with Base using Wagmi by accessing the Base Account provider and following the proper SIWE (Sign-In With Ethereum) authentication flow.
+Wagmi를 사용하여 Base Account 프로바이더에 접근하고 올바른 SIWE(Sign-In With Ethereum) 인증 플로우를 따름으로써 Base로 로그인을 구현하는 방법을 알아보세요.
 
-## Prerequisites
+## 사전 요구 사항
 
-Make sure you have [set up Wagmi with Base Account](/base-account/framework-integrations/wagmi/setup) before following this guide.
+이 가이드를 따르기 전에 [Wagmi와 Base Account를 설정](/base-account/framework-integrations/wagmi/setup)했는지 확인하세요.
 
-## Overview
+## 개요
 
-To implement Sign in with Base with Wagmi, you need to:
+Wagmi에서 Base로 로그인을 구현하려면 다음이 필요합니다:
 
-1. Get the Base Account connector from Wagmi
-2. Access the underlying provider from the connector
-3. Use `wallet_connect` with `signInWithEthereum` capabilities
-4. Verify the signature on your backend
+1. Wagmi에서 Base Account 커넥터 가져오기
+2. 커넥터에서 내부 프로바이더 접근
+3. `signInWithEthereum` 기능으로 `wallet_connect` 사용
+4. 백엔드에서 서명 검증
 
-This follows the same flow as shown in the [authenticate users guide](/base-account/guides/authenticate-users), but integrates with Wagmi's connector system.
+이는 [사용자 인증 가이드](/base-account/guides/authenticate-users)에 표시된 것과 동일한 플로우를 따르되 Wagmi의 커넥터 시스템과 통합됩니다.
 
 <Tip>
-To get access to the latest version of the Base Account SDK within Wagmi, you can use the following command to override it:
+Wagmi 내에서 최신 버전의 Base Account SDK에 접근하려면 다음 명령어를 사용하여 오버라이드할 수 있습니다:
 
 ```bash
 npm pkg set overrides.@base-org/account="latest"
 ```
-Or you can use a specific version by adding the version to the overrides:
+또는 특정 버전을 사용하려면:
 ```bash
 npm pkg set overrides.@base-org/account="2.2.0"
 ```
 
-Make sure to delete your `node_modules` and `package-lock.json` and run a new install to ensure the overrides are applied.
+오버라이드가 적용되도록 `node_modules`와 `package-lock.json`을 삭제하고 새로 설치해야 합니다.
 </Tip>
 
-## Implementation
+## 구현
 
-### Code Snippets
+### 코드 스니펫
 
 <CodeGroup>
-```ts Browser (Wagmi + SDK)
+```ts 브라우저 (Wagmi + SDK)
 import { useState } from 'react'
 import { useConnect, useAccount, useDisconnect } from 'wagmi'
 import { baseAccount } from 'wagmi/connectors'
@@ -51,14 +52,14 @@ export function SignInWithBase() {
   const { connectAsync, connectors } = useConnect()
   const { disconnect } = useDisconnect()
 
-  // Find the Base Account connector
+  // Base Account 커넥터 찾기
   const baseAccountConnector = connectors.find(
     connector => connector.id === 'baseAccount'
   )
 
   const handleSignIn = async () => {
     if (!baseAccountConnector) {
-      setError('Base Account connector not found')
+      setError('Base Account 커넥터를 찾을 수 없습니다')
       return
     }
 
@@ -66,16 +67,16 @@ export function SignInWithBase() {
     setError(null)
 
     try {
-      // 1 — get a fresh nonce (generate locally or prefetch from backend)
+      // 1 — 새로운 nonce 가져오기 (로컬에서 생성하거나 백엔드에서 미리 가져오기)
       const nonce = window.crypto.randomUUID().replace(/-/g, '')
-      // OR prefetch from server
+      // 또는 서버에서 미리 가져오기
       // const nonce = await fetch('/auth/nonce').then(r => r.text())
 
-      // 2 — connect and get the provider
+      // 2 — 연결하고 프로바이더 가져오기
       await connectAsync({ connector: baseAccountConnector })
       const provider = baseAccountConnector.provider
 
-      // 3 — authenticate with wallet_connect
+      // 3 — wallet_connect로 인증
       const authResult = await provider.request({
         method: 'wallet_connect',
         params: [{
@@ -83,7 +84,7 @@ export function SignInWithBase() {
           capabilities: {
             signInWithEthereum: { 
               nonce, 
-              chainId: '0x2105' // Base Mainnet - 8453
+              chainId: '0x2105' // Base 메인넷 - 8453
             }
           }
         }]
@@ -93,7 +94,7 @@ export function SignInWithBase() {
       const { address, capabilities } = accounts[0]
       const { message, signature } = capabilities.signInWithEthereum
 
-      // 4 — verify on backend
+      // 4 — 백엔드에서 검증
       await fetch('/auth/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -101,7 +102,7 @@ export function SignInWithBase() {
       })
     } catch (err: any) {
       console.error(`err ${err}`)
-      setError(err.message || 'Sign in failed')
+      setError(err.message || '로그인 실패')
     } finally {
       setIsLoading(false)
     }
@@ -111,19 +112,19 @@ export function SignInWithBase() {
     return (
       <div className="flex items-center gap-4">
         <span className="font-mono text-sm">{address}</span>
-        <button onClick={() => disconnect()}>Sign Out</button>
+        <button onClick={() => disconnect()}>로그아웃</button>
       </div>
     )
   }
 
   return (
     <button onClick={handleSignIn} disabled={isLoading}>
-      {isLoading ? 'Signing in...' : 'Sign in with Base'}
+      {isLoading ? '로그인 중...' : 'Base로 로그인'}
     </button>
   )
 }
 ```
-```ts Backend (Viem)
+```ts 백엔드 (Viem)
 import { createPublicClient, http } from 'viem';
 import { base } from 'viem/chains';
 
@@ -133,15 +134,15 @@ export async function verifySig(req, res) {
   const { address, message, signature } = req.body;
   const valid = await client.verifyMessage({ address, message, signature });
   if (!valid) return res.status(401).json({ error: 'Invalid signature' });
-  // create session / JWT
+  // 세션 / JWT 생성
   res.json({ ok: true });
 }
 ```
 </CodeGroup>
 
-### 3. Using the Pre-built Button Component
+### 3. 미리 구축된 버튼 컴포넌트 사용
 
-You can also use the official [Sign In With Base](/base-account/reference/ui-elements/sign-in-with-base-button) button component:
+공식 `SignInWithBaseButton` 버튼 컴포넌트를 사용할 수도 있습니다:
 
 ```tsx
 // components/SignInButton.tsx
@@ -159,14 +160,14 @@ export function SignInButton() {
     if (!baseAccountConnector) return
 
     try {
-      // Generate nonce
+      // Nonce 생성
       const nonce = window.crypto.randomUUID().replace(/-/g, '')
 
-      // Connect and get provider
+      // 연결하고 프로바이더 가져오기
       await connectAsync({ connector: baseAccountConnector })
       const provider = baseAccountConnector.provider
 
-      // Perform SIWE authentication
+      // SIWE 인증 수행
       const authResult = await provider.request({
         method: 'wallet_connect',
         params: [{
@@ -180,12 +181,12 @@ export function SignInButton() {
         }]
       })
 
-      // Extract and verify signature
+      // 서명 추출 및 검증
       const { accounts } = authResult
       const { address, capabilities } = accounts[0]
       const { message, signature } = capabilities.signInWithEthereum
 
-      // Send to backend for verification
+      // 백엔드로 전송하여 검증
       await fetch('/auth/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -206,8 +207,8 @@ export function SignInButton() {
 ```
 
 <Warning>
-**Please Follow the Brand Guidelines** 
+**브랜드 가이드라인을 준수해 주세요** 
 
-If you intend on using the `SignInWithBaseButton`, please follow the [Brand Guidelines](/base-account/reference/ui-elements/brand-guidelines) to ensure consistency across your application.
+`SignInWithBaseButton`을 사용할 경우 애플리케이션 전체의 일관성을 위해 Base 브랜드 가이드라인을 준수해 주세요.
 
 </Warning>

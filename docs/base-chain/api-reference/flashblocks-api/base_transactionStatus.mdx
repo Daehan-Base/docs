@@ -1,38 +1,38 @@
 ---
 title: 'base_transactionStatus'
 sidebarTitle: 'base_transactionStatus'
-description: 'Checks whether a transaction is in the node mempool. Only available on Flashblocks endpoints.'
+description: '트랜잭션이 노드의 mempool에 있는지 확인합니다. Flashblocks 엔드포인트에서만 사용할 수 있습니다.'
 ---
 
-Checks whether a specific transaction is present in the node's mempool. Use this to confirm that a submitted transaction has been received before it appears in a Flashblock.
+특정 트랜잭션이 노드의 mempool에 존재하는지 확인합니다. 제출한 트랜잭션이 Flashblock에 나타나기 전에 노드에 수신되었는지 확인할 때 사용합니다.
 
 <Info>
-Only available on Flashblocks endpoints: `https://mainnet-preconf.base.org` / `https://sepolia-preconf.base.org`.
+Flashblocks 엔드포인트에서만 사용할 수 있습니다: `https://mainnet-preconf.base.org` / `https://sepolia-preconf.base.org`.
 </Info>
 
 <Note>
-Requires [base/base](https://github.com/base/base) minimum client version v0.3.0.
+[base/base](https://github.com/base/base) 클라이언트 최소 버전 `v0.3.0`이 필요합니다.
 </Note>
 
-## Parameters
+## 파라미터
 
 <ParamField body="transactionHash" type="string" required>
-  The 32-byte transaction hash to query.
+  조회할 32바이트 트랜잭션 해시입니다.
 </ParamField>
 
-## Returns
+## 반환값
 
 <ResponseField name="result" type="object">
-  Transaction status object.
+  트랜잭션 상태 객체입니다.
 
-  <Expandable title="Status fields">
+  <Expandable title="상태 필드">
     <ResponseField name="status" type="string">
-      `"Known"` if the transaction is present in the mempool. `"Unknown"` if it has not been seen by this node.
+      트랜잭션이 mempool에 존재하면 `"Known"`, 이 노드가 아직 보지 못한 트랜잭션이면 `"Unknown"`을 반환합니다.
     </ResponseField>
   </Expandable>
 </ResponseField>
 
-## Example
+## 예시
 
 <CodeGroup>
 ```bash cURL

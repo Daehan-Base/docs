@@ -1,118 +1,119 @@
 ---
-title: "Accept Recurring Payments"
-description: "Enable subscription-based revenue models with automatic USDC payments"
+title: "정기 결제 수락"
+description: "자동 USDC 결제로 구독 기반 수익 모델을 활성화하는 방법을 알아보세요."
+keywords: ["Base Account", "베이스 어카운트", "정기 결제", "recurring payments", "구독", "subscription", "USDC", "스펜드 퍼미션", "spend permissions"]
 ---
 
 import {BasePayButton} from "/snippets/BasePayButton.mdx"
 import {SignInWithBaseButton} from "/snippets/SignInWithBaseButton.mdx"
 
-## Start accepting recurring payments with Base Pay Subscriptions
+## Base Pay 구독으로 정기 결제 수락 시작하기
 
-Base Subscriptions enable you to build predictable, recurring revenue streams by accepting automatic USDC payments. Whether you're running a SaaS platform, content subscription service, or any business model requiring regular payments, Base Subscriptions provide a seamless solution with no merchant fees.
+Base 구독을 통해 자동 USDC 결제를 수락하여 예측 가능한 반복 수익 흐름을 구축할 수 있습니다. SaaS 플랫폼, 콘텐츠 구독 서비스, 또는 정기 결제가 필요한 비즈니스 모델을 운영하든 관계없이, Base 구독은 가맹점 수수료 없이 원활한 솔루션을 제공합니다.
 
-**Key Capabilities:**
+**주요 기능:**
 
 <AccordionGroup>
-<Accordion title="Flexible Billing Periods">
-Support any billing cycle that fits your business model:
-- Daily subscriptions for short-term services
-- Weekly for regular deliveries or services  
-- Monthly for standard SaaS subscriptions
-- Annual for discounted long-term commitments
-- Custom periods (e.g., 14 days, 90 days) for unique models
+<Accordion title="유연한 결제 주기">
+비즈니스 모델에 맞는 모든 청구 주기를 지원합니다:
+- 단기 서비스를 위한 일별 구독
+- 정기 배달 또는 서비스를 위한 주별
+- 표준 SaaS 구독을 위한 월별
+- 할인된 장기 약정을 위한 연간
+- 고유한 모델을 위한 커스텀 기간 (예: 14일, 90일)
 </Accordion>
 
-<Accordion title="Partial and Usage-Based Charging">
-Charge any amount up to the permitted limit:
-- Fixed recurring amounts for predictable billing
-- Variable usage-based charges within a cap
-- Tiered pricing with different charge amounts
-- Prorated charges for mid-cycle changes
+<Accordion title="부분 및 사용량 기반 청구">
+허용된 한도 내에서 모든 금액을 청구할 수 있습니다:
+- 예측 가능한 청구를 위한 고정 반복 금액
+- 한도 내 가변 사용량 기반 요금
+- 다양한 청구 금액을 가진 계층형 요금제
+- 주기 중간 변경을 위한 비례 배분 요금
 </Accordion>
 
-<Accordion title="Subscription Management">
-Full control over the subscription lifecycle:
-- Real-time status checking to verify active subscriptions
-- Remaining charge amount for the current period
-- Next period start date for planning
-- Cancellation detection for immediate updates
+<Accordion title="구독 관리">
+구독 생명주기에 대한 완전한 제어:
+- 활성 구독 확인을 위한 실시간 상태 확인
+- 현재 기간의 남은 청구 금액
+- 계획 수립을 위한 다음 기간 시작일
+- 즉각적인 업데이트를 위한 취소 감지
 </Accordion>
 
-<Accordion title="Enterprise-Ready Features">
-Built for production use cases:
-- No transaction fees or platform cuts
-- Instant settlement in USDC stablecoin
-- Testnet support for development and testing
-- Detailed transaction history for accounting
-- Programmatic access via SDK
+<Accordion title="엔터프라이즈급 기능">
+프로덕션 사용 사례를 위해 설계됨:
+- 트랜잭션 수수료 또는 플랫폼 수수료 없음
+- USDC 스테이블코인으로 즉시 정산
+- 개발 및 테스트를 위한 테스트넷 지원
+- 회계를 위한 상세 트랜잭션 내역
+- SDK를 통한 프로그래밍 방식 접근
 </Accordion>
 </AccordionGroup>
 
-## How It Works
+## 작동 방식
 
-Base Subscriptions leverage **Spend Permissions** – a powerful onchain primitive that allows users to grant revocable spending rights to applications. Here's the complete flow:
+Base 구독은 사용자가 애플리케이션에 취소 가능한 지출 권한을 부여하는 강력한 온체인 프리미티브인 **스펜드 퍼미션(Spend Permissions)**을 활용합니다. 전체 흐름은 다음과 같습니다:
 
 <Steps>
-<Step title="User Approves Subscription">
-Your customer grants your application permission to charge their wallet up to a specified amount each billing period. This is a one-time approval that remains active until cancelled.
+<Step title="사용자가 구독 승인">
+고객이 매 청구 기간마다 지정된 금액까지 지갑을 청구할 수 있는 권한을 애플리케이션에 부여합니다. 이는 취소될 때까지 유지되는 일회성 승인입니다.
 </Step>
 
-<Step title="Application Charges Periodically">
-Your backend service charges the subscription when payment is due, without requiring any user interaction. You can charge up to the approved amount per period.
+<Step title="애플리케이션이 주기적으로 청구">
+백엔드 서비스가 사용자 상호작용 없이 결제 기한이 됐을 때 구독을 청구합니다. 기간당 승인된 금액까지 청구할 수 있습니다.
 </Step>
 
-<Step title="Smart Period Management">
-The spending limit automatically resets at the start of each new period. If you don't charge the full amount in one period, it doesn't roll over.
+<Step title="스마트 기간 관리">
+지출 한도는 각 새 기간 시작 시 자동으로 초기화됩니다. 한 기간에 전액을 청구하지 않아도 이월되지 않습니다.
 </Step>
 
-<Step title="User Maintains Control">
-Customers can view and cancel their subscriptions anytime through their wallet, ensuring transparency and trust.
+<Step title="사용자가 제어권 유지">
+고객은 언제든지 지갑을 통해 구독을 확인하고 취소할 수 있어 투명성과 신뢰를 보장합니다.
 </Step>
 </Steps>
 
-## Implementation Guide
+## 구현 가이드
 
-### Architecture Overview
+### 아키텍처 개요
 
-A complete subscription implementation requires both client and server components:
+완전한 구독 구현에는 클라이언트와 서버 컴포넌트가 모두 필요합니다:
 
-**Client-Side (Frontend):**
-- User interface for subscription creation
-- Create wallet requests and handle user responses
+**클라이언트 측 (프론트엔드):**
+- 구독 생성을 위한 사용자 인터페이스
+- 지갑 요청 생성 및 사용자 응답 처리
 
-**Server-Side (Backend - Node.js):**
-- CDP smart wallet for executing charges and revocations
-- Scheduled jobs for periodic billing
-- Database for subscription tracking
-- Handlers for status updates
-- Retry logic for failed charges
+**서버 측 (백엔드 - Node.js):**
+- 청구 및 취소 실행을 위한 CDP 스마트 지갑
+- 주기적 청구를 위한 스케줄링 작업
+- 구독 추적을 위한 데이터베이스
+- 상태 업데이트 핸들러
+- 실패한 청구를 위한 재시도 로직
 
 <Note>
-**CDP-Powered Backend**
+**CDP 기반 백엔드**
 
-Base Subscriptions use **CDP (Coinbase Developer Platform) server wallets** for effortless backend management. The `charge()` and `revoke()` functions handle all transaction details automatically:
+Base 구독은 손쉬운 백엔드 관리를 위해 **CDP(Coinbase Developer Platform) 서버 지갑**을 사용합니다. `charge()`와 `revoke()` 함수가 모든 트랜잭션 세부 사항을 자동으로 처리합니다:
 
-- ✅ Automatic wallet management
-- ✅ Built-in transaction signing
-- ✅ Gas estimation and nonce handling
-- ✅ Optional paymaster support for gasless transactions
+- ✅ 자동 지갑 관리
+- ✅ 내장된 트랜잭션 서명
+- ✅ 가스 추정 및 논스 처리
+- ✅ 가스리스 트랜잭션을 위한 선택적 페이마스터 지원
 
-Get CDP credentials from [CDP Portal](https://portal.cdp.coinbase.com/projects/api-keys).
+[CDP Portal](https://portal.cdp.coinbase.com/projects/api-keys)에서 CDP 자격 증명을 받으세요.
 </Note>
 
 <Warning>
-**Security Requirements**
+**보안 요구 사항**
 
-To accept recurring payments, you need:
-1. CDP credentials (API key ID, secret, and wallet secret)
-2. Backend infrastructure (Node.js) to execute charges securely
-3. Database to store and manage subscription IDs
-4. Never expose CDP credentials in client-side code
+정기 결제를 수락하려면 다음이 필요합니다:
+1. CDP 자격 증명 (API 키 ID, 시크릿, 지갑 시크릿)
+2. 청구를 안전하게 실행하기 위한 백엔드 인프라 (Node.js)
+3. 구독 ID 저장 및 관리를 위한 데이터베이스
+4. 클라이언트 측 코드에 CDP 자격 증명을 절대 노출하지 마세요
 </Warning>
 
-### Setup: Create Your Subscription Owner Wallet
+### 설정: 구독 소유자 지갑 생성
 
-First, set up your CDP smart wallet that will act as the subscription owner:
+먼저 구독 소유자 역할을 할 CDP 스마트 지갑을 설정하세요:
 
 ```typescript backend/setup.ts expandable
 import { base } from '@base-org/account/node';
@@ -156,16 +157,16 @@ export async function getSubscriptionOwnerAddress() {
 ```
 
 <Note>
-**Backend Only**: This setup runs in your Node.js backend with CDP credentials. The resulting wallet address is public and safe to share with your frontend for use in `subscribe()` calls.
+**백엔드 전용**: 이 설정은 CDP 자격 증명을 가진 Node.js 백엔드에서 실행됩니다. 결과 지갑 주소는 공개적이며 `subscribe()` 호출 시 사용하기 위해 프론트엔드에 안전하게 공유할 수 있습니다.
 </Note>
 
 <Warning>
-**Keep CDP Credentials Private**: Never expose CDP credentials (API key, secrets) to the frontend. Only the subscription owner wallet address needs to be accessible to the frontend.
+**CDP 자격 증명을 비공개로 유지하세요**: CDP 자격 증명(API 키, 시크릿)을 프론트엔드에 절대 노출하지 마세요. 구독 소유자 지갑 주소만 프론트엔드에서 접근 가능해야 합니다.
 </Warning>
 
-### Client-Side: Create Subscriptions
+### 클라이언트 측: 구독 생성
 
-Users create subscriptions from your frontend application:
+사용자는 프론트엔드 애플리케이션에서 구독을 생성합니다:
 
 ```tsx SubscriptionButton.tsx expandable
 import React, { useState } from 'react';
@@ -246,9 +247,9 @@ export function SubscriptionButton() {
 }
 ```
 
-### Server-Side: Charge Subscriptions
+### 서버 측: 구독 청구
 
-Execute charges effortlessly from your backend using CDP:
+CDP를 사용하여 백엔드에서 손쉽게 청구를 실행합니다:
 
 ```typescript chargeSubscriptions.ts expandable
 import { base } from '@base-org/account/node';
@@ -306,9 +307,9 @@ async function chargeSubscription(subscriptionId: string, recipientAddress?: str
 }
 ```
 
-### Server-Side: Revoke Subscriptions
+### 서버 측: 구독 취소
 
-Cancel subscriptions programmatically from your backend:
+백엔드에서 프로그래밍 방식으로 구독을 취소합니다:
 
 ```typescript revokeSubscription.ts expandable
 import { base } from '@base-org/account/node';
@@ -348,19 +349,19 @@ async function handlePolicyViolation(subscriptionId: string) {
 ```
 
 <Note>
-**Automatic Transaction Management**: The `charge()` and `revoke()` functions handle all transaction details including wallet management, gas estimation, nonce handling, and transaction confirmation. Use the `paymasterUrl` parameter to enable gasless transactions for your users.
+**자동 트랜잭션 관리**: `charge()`와 `revoke()` 함수는 지갑 관리, 가스 추정, 논스 처리, 트랜잭션 확인을 포함한 모든 트랜잭션 세부 사항을 처리합니다. 사용자를 위한 가스리스 트랜잭션을 활성화하려면 `paymasterUrl` 파라미터를 사용하세요.
 </Note>
 
 <Tip>
-**Gasless Transactions**: Set the `PAYMASTER_URL` environment variable to sponsor gas fees for your subscription charges and revocations. This creates a seamless experience where your backend covers all gas costs. Get your paymaster URL from the [CDP Portal](https://portal.cdp.coinbase.com/).
+**가스리스 트랜잭션**: 구독 청구 및 취소에 대한 가스 수수료를 후원하려면 `PAYMASTER_URL` 환경 변수를 설정하세요. 이는 백엔드가 모든 가스 비용을 부담하는 원활한 경험을 만들어 줍니다. [CDP Portal](https://portal.cdp.coinbase.com/)에서 페이마스터 URL을 받으세요.
 </Tip>
 
-### Fund Management
+### 자금 관리
 
-By default, charged USDC remains in your subscription owner wallet. You can optionally specify a `recipient` address to automatically transfer funds to a different address:
+기본적으로 청구된 USDC는 구독 소유자 지갑에 남아 있습니다. 선택적으로 `recipient` 주소를 지정하여 자금을 다른 주소로 자동 이체할 수 있습니다:
 
 <Tabs>
-<Tab title="Default (Keep in Owner Wallet)">
+<Tab title="기본값 (소유자 지갑 보관)">
 ```typescript
 // Funds stay in the subscription owner wallet
 const result = await base.subscription.charge({
@@ -374,7 +375,7 @@ const result = await base.subscription.charge({
 ```
 </Tab>
 
-<Tab title="Send to Treasury Wallet">
+<Tab title="트레저리 지갑으로 전송">
 ```typescript
 // Automatically send to your treasury wallet
 const result = await base.subscription.charge({
@@ -389,7 +390,7 @@ console.log(`Sent ${result.amount} to ${result.recipient}`);
 ```
 </Tab>
 
-<Tab title="Dynamic Recipients">
+<Tab title="동적 수신자">
 ```typescript
 // Send to different addresses based on subscription type
 async function chargeWithRecipient(subscriptionId: string, plan: string) {
@@ -410,9 +411,9 @@ async function chargeWithRecipient(subscriptionId: string, plan: string) {
 </Tab>
 </Tabs>
 
-### Testing on Testnet
+### 테스트넷 테스트
 
-Test your subscription implementation on Base Sepolia before going live:
+라이브 배포 전에 Base Sepolia에서 구독 구현을 테스트하세요:
 
 ```typescript testnet-frontend.ts expandable
 // Frontend: Create subscription on testnet
@@ -449,28 +450,28 @@ const result = await base.subscription.charge({
 console.log(`Testnet charge (gasless): ${result.id}`);
 ```
 
-## Network and Token Support
+## 네트워크 및 토큰 지원
 
-**Base Subscriptions (USDC on Base):**
+**Base 구독 (Base의 USDC):**
 
-| Network | Chain ID | Token | Status |
+| 네트워크 | 체인 ID | 토큰 | 상태 |
 |---------|----------|-------|--------|
-| Base Mainnet | 8453 | USDC | ✅ Production Ready |
-| Base Sepolia | 84532 | USDC | ✅ Testing Available |
+| Base Mainnet | 8453 | USDC | ✅ 프로덕션 준비 완료 |
+| Base Sepolia | 84532 | USDC | ✅ 테스트 가능 |
 
 <Note>
-**Custom Implementations Possible**: While Base Subscriptions are optimized for USDC on Base, you can use the underlying [Spend Permissions](/base-account/improve-ux/spend-permissions) primitive to build custom subscription implementations with any ERC-20 token or native ETH on any EVM-compatible chain.
+**커스텀 구현 가능**: Base 구독은 Base의 USDC에 최적화되어 있지만, 기반이 되는 [스펜드 퍼미션](/base-account/improve-ux/spend-permissions) 프리미티브를 사용하여 모든 EVM 호환 체인에서 모든 ERC-20 토큰 또는 네이티브 ETH로 커스텀 구독 구현을 구축할 수 있습니다.
 </Note>
 
-## Advanced Topics
+## 고급 주제
 
-### Custom Transaction Handling
+### 커스텀 트랜잭션 처리
 
-For developers who need manual control over transaction execution or want to integrate with existing wallet infrastructure, use the lower-level utilities:
+트랜잭션 실행에 대한 수동 제어가 필요하거나 기존 지갑 인프라와 통합하려는 개발자를 위해 하위 수준의 유틸리티를 사용할 수 있습니다:
 
 <AccordionGroup>
-<Accordion title="prepareCharge - Manual Charge Execution">
-If you can't use CDP wallets, `prepareCharge()` gives you call data to execute manually:
+<Accordion title="prepareCharge - 수동 청구 실행">
+CDP 지갑을 사용할 수 없는 경우, `prepareCharge()`는 수동으로 실행할 수 있는 호출 데이터를 제공합니다:
 
 ```typescript
 import { base } from '@base-org/account';
@@ -486,11 +487,11 @@ const chargeCalls = await base.subscription.prepareCharge({
 // (requires custom wallet client setup)
 ```
 
-See [`prepareCharge` reference](/base-account/reference/base-pay/prepareCharge) for details.
+자세한 내용은 이 섹션의 `prepareCharge()` 예시를 참고하세요.
 </Accordion>
 
-<Accordion title="prepareRevoke - Manual Revoke Execution">
-Similarly, `prepareRevoke()` provides revocation call data:
+<Accordion title="prepareRevoke - 수동 취소 실행">
+마찬가지로, `prepareRevoke()`는 취소 호출 데이터를 제공합니다:
 
 ```typescript
 import { base } from '@base-org/account';
@@ -504,50 +505,22 @@ const revokeCall = await base.subscription.prepareRevoke({
 // Execute with your own wallet infrastructure
 ```
 
-See [`prepareRevoke` reference](/base-account/reference/base-pay/prepareRevoke) for details.
+자세한 내용은 이 섹션의 `prepareRevoke()` 예시를 참고하세요.
 </Accordion>
 
 </AccordionGroup>
 
-## API Reference
+## 핵심 함수 요약
 
-<CardGroup cols={3}>
-<Card title="subscribe()" icon="credit-card" href="/base-account/reference/base-pay/subscribe">
-Create subscriptions from frontend
-</Card>
-
-<Card title="getStatus()" icon="chart-line" href="/base-account/reference/base-pay/getStatus">
-Check subscription status
-</Card>
-
-<Card title="charge()" icon="bolt" href="/base-account/reference/base-pay/charge">
-Charge subscriptions from backend
-</Card>
-
-<Card title="revoke()" icon="ban" href="/base-account/reference/base-pay/revoke">
-Cancel subscriptions from backend
-</Card>
-
-<Card title="Setup Owner Wallet" icon="wallet" href="/base-account/reference/base-pay/getOrCreateSubscriptionOwnerWallet">
-Setup CDP owner wallet for subscription management
-</Card>
-
-<Card title="prepareCharge()" icon="code" href="/base-account/reference/base-pay/prepareCharge">
-Advanced: Custom charge execution
-</Card>
-
-<Card title="prepareRevoke()" icon="code" href="/base-account/reference/base-pay/prepareRevoke">
-Advanced: Custom revoke execution
-</Card>
-
-<Card title="Spend Permissions" icon="shield" href="/base-account/improve-ux/spend-permissions">
-Deep dive into the underlying primitive
-</Card>
-
-<Card title="One-Time Payments" icon="credit-card" href="/base-account/guides/accept-payments">
-Accept single payments
-</Card>
-</CardGroup>
+- `subscribe()` - 프론트엔드에서 구독 생성
+- `getStatus()` - 구독 상태 확인
+- `charge()` - 백엔드에서 구독 청구
+- `revoke()` - 백엔드에서 구독 취소
+- `getOrCreateSubscriptionOwnerWallet()` - 구독 관리를 위한 CDP 소유자 지갑 설정
+- `prepareCharge()` - 고급: 커스텀 청구 실행
+- `prepareRevoke()` - 고급: 커스텀 취소 실행
+- [스펜드 퍼미션](/base-account/improve-ux/spend-permissions) - 기반 프리미티브 심층 분석
+- [일회성 결제](/base-account/guides/accept-payments) - 단일 결제 수락
 
 import PolicyBanner from "/snippets/PolicyBanner.mdx";
 

@@ -1,36 +1,37 @@
 ---
-title: "Builder Codes for App Developers"
-sidebarTitle: "For App Developers"
-description: "Integrate Builder Codes into your app using Wagmi or Viem to attribute onchain activity."
+title: "앱 개발자를 위한 빌더 코드"
+sidebarTitle: "앱 개발자용"
+description: "Wagmi 또는 Viem을 사용하여 빌더 코드를 앱에 통합하고 온체인 활동을 귀속시키세요."
+keywords: ["빌더 코드", "builder codes", "앱 개발자", "app developers", "wagmi", "viem", "dataSuffix", "온체인", "onchain", "귀속", "attribution"]
 ---
 
-## Automatic Attribution on Base
+## Base에서의 자동 귀속
 
-Once your app is registered on [base.dev](http://base.dev/), the Base App will auto-append your Builder Code to transactions its users make in your app (e.g. via your app, or the Base App's browser). This powers your onchain analytics in [base.dev](http://base.dev/) and qualifies you for potential future rewards.
+앱이 [base.dev](http://base.dev/)에 등록되면, Base App은 해당 앱(예: 앱을 통해, 또는 Base App의 브라우저)에서 사용자가 하는 트랜잭션에 빌더 코드를 자동으로 추가합니다. 이를 통해 [base.dev](http://base.dev/)에서 온체인 분석이 가능하고, 향후 잠재적인 리워드 자격을 얻을 수 있습니다.
 
-## Integrating Outside the Base App
+## Base App 외부에서의 통합
 
-If users also access your app on the web or through other clients, you'll need to integrate the `dataSuffix` parameter to capture that activity.
+사용자가 웹이나 다른 클라이언트를 통해 앱에 접근하는 경우, 해당 활동을 포착하기 위해 `dataSuffix` 파라미터를 통합해야 합니다.
 
-When you register on [base.dev](https://base.dev/), you will receive a **Builder Code**—a random string (e.g., `bc_b7k3p9da`) that you'll use to generate your attribution suffix. The recommended approach is to configure `dataSuffix` at the client level, which appends your Builder Code to all transactions.
+[base.dev](https://base.dev/)에 등록하면 귀속 서픽스를 생성하는 데 사용할 **빌더 코드**(예: `bc_b7k3p9da`라는 랜덤 문자열)를 받게 됩니다. 권장 방식은 클라이언트 레벨에서 `dataSuffix`를 설정하여 모든 트랜잭션에 빌더 코드를 추가하는 것입니다.
 
 <Tip>
-  You can find your code anytime under **Settings** → **Builder Code**.
+  **설정** → **빌더 코드**에서 언제든지 코드를 확인할 수 있습니다.
 </Tip>
 
-## Quick Setup with Wagmi
+## Wagmi를 사용한 빠른 설정
 
 <Steps>
-  <Step title="Install Dependencies">
-    Install the required packages. Requires viem version `2.45.0` or higher.
+  <Step title="의존성 설치">
+    필요한 패키지를 설치합니다. viem 버전 `2.45.0` 이상이 필요합니다.
 
     ```bash
     npm i ox wagmi viem
     ```
   </Step>
 
-  <Step title="Configure Your Wagmi Client">
-    Add the `dataSuffix` option to your Wagmi config. This automatically appends your Builder Code to all transactions.
+  <Step title="Wagmi 클라이언트 설정">
+    Wagmi 설정에 `dataSuffix` 옵션을 추가합니다. 이렇게 하면 모든 트랜잭션에 빌더 코드가 자동으로 추가됩니다.
 
     ```ts config.ts
     import { createConfig, http } from "wagmi";
@@ -52,8 +53,8 @@ When you register on [base.dev](https://base.dev/), you will receive a **Builder
     ```
   </Step>
 
-  <Step title="Use Wagmi Hooks as Usual">
-    With the config in place, all transactions automatically include your Builder Code—no changes to your hooks or components. This works with both `useSendTransaction` and `useSendCalls`.
+  <Step title="평소처럼 Wagmi 훅 사용">
+    설정이 완료되면 모든 트랜잭션에 자동으로 빌더 코드가 포함됩니다 — 훅이나 컴포넌트를 변경할 필요가 없습니다. `useSendTransaction`과 `useSendCalls` 모두에서 작동합니다.
 
     ```tsx App.tsx
     import { useSendTransaction } from "wagmi";
@@ -79,19 +80,19 @@ When you register on [base.dev](https://base.dev/), you will receive a **Builder
   </Step>
 </Steps>
 
-## Quick Setup with Viem
+## Viem을 사용한 빠른 설정
 
 <Steps>
-  <Step title="Install Dependencies">
-    Install the required packages. Requires viem version `2.45.0` or higher.
+  <Step title="의존성 설치">
+    필요한 패키지를 설치합니다. viem 버전 `2.45.0` 이상이 필요합니다.
 
     ```bash
     npm i ox viem
     ```
   </Step>
 
-  <Step title="Configure Your Wallet Client">
-    Add the `dataSuffix` option when creating your wallet client. See the [viem wallet client docs](https://viem.sh/docs/clients/wallet) for more configuration options.
+  <Step title="지갑 클라이언트 설정">
+    지갑 클라이언트를 생성할 때 `dataSuffix` 옵션을 추가합니다. 더 많은 설정 옵션은 [viem 지갑 클라이언트 문서](https://viem.sh/docs/clients/wallet)를 참고하세요.
 
     ```ts client.ts
     import { createWalletClient, http } from "viem";
@@ -111,8 +112,8 @@ When you register on [base.dev](https://base.dev/), you will receive a **Builder
     ```
   </Step>
 
-  <Step title="Send Transactions as Usual">
-    All transactions sent through this client automatically include your Builder Code.
+  <Step title="평소처럼 트랜잭션 전송">
+    이 클라이언트를 통해 전송되는 모든 트랜잭션에 자동으로 빌더 코드가 포함됩니다.
 
     ```ts
     import { parseEther } from "viem";
@@ -126,16 +127,16 @@ When you register on [base.dev](https://base.dev/), you will receive a **Builder
   </Step>
 </Steps>
 
-## Using Privy
+## Privy 사용
 
-Privy provides a `dataSuffix` plugin that automatically appends your Builder Code to all transactions—including both EOA transactions and ERC-4337 smart wallet user operations.
+Privy는 모든 트랜잭션(EOA 트랜잭션과 ERC-4337 스마트 지갑 사용자 작업 모두 포함)에 빌더 코드를 자동으로 추가하는 `dataSuffix` 플러그인을 제공합니다.
 
-See the [Privy Builder Codes integration guide](https://docs.privy.io/recipes/evm/base-builder-codes) for setup instructions.
+설정 방법은 [Privy 빌더 코드 통합 가이드](https://docs.privy.io/recipes/evm/base-builder-codes)를 참고하세요.
 
-## Legacy: Per-Transaction Approach
+## 레거시: 트랜잭션별 방식
 
-<Accordion title="Appending dataSuffix Per-Transaction">
-  If you need to append the suffix on a per-transaction basis rather than at the client level, you can pass `dataSuffix` directly to the transaction.
+<Accordion title="트랜잭션별 dataSuffix 추가">
+  클라이언트 레벨이 아닌 트랜잭션별로 서픽스를 추가해야 하는 경우, `dataSuffix`를 트랜잭션에 직접 전달할 수 있습니다.
 
   <Tabs>
     <Tab title="useSendTransaction">
@@ -168,7 +169,7 @@ See the [Privy Builder Codes integration guide](https://docs.privy.io/recipes/ev
       ```
     </Tab>
     <Tab title="useSendCalls">
-      When using `useSendCalls`, pass the suffix via the `capabilities` object. This requires the connected wallet to support the `dataSuffix` capability.
+      `useSendCalls`를 사용할 때는 `capabilities` 객체를 통해 서픽스를 전달합니다. 이렇게 하려면 연결된 지갑이 `dataSuffix` 기능을 지원해야 합니다.
 
       ```tsx App.tsx
       import { useSendCalls } from "wagmi";
@@ -210,26 +211,26 @@ See the [Privy Builder Codes integration guide](https://docs.privy.io/recipes/ev
   </Tabs>
 </Accordion>
 
-## Verify Attribution
+## 귀속 확인
 
-To confirm your Builder Code is being appended correctly:
+빌더 코드가 올바르게 추가되고 있는지 확인하려면:
 
-**1. Check base.dev**
+**1. base.dev 확인**
 
-- Visit [base.dev](https://base.dev)
-- Select **Onchain** from the transaction type dropdown
-- Under the Total Transactions section, attribution counts increment when transactions with your code are processed
+- [base.dev](https://base.dev) 방문
+- 트랜잭션 유형 드롭다운에서 **Onchain** 선택
+- 총 트랜잭션 섹션에서 코드가 포함된 트랜잭션이 처리되면 귀속 카운트가 증가합니다
 
-**2. Use a Block Explorer (Basescan, Etherscan, etc.)**
+**2. 블록 탐색기 사용 (Basescan, Etherscan 등)**
 
-- Find your transaction hash
-- View the input data field
-- Verify the last 16 bytes are the `8021` repeating
-- Decode the suffix to confirm your Builder Code is present
+- 트랜잭션 해시 찾기
+- 입력 데이터 필드 확인
+- 마지막 16바이트가 `8021` 반복인지 확인
+- 서픽스를 디코딩하여 빌더 코드가 있는지 확인
 
-**3. Open Source Tools**
+**3. 오픈 소스 도구**
 
-- Use the [Builder Code Validation](https://builder-code-checker.vercel.app/) tool
-- Select transaction type
-- Enter the transaction or UserOperation hash
-- Click the **Check Attribution** button
+- [빌더 코드 검증](https://builder-code-checker.vercel.app/) 도구 사용
+- 트랜잭션 유형 선택
+- 트랜잭션 또는 UserOperation 해시 입력
+- **Check Attribution** 버튼 클릭

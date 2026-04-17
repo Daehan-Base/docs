@@ -1,60 +1,61 @@
 ---
-title: "Verify Social Accounts"
-description: "Use Base Verify to let users prove ownership of verified accounts (X, Coinbase, Instagram, TikTok) without sharing credentials, enabling Sybil-resistant airdrops, gated content, and identity-based rewards."
+title: "소셜 계정 인증"
+description: "Base Verify를 사용하여 사용자가 자격 증명을 공유하지 않고 인증된 계정(X, Coinbase, Instagram, TikTok) 소유권을 증명하도록 하여 시빌 저항성 에어드롭, 게이티드 콘텐츠, 신원 기반 보상을 구현하세요."
+keywords: ["Base Verify", "소셜 계정 인증", "social verification", "시빌 저항", "Sybil resistance", "에어드롭", "airdrop", "SIWE", "X", "Instagram", "TikTok", "Coinbase"]
 ---
 
-## What is Base Verify?
+## Base Verify란 무엇인가요?
 
-Base Verify allows users to prove ownership of verified accounts on [X](https://x.com/), [Coinbase](https://www.coinbase.com/), [Instagram](https://www.instagram.com/), and [TikTok](https://www.tiktok.com/) without sharing credentials. Your app receives a deterministic token for Sybil resistance.
+Base Verify를 사용하면 사용자가 자격 증명을 공유하지 않고 [X](https://x.com/), [Coinbase](https://www.coinbase.com/), [Instagram](https://www.instagram.com/), [TikTok](https://www.tiktok.com/)의 인증된 계정 소유권을 증명할 수 있습니다. 앱은 시빌 저항성을 위한 결정론적 토큰을 받습니다.
 
-Even if a wallet has few transactions, Base Verify reveals whether the user is high-value through their verified social accounts on X, Instagram, and TikTok or a [Coinbase One](https://www.coinbase.com/one) subscription. This lets you identify quality users regardless of onchain activity.
+지갑의 트랜잭션 수가 적더라도 Base Verify는 X, Instagram, TikTok의 인증된 소셜 계정이나 [Coinbase One](https://www.coinbase.com/one) 구독을 통해 사용자가 가치 있는 사용자인지 확인합니다. 이를 통해 온체인 활동에 관계없이 고품질 사용자를 식별할 수 있습니다.
 
-**Example use cases:**
+**사용 사례 예시:**
 
-- Token-gated airdrops or daily rewards
-- Exclusive content access (e.g., creator coins)
-- Identity-based rewards and loyalty programs
+- 토큰 게이티드 에어드롭 또는 일일 보상
+- 독점 콘텐츠 접근 (예: 크리에이터 코인)
+- 신원 기반 보상 및 로열티 프로그램
 
-If you still need wallet connection or message signing in your app, start with [Authenticate users](/base-account/guides/authenticate-users), [Sign and verify typed data](/base-account/guides/sign-and-verify-typed-data), or the [web React quickstart](/base-account/quickstart/web-react).
+앱에서 지갑 연결 또는 메시지 서명이 필요한 경우, [사용자 인증](/base-account/guides/authenticate-users), [타입드 데이터 서명 및 검증](/base-account/guides/sign-and-verify-typed-data), 또는 [웹 React 퀵스타트](/base-account/quickstart/web-react)부터 시작하세요.
 
 ---
 
-## Core concepts
+## 핵심 개념
 
-### Provider
+### 프로바이더
 
-An identity platform that Base Verify integrates with. Currently supports **[X](https://x.com/)**, **[Coinbase](https://www.coinbase.com/)**, **[Instagram](https://www.instagram.com/)**, and **[TikTok](https://www.tiktok.com/)**.
+Base Verify가 연동하는 신원 플랫폼입니다. 현재 **[X](https://x.com/)**, **[Coinbase](https://www.coinbase.com/)**, **[Instagram](https://www.instagram.com/)**, **[TikTok](https://www.tiktok.com/)**을 지원합니다.
 
-### Verification
+### 인증(Verification)
 
-Cryptographic proof that a wallet owns an account with a specific provider.
+지갑이 특정 프로바이더의 계정을 소유하고 있다는 암호학적 증명입니다.
 
-### Trait
+### 트레이트(Trait)
 
-A specific attribute of the provider account that can be verified.
+검증할 수 있는 프로바이더 계정의 특정 속성입니다.
 
-**Examples:**
+**예시:**
 
-- `verified: true` — X account has blue checkmark
-- `coinbase_one_active: true` — active Coinbase One subscription
-- `followers: gt:1000` — X account has over 1,000 followers
-- `followers_count: gte:5000` — Instagram account with 5,000+ followers
-- `video_count: gte:50` — TikTok account with 50+ videos
+- `verified: true` — X 계정에 파란 체크 표시가 있음
+- `coinbase_one_active: true` — 활성 Coinbase One 구독
+- `followers: gt:1000` — X 계정의 팔로워가 1,000명 초과
+- `followers_count: gte:5000` — Instagram 계정의 팔로워가 5,000명 이상
+- `video_count: gte:50` — TikTok 계정에 50개 이상의 동영상
 
-### Action
+### 액션(Action)
 
-A developer-defined string that identifies what the user is doing with their verification. Actions let you issue different tokens for different use cases within the same app.
+사용자가 인증으로 무엇을 하는지 식별하는 개발자 정의 문자열입니다. 액션을 통해 동일한 앱 내의 다양한 사용 사례에 대해 다른 토큰을 발급할 수 있습니다.
 
-**Examples:**
+**예시:**
 
-- `claim_daily_reward` — claiming a daily reward
-- `join_allowlist` — joining an exclusive allowlist
-- `unlock_premium_content` — accessing gated content
-- `participate_in_raffle` — entering a raffle
+- `claim_daily_reward` — 일일 보상 수령
+- `join_allowlist` — 독점 허용 목록 참여
+- `unlock_premium_content` — 게이티드 콘텐츠 접근
+- `participate_in_raffle` — 래플 참가
 
-#### How actions work
+#### 액션 작동 방식
 
-Actions are specified in the [Sign-In with Ethereum (SIWE)](https://eips.ethereum.org/EIPS/eip-4361) message resources:
+액션은 [Sign-In with Ethereum (SIWE)](https://eips.ethereum.org/EIPS/eip-4361) 메시지 리소스에 지정됩니다:
 
 ```typescript SIWE resources with action
 resources: [
@@ -63,7 +64,7 @@ resources: [
 ]
 ```
 
-The action is returned in the API response:
+액션은 API 응답에 반환됩니다:
 
 ```json Verification response with action
 {
@@ -73,55 +74,55 @@ The action is returned in the API response:
 }
 ```
 
-#### Why actions matter
+#### 액션이 중요한 이유
 
-**Different actions produce different tokens.** This enables multiple independent claims from the same verified account:
+**다른 액션은 다른 토큰을 생성합니다.** 이를 통해 동일한 인증 계정에서 여러 독립적인 클레임이 가능합니다:
 
-- User verifies X account with action `claim_airdrop` → Token: `abc123`
-- Same X account with action `join_allowlist` → Token: `def456` (different)
-- Same X account with action `claim_airdrop` again → Token: `abc123` (same as first)
+- 사용자가 `claim_airdrop` 액션으로 X 계정 인증 → 토큰: `abc123`
+- 동일한 X 계정으로 `join_allowlist` 액션 → 토큰: `def456` (다름)
+- 동일한 X 계정으로 `claim_airdrop` 다시 → 토큰: `abc123` (첫 번째와 동일)
 
-**Use cases:**
+**사용 사례:**
 
-- **Multiple campaigns** — run separate airdrops without interference
-- **Feature gating** — different tokens for different premium features
-- **Time-based events** — new action per event (e.g., `raffle_jan_2025`, `raffle_feb_2025`)
+- **여러 캠페인** — 간섭 없이 별도의 에어드롭 진행
+- **기능 게이팅** — 다양한 프리미엄 기능에 대한 다른 토큰
+- **시간 기반 이벤트** — 이벤트별 새 액션 (예: `raffle_jan_2025`, `raffle_feb_2025`)
 
-#### Choosing action names
+#### 액션 이름 선택
 
-Use descriptive, lowercase names with underscores:
+소문자와 밑줄을 사용한 설명적인 이름을 사용하세요:
 
-| Good | Bad |
+| 좋은 예 | 나쁜 예 |
 | :--- | :--- |
-| `claim_genesis_airdrop` | `airdrop` (too generic) |
-| `unlock_pro_features` | `action1` (meaningless) |
-| `enter_weekly_raffle` | `base_verify_token` (reserved/confusing) |
+| `claim_genesis_airdrop` | `airdrop` (너무 일반적) |
+| `unlock_pro_features` | `action1` (의미 없음) |
+| `enter_weekly_raffle` | `base_verify_token` (예약/혼란) |
 
 <Warning>
-Once you launch with an action name, don't change it. Changing the action generates different tokens for the same users, breaking your Sybil resistance.
+액션 이름을 한 번 사용하면 변경하지 마세요. 액션을 변경하면 동일한 사용자에 대해 다른 토큰이 생성되어 시빌 저항성이 깨집니다.
 </Warning>
 
-### Token — Sybil resistance
+### 토큰 — 시빌 저항성
 
-A deterministic identifier tied to the provider account, not the wallet. **This is the key anti-Sybil mechanism.**
+지갑이 아닌 프로바이더 계정에 연결된 결정론적 식별자입니다. **이것이 핵심 반-시빌 메커니즘입니다.**
 
-#### How it works
+#### 작동 방식
 
-1. Wallet A verifies an X account → Base Verify returns `Token: abc123` → you have never seen it, so grant the airdrop.
-2. The same X account tries again with Wallet B → Base Verify returns `Token: abc123` → you have seen it, so block the duplicate claim.
+1. 지갑 A가 X 계정 인증 → Base Verify가 `토큰: abc123` 반환 → 이전에 본 적 없으므로 에어드롭 지급.
+2. 동일한 X 계정이 지갑 B로 다시 시도 → Base Verify가 `토큰: abc123` 반환 → 이미 본 적 있으므로 중복 클레임 차단.
 
-Without Base Verify, users could claim multiple times with different wallets. With Base Verify, one verified account = one token = one claim.
+Base Verify 없이는 사용자가 다른 지갑으로 여러 번 클레임할 수 있습니다. Base Verify를 사용하면 하나의 인증 계정 = 하나의 토큰 = 하나의 클레임입니다.
 
-#### Token properties
+#### 토큰 속성
 
-- **Deterministic** — the same provider account always produces the same token
-- **Unique per provider** — a user's X token is different from their Instagram token
-- **Unique per app** — your app receives different tokens than other apps (privacy)
-- **Action-specific** — tokens vary based on the action in your SIWE message
-- **Persistent** — tokens don't expire or rotate (unless the user deletes their verification)
-- **Trait-independent** — tokens stay the same even if traits change (e.g., follower count increases)
+- **결정론적** — 동일한 프로바이더 계정은 항상 동일한 토큰을 생성합니다
+- **프로바이더별 고유** — 사용자의 X 토큰은 Instagram 토큰과 다릅니다
+- **앱별 고유** — 앱은 다른 앱과 다른 토큰을 받습니다 (개인 정보 보호)
+- **액션 특정** — 토큰은 SIWE 메시지의 액션에 따라 달라집니다
+- **영구적** — 토큰은 만료되거나 변경되지 않습니다 (사용자가 인증을 삭제하지 않는 한)
+- **트레이트 독립적** — 트레이트가 변경되어도 토큰은 동일합니다 (예: 팔로워 수 증가)
 
-#### How to store tokens
+#### 토큰 저장 방법
 
 ```json Verification token storage record
 {
@@ -132,7 +133,7 @@ Without Base Verify, users could claim multiple times with different wallets. Wi
 }
 ```
 
-#### Prevent double claims
+#### 이중 클레임 방지
 
 ```typescript Prevent duplicate claims by token expandable lines
 async function claimAirdrop(verificationToken: string, walletAddress: string) {
@@ -154,7 +155,7 @@ async function claimAirdrop(verificationToken: string, walletAddress: string) {
 
 ---
 
-## Architecture and flow
+## 아키텍처 및 흐름
 
 ```text Base Verify architecture and verification flow
                     ┌─────────────┐
@@ -209,59 +210,59 @@ async function claimAirdrop(verificationToken: string, walletAddress: string) {
                         └─────────────┘
 ```
 
-### Your app's responsibilities
+### 앱의 책임
 
-- Generate SIWE messages with trait requirements
-- Handle user wallet connection
-- Redirect to the Base Verify App when verification is not found
-- Store the returned verification token to prevent reuse
-- Keep your secret key secure on the backend
+- 트레이트 요구 사항이 포함된 SIWE 메시지 생성
+- 사용자 지갑 연결 처리
+- 인증이 없을 때 Base Verify 앱으로 리디렉션
+- 재사용 방지를 위해 반환된 인증 토큰 저장
+- 백엔드에서 시크릿 키 안전하게 보관
 
-### Base Verify's responsibilities
+### Base Verify의 책임
 
-- Validate SIWE signatures
-- Store provider verifications (X, Coinbase, Instagram, TikTok)
-- Check if verification meets trait requirements
-- Facilitate OAuth flow with providers
-- Return deterministic tokens for Sybil resistance
+- SIWE 서명 검증
+- 프로바이더 인증 저장 (X, Coinbase, Instagram, TikTok)
+- 인증이 트레이트 요구 사항을 충족하는지 확인
+- 프로바이더와의 OAuth 흐름 지원
+- 시빌 저항성을 위한 결정론적 토큰 반환
 
-### Response codes
+### 응답 코드
 
-| Code | Meaning | Action |
+| 코드 | 의미 | 액션 |
 | :--- | :--- | :--- |
-| **200 OK** | Wallet has verified the provider account AND meets all trait requirements. Returns a unique token. | Grant access, store the token. |
-| **404 Not Found** | Wallet has never verified this provider. | Redirect user to the Base Verify App. |
-| **400 Bad Request** (`verification_traits_not_satisfied`) | Wallet has verified the provider, but doesn't meet the trait requirements. | Show user they don't meet requirements. Do **not** redirect. |
+| **200 OK** | 지갑이 프로바이더 계정을 인증했으며 모든 트레이트 요구 사항을 충족합니다. 고유 토큰을 반환합니다. | 접근 허용, 토큰 저장. |
+| **404 Not Found** | 지갑이 이 프로바이더를 인증한 적이 없습니다. | 사용자를 Base Verify 앱으로 리디렉션. |
+| **400 Bad Request** (`verification_traits_not_satisfied`) | 지갑이 프로바이더를 인증했지만 트레이트 요구 사항을 충족하지 않습니다. | 사용자에게 요구 사항을 충족하지 않음을 알립니다. 리디렉션하지 **마세요**. |
 
 ---
 
-## Getting started
+## 시작하기
 
-### Prerequisites
+### 사전 요구 사항
 
-1. **API key** — fill out the [interest form](https://forms.gle/6L4hWAHkojYcefz27) to get access
-2. **Wallet integration** — users must be able to connect and sign messages. See [Authenticate users](/base-account/guides/authenticate-users) or the [web React quickstart](/base-account/quickstart/web-react)
-3. **Backend server** — to securely call the Base Verify API and keep your secret key private. For a similar frontend-to-backend signing pattern, see [Sign and verify typed data](/base-account/guides/sign-and-verify-typed-data)
+1. **API 키** — [관심 양식](https://forms.gle/6L4hWAHkojYcefz27)을 작성하여 접근 권한 받기
+2. **지갑 연동** — 사용자가 연결하고 메시지에 서명할 수 있어야 합니다. [사용자 인증](/base-account/guides/authenticate-users) 또는 [웹 React 퀵스타트](/base-account/quickstart/web-react) 참고
+3. **백엔드 서버** — Base Verify API를 안전하게 호출하고 시크릿 키를 비공개로 유지하기 위해 필요합니다. 유사한 프론트엔드-백엔드 서명 패턴은 [타입드 데이터 서명 및 검증](/base-account/guides/sign-and-verify-typed-data) 참고
 
-### Register your app
+### 앱 등록
 
-Provide the Base Verify team:
+Base Verify 팀에 다음을 제공하세요:
 
-1. Your **App domain**
-2. Your **redirect URI** — where users return after verification (e.g., `https://yourapp.com`)
+1. **앱 도메인**
+2. **리디렉션 URI** — 인증 후 사용자가 돌아올 위치 (예: `https://yourapp.com`)
 
 <Warning>
-Your secret key must **never** be exposed in frontend code. All Base Verify API calls must go through your backend.
+시크릿 키는 **절대** 프론트엔드 코드에 노출되어서는 안 됩니다. 모든 Base Verify API 호출은 백엔드를 통해 이루어져야 합니다.
 </Warning>
 
 ---
 
-## Implementation
+## 구현
 
 <Steps>
-<Step title="Configure your app">
+<Step title="앱 설정">
 
-Create a configuration file for your Base Verify integration:
+Base Verify 연동을 위한 설정 파일을 생성합니다:
 
 ```typescript lib/config.ts highlight={3}
 export const config = {
@@ -272,7 +273,7 @@ export const config = {
 }
 ```
 
-Add your secret key to `.env.local`:
+시크릿 키를 `.env.local`에 추가합니다:
 
 ```shell .env.local
 BASE_VERIFY_SECRET_KEY=your_secret_key_here
@@ -280,9 +281,9 @@ BASE_VERIFY_SECRET_KEY=your_secret_key_here
 
 </Step>
 
-<Step title="Generate the SIWE signature (frontend)">
+<Step title="SIWE 서명 생성 (프론트엔드)">
 
-Build a [SIWE](https://eips.ethereum.org/EIPS/eip-4361) message that includes the provider, trait requirements, and action:
+프로바이더, 트레이트 요구 사항, 액션이 포함된 [SIWE](https://eips.ethereum.org/EIPS/eip-4361) 메시지를 구성합니다:
 
 ```typescript lib/signature-generator.ts expandable lines highlight={7-12,15-24}
 import { SiweMessage, generateNonce } from 'siwe'
@@ -321,11 +322,11 @@ export async function generateSignature(
 
 </Step>
 
-<Step title="Check verification (frontend → backend)">
+<Step title="인증 확인 (프론트엔드 → 백엔드)">
 
-The frontend generates the signature and sends it to **your** backend, which calls the Base Verify API.
+프론트엔드가 서명을 생성하고 **사용자의** 백엔드로 전송하면, 백엔드가 Base Verify API를 호출합니다.
 
-**Frontend:**
+**프론트엔드:**
 
 ```typescript Frontend verification check expandable lines highlight={2-8,11-19}
 async function checkVerification(address: string) {
@@ -358,7 +359,7 @@ async function checkVerification(address: string) {
 }
 ```
 
-**Backend (your API endpoint):**
+**백엔드 (API 엔드포인트):**
 
 ```typescript pages/api/check-verification.ts expandable lines highlight={5-8,15,19-24}
 import { validateTraits } from '../../lib/trait-validator';
@@ -409,14 +410,14 @@ export default async function handler(req, res) {
 ```
 
 <Warning>
-Your backend **must** validate that the trait requirements in the SIWE message match what your backend expects. This prevents users from modifying trait requirements on the frontend to bypass your access controls. See [security best practices](#validate-trait-requirements) for details.
+백엔드는 SIWE 메시지의 트레이트 요구 사항이 백엔드가 기대하는 것과 일치하는지 **반드시** 검증해야 합니다. 이는 사용자가 프론트엔드에서 트레이트 요구 사항을 수정하여 접근 제어를 우회하는 것을 방지합니다. 자세한 내용은 [보안 모범 사례](#validate-trait-requirements)를 참고하세요.
 </Warning>
 
 </Step>
 
-<Step title="Redirect to Base Verify (frontend)">
+<Step title="Base Verify로 리디렉션 (프론트엔드)">
 
-If you receive a 404 response, redirect the user to the Base Verify App to complete OAuth:
+404 응답을 받으면 사용자를 Base Verify 앱으로 리디렉션하여 OAuth를 완료하도록 합니다:
 
 ```typescript Open the Base Verify App highlight={3-6,9}
 function redirectToVerifyMiniApp(provider: string) {
@@ -432,30 +433,30 @@ function redirectToVerifyMiniApp(provider: string) {
 }
 ```
 
-After verification, the user returns to your `redirect_uri` with `?success=true`. Run the check again (step 3) and it now returns 200 with a token. If you're building for the Base app, see the [Apps overview](/apps/introduction/overview) for broader app structure and lifecycle guidance.
+인증 후 사용자는 `?success=true`와 함께 `redirect_uri`로 돌아옵니다. 다시 확인(3단계)을 실행하면 이제 토큰과 함께 200이 반환됩니다. Base 앱을 위해 빌드하는 경우, 더 넓은 앱 구조 및 생명주기 지침은 [Apps 개요](/apps/quickstart/migrate-to-standard-web-app)를 참고하세요.
 
 </Step>
 </Steps>
 
-### Error handling
+### 오류 처리
 
-| Response | What to do |
+| 응답 | 처리 방법 |
 | :--- | :--- |
-| **404** | User hasn't verified. Redirect to the Base Verify App. |
-| **400** (`verification_traits_not_satisfied`) | User has account but doesn't meet requirements. Show a message — don't redirect and don't retry. |
-| **200** | Store the token and grant access. |
+| **404** | 사용자가 인증하지 않음. Base Verify 앱으로 리디렉션. |
+| **400** (`verification_traits_not_satisfied`) | 사용자가 계정을 가지고 있지만 요구 사항을 충족하지 않음. 메시지 표시 — 리디렉션하거나 재시도하지 마세요. |
+| **200** | 토큰을 저장하고 접근 허용. |
 
 <Note>
-Do **not** retry 404 responses — the user simply hasn't verified yet. Do **not** retry 400 responses with `verification_traits_not_satisfied` — retrying won't help unless the user's account metrics change (e.g., they gain more followers).
+404 응답을 재시도하지 **마세요** — 사용자가 아직 인증하지 않은 것입니다. `verification_traits_not_satisfied`가 포함된 400 응답을 재시도하지 **마세요** — 사용자의 계정 지표가 변경되지 않는 한 재시도해도 도움이 되지 않습니다 (예: 팔로워 증가).
 </Note>
 
 ---
 
-## API reference
+## API 레퍼런스
 
-### Authentication
+### 인증
 
-All API requests require your secret key in the `Authorization` header:
+모든 API 요청은 `Authorization` 헤더에 시크릿 키가 필요합니다:
 
 ```http Authorization header
 Authorization: Bearer YOUR_SECRET_KEY
@@ -463,9 +464,9 @@ Authorization: Bearer YOUR_SECRET_KEY
 
 ### POST /v1/base_verify_token
 
-Check if a wallet has a specific verification and retrieve the verification token.
+지갑이 특정 인증을 가지고 있는지 확인하고 인증 토큰을 검색합니다.
 
-#### Request
+#### 요청
 
 ```json POST /v1/base_verify_token request body
 {
@@ -474,7 +475,7 @@ Check if a wallet has a specific verification and retrieve the verification toke
 }
 ```
 
-#### Example request
+#### 요청 예시
 
 ```bash POST /v1/base_verify_token cURL example wrap
 curl -X POST https://verify.base.dev/v1/base_verify_token \
@@ -486,9 +487,9 @@ curl -X POST https://verify.base.dev/v1/base_verify_token \
   }'
 ```
 
-#### Responses
+#### 응답
 
-**200 OK — verified:**
+**200 OK — 인증됨:**
 
 ```json 200 OK response
 {
@@ -498,13 +499,13 @@ curl -X POST https://verify.base.dev/v1/base_verify_token \
 }
 ```
 
-| Field | Type | Description |
+| 필드 | 타입 | 설명 |
 | :--- | :--- | :--- |
-| `token` | string | Deterministic verification token for Sybil resistance. Same provider account + same action = same token. |
-| `action` | string | The custom action specified in the SIWE message. Different actions produce different tokens. |
-| `wallet` | string | User's wallet address. |
+| `token` | string | 시빌 저항성을 위한 결정론적 인증 토큰. 동일한 프로바이더 계정 + 동일한 액션 = 동일한 토큰. |
+| `action` | string | SIWE 메시지에 지정된 커스텀 액션. 다른 액션은 다른 토큰을 생성합니다. |
+| `wallet` | string | 사용자의 지갑 주소. |
 
-**404 Not Found — verification not found:**
+**404 Not Found — 인증 없음:**
 
 ```json 404 not found response
 {
@@ -512,9 +513,9 @@ curl -X POST https://verify.base.dev/v1/base_verify_token \
 }
 ```
 
-Redirect the user to the Base Verify App to complete verification.
+사용자를 Base Verify 앱으로 리디렉션하여 인증을 완료하도록 합니다.
 
-**400 Bad Request — traits not satisfied:**
+**400 Bad Request — 트레이트 미충족:**
 
 ```json 400 traits not satisfied response
 {
@@ -524,9 +525,9 @@ Redirect the user to the Base Verify App to complete verification.
 }
 ```
 
-The user has the provider account but doesn't meet trait requirements. Do not redirect.
+사용자가 프로바이더 계정을 가지고 있지만 트레이트 요구 사항을 충족하지 않습니다. 리디렉션하지 마세요.
 
-**401 Unauthorized — invalid key:**
+**401 Unauthorized — 잘못된 키:**
 
 ```json 401 unauthorized response
 {
@@ -534,65 +535,65 @@ The user has the provider account but doesn't meet trait requirements. Do not re
 }
 ```
 
-Check that your secret key is correct and included in the Authorization header.
+시크릿 키가 올바른지, Authorization 헤더에 포함되어 있는지 확인하세요.
 
-### App redirect
+### 앱 리디렉션
 
-To redirect users to Base Verify for verification:
+사용자를 Base Verify 인증으로 리디렉션하려면:
 
 ```text Base Verify redirect URL format
 https://verify.base.dev?redirect_uri={your_app_url}&providers={provider}
 ```
 
-| Parameter | Required | Description | Example |
+| 파라미터 | 필수 | 설명 | 예시 |
 | :--- | :--- | :--- | :--- |
-| `redirect_uri` | Yes | Where to send the user after verification | `https://yourapp.com` |
-| `providers` | Yes | Provider to verify | `x`, `coinbase`, `instagram`, `tiktok` |
+| `redirect_uri` | 예 | 인증 후 사용자를 보낼 위치 | `https://yourapp.com` |
+| `providers` | 예 | 인증할 프로바이더 | `x`, `coinbase`, `instagram`, `tiktok` |
 
 ---
 
-## Trait catalog
+## 트레이트 카탈로그
 
-Traits are specific attributes of a provider account that you can verify. They are specified in [SIWE](https://eips.ethereum.org/EIPS/eip-4361) message resources using this format:
+트레이트는 검증할 수 있는 프로바이더 계정의 특정 속성입니다. [SIWE](https://eips.ethereum.org/EIPS/eip-4361) 메시지 리소스에 다음 형식으로 지정됩니다:
 
 ```text Trait resource format
 urn:verify:provider:{provider}:{trait_name}:{operation}:{value}
 ```
 
-### Operations
+### 연산자
 
-| Operation | Symbol | Applies to | Description | Example |
+| 연산자 | 기호 | 적용 대상 | 설명 | 예시 |
 | :--- | :--- | :--- | :--- | :--- |
-| Equals | `eq` | All types | Exact match | `verified:eq:true` |
-| Greater than | `gt` | Integers | Strictly greater | `followers:gt:1000` |
-| Greater/equal | `gte` | Integers | Greater or equal | `followers:gte:1000` |
-| Less than | `lt` | Integers | Strictly less | `followers:lt:5000` |
-| Less/equal | `lte` | Integers | Less or equal | `followers:lte:5000` |
-| In (list) | `in` | Strings | Value in comma-separated list | `verified_type:in:blue,government` |
+| 같음 | `eq` | 모든 타입 | 정확히 일치 | `verified:eq:true` |
+| 초과 | `gt` | 정수 | 엄격하게 큼 | `followers:gt:1000` |
+| 이상 | `gte` | 정수 | 크거나 같음 | `followers:gte:1000` |
+| 미만 | `lt` | 정수 | 엄격하게 작음 | `followers:lt:5000` |
+| 이하 | `lte` | 정수 | 작거나 같음 | `followers:lte:5000` |
+| 포함 (목록) | `in` | 문자열 | 쉼표로 구분된 목록의 값 | `verified_type:in:blue,government` |
 
-### Type system
+### 타입 시스템
 
-**Boolean traits:**
+**불리언 트레이트:**
 
-- Values: `"true"` or `"false"` (as strings)
-- Only supports `eq` operation
-- Example: `verified:eq:true`
+- 값: `"true"` 또는 `"false"` (문자열)
+- `eq` 연산자만 지원
+- 예시: `verified:eq:true`
 
-**Integer traits:**
+**정수 트레이트:**
 
-- Values: numbers as strings
-- Supports: `eq`, `gt`, `gte`, `lt`, `lte`
-- Example: `followers:gte:1000`
+- 값: 문자열로 된 숫자
+- 지원: `eq`, `gt`, `gte`, `lt`, `lte`
+- 예시: `followers:gte:1000`
 
-**String traits:**
+**문자열 트레이트:**
 
-- Values: text strings
-- Supports: `eq`, `in`
-- Example: `verified_type:eq:blue` or `verified_type:in:blue,government`
+- 값: 텍스트 문자열
+- 지원: `eq`, `in`
+- 예시: `verified_type:eq:blue` 또는 `verified_type:in:blue,government`
 
-### Combining traits
+### 트레이트 조합
 
-When you specify multiple traits for the same provider, **all** must be satisfied (AND logic):
+동일한 프로바이더에 대해 여러 트레이트를 지정하면 **모두** 충족되어야 합니다 (AND 논리):
 
 ```typescript Multiple traits for one provider
 resources: [
@@ -603,12 +604,12 @@ resources: [
 ```
 
 <Note>
-You can only check one provider per request. To check multiple providers, make separate API calls.
+요청당 하나의 프로바이더만 확인할 수 있습니다. 여러 프로바이더를 확인하려면 별도의 API 호출을 사용하세요.
 </Note>
 
-### Common patterns
+### 일반 패턴
 
-**Tiered access:**
+**계층형 접근:**
 
 ```typescript Tiered access trait rules
 // Bronze tier: any verified account
@@ -625,12 +626,12 @@ traits: { 'followers': 'gte:10000' }
 
 ### Coinbase
 
-**Provider:** `coinbase` ([Coinbase](https://www.coinbase.com/))
+**프로바이더:** `coinbase` ([Coinbase](https://www.coinbase.com/))
 
-| Trait | Type | Operations | Description | Example values |
+| 트레이트 | 타입 | 연산자 | 설명 | 예시 값 |
 | :--- | :--- | :--- | :--- | :--- |
-| `coinbase_one_active` | Boolean | `eq` | Active [Coinbase One](https://www.coinbase.com/one) subscription | `"true"`, `"false"` |
-| `coinbase_one_billed` | Boolean | `eq` | User has been billed for [Coinbase One](https://www.coinbase.com/one) | `"true"`, `"false"` |
+| `coinbase_one_active` | Boolean | `eq` | 활성 [Coinbase One](https://www.coinbase.com/one) 구독 | `"true"`, `"false"` |
+| `coinbase_one_billed` | Boolean | `eq` | [Coinbase One](https://www.coinbase.com/one) 청구된 사용자 | `"true"`, `"false"` |
 
 ```typescript Coinbase trait examples
 // Check for Coinbase One subscribers
@@ -648,13 +649,13 @@ traits: { 'followers': 'gte:10000' }
 
 ### X
 
-**Provider:** `x` ([X](https://x.com/))
+**프로바이더:** `x` ([X](https://x.com/))
 
-| Trait | Type | Operations | Description | Example values |
+| 트레이트 | 타입 | 연산자 | 설명 | 예시 값 |
 | :--- | :--- | :--- | :--- | :--- |
-| `verified` | Boolean | `eq` | Has any type of verification | `"true"`, `"false"` |
-| `verified_type` | String | `eq` | Type of verification | `"blue"`, `"government"`, `"business"`, `"none"` |
-| `followers` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | Number of followers | `"1000"`, `"50000"` |
+| `verified` | Boolean | `eq` | 어떤 유형의 인증이든 보유 | `"true"`, `"false"` |
+| `verified_type` | String | `eq` | 인증 유형 | `"blue"`, `"government"`, `"business"`, `"none"` |
+| `followers` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | 팔로워 수 | `"1000"`, `"50000"` |
 
 ```typescript X trait examples expandable lines
 // Check for any verified account
@@ -687,13 +688,13 @@ traits: { 'followers': 'gte:10000' }
 
 ### Instagram
 
-**Provider:** `instagram` ([Instagram](https://www.instagram.com/))
+**프로바이더:** `instagram` ([Instagram](https://www.instagram.com/))
 
-| Trait | Type | Operations | Description | Example values |
+| 트레이트 | 타입 | 연산자 | 설명 | 예시 값 |
 | :--- | :--- | :--- | :--- | :--- |
-| `username` | String | `eq` | Instagram username | `"john_doe"` |
-| `followers_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | Number of followers | `"1000"`, `"50000"` |
-| `instagram_id` | String | `eq` | Unique Instagram user ID | `"1234567890"` |
+| `username` | String | `eq` | Instagram 사용자명 | `"john_doe"` |
+| `followers_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | 팔로워 수 | `"1000"`, `"50000"` |
+| `instagram_id` | String | `eq` | 고유 Instagram 사용자 ID | `"1234567890"` |
 
 ```typescript Instagram trait examples expandable lines
 // Check for follower count (greater than)
@@ -720,17 +721,17 @@ traits: { 'followers': 'gte:10000' }
 
 ### TikTok
 
-**Provider:** `tiktok` ([TikTok](https://www.tiktok.com/))
+**프로바이더:** `tiktok` ([TikTok](https://www.tiktok.com/))
 
-| Trait | Type | Operations | Description | Example values |
+| 트레이트 | 타입 | 연산자 | 설명 | 예시 값 |
 | :--- | :--- | :--- | :--- | :--- |
-| `open_id` | String | `eq` | TikTok Open ID (unique per app) | `"abc123..."` |
-| `union_id` | String | `eq` | TikTok Union ID (unique across apps) | `"def456..."` |
-| `display_name` | String | `eq` | TikTok display name | `"John Doe"` |
-| `follower_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | Number of followers | `"1000"`, `"50000"` |
-| `following_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | Number of accounts following | `"500"`, `"2000"` |
-| `likes_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | Total likes received | `"10000"`, `"100000"` |
-| `video_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | Number of videos posted | `"50"`, `"200"` |
+| `open_id` | String | `eq` | TikTok Open ID (앱별 고유) | `"abc123..."` |
+| `union_id` | String | `eq` | TikTok Union ID (앱 전반 고유) | `"def456..."` |
+| `display_name` | String | `eq` | TikTok 표시 이름 | `"John Doe"` |
+| `follower_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | 팔로워 수 | `"1000"`, `"50000"` |
+| `following_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | 팔로잉 계정 수 | `"500"`, `"2000"` |
+| `likes_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | 총 받은 좋아요 수 | `"10000"`, `"100000"` |
+| `video_count` | Integer | `eq`, `gt`, `gte`, `lt`, `lte` | 게시된 동영상 수 | `"50"`, `"200"` |
 
 ```typescript TikTok trait examples expandable lines
 // Check for follower count
@@ -758,17 +759,17 @@ traits: { 'followers': 'gte:10000' }
 
 ---
 
-## Security and privacy
+## 보안 및 개인 정보 보호
 
-### SIWE signature requirement
+### SIWE 서명 요구 사항
 
-Every API call requires a valid [SIWE](https://eips.ethereum.org/EIPS/eip-4361) signature from the wallet owner. This prevents:
+모든 API 호출은 지갑 소유자의 유효한 [SIWE](https://eips.ethereum.org/EIPS/eip-4361) 서명이 필요합니다. 이는 다음을 방지합니다:
 
-- Arbitrary lookup of verification status
-- Third parties checking if a wallet is verified
-- Enumeration attacks
+- 인증 상태의 임의 조회
+- 제3자가 지갑의 인증 여부 확인
+- 열거 공격
 
-The user signs a structured message proving they control the wallet and agree to check specific traits:
+사용자는 지갑을 제어하고 특정 트레이트 확인에 동의한다는 것을 증명하는 구조화된 메시지에 서명합니다:
 
 ```json SIWE payload example
 {
@@ -783,21 +784,21 @@ The user signs a structured message proving they control the wallet and agree to
 }
 ```
 
-### Validate trait requirements
+### 트레이트 요구 사항 검증
 
 <Warning>
-When your backend receives a SIWE message from the frontend, you **must** validate that the trait requirements in the message match what your backend expects. This prevents users from modifying trait requirements on the frontend to bypass your access controls.
+백엔드가 프론트엔드에서 SIWE 메시지를 받으면, 메시지의 트레이트 요구 사항이 백엔드가 기대하는 것과 일치하는지 **반드시** 검증해야 합니다. 이는 사용자가 프론트엔드에서 트레이트 요구 사항을 수정하여 접근 제어를 우회하는 것을 방지합니다.
 </Warning>
 
-**Example attack without validation:**
+**검증 없는 공격 예시:**
 
-1. Your app requires users to have 100 followers
-2. User modifies the frontend to request only 10 followers
-3. User signs the modified message
-4. Without validation, your backend forwards the request to Base Verify
-5. User gains access with fewer than 100 followers
+1. 앱에서 사용자가 팔로워 100명 이상을 요구함
+2. 사용자가 프론트엔드를 수정하여 팔로워 10명만 요청
+3. 수정된 메시지에 서명
+4. 검증 없이 백엔드가 요청을 Base Verify로 전달
+5. 사용자가 100명 미만의 팔로워로 접근 획득
 
-**Implementation:**
+**구현:**
 
 ```typescript Validate traits on the backend lines highlight={2-4,7}
 import { validateTraits } from './lib/trait-validator';
@@ -816,73 +817,73 @@ if (!validation.valid) {
 }
 ```
 
-### Protect your secret key
+### 시크릿 키 보호
 
-**Never:**
+**절대 하지 말아야 할 것:**
 
-- Include the secret key in frontend code
-- Use `NEXT_PUBLIC_*` or similar environment variables that expose to the browser
-- Commit secret keys to version control
-- Share secret keys in chat, email, or documentation
+- 프론트엔드 코드에 시크릿 키 포함
+- 브라우저에 노출되는 `NEXT_PUBLIC_*` 또는 유사한 환경 변수 사용
+- 버전 관리에 시크릿 키 커밋
+- 채팅, 이메일, 문서에 시크릿 키 공유
 
-**Always:**
+**반드시 해야 할 것:**
 
-- Store the secret key in backend environment variables only
-- Use `.env` files that are gitignored
-- Rotate keys immediately if accidentally exposed
-- Call the Base Verify API only from your backend
+- 백엔드 환경 변수에만 시크릿 키 저장
+- gitignore된 `.env` 파일 사용
+- 실수로 노출된 경우 즉시 키 교체
+- 백엔드에서만 Base Verify API 호출
 
-### OAuth security model
+### OAuth 보안 모델
 
-Base Verify validates provider accounts through [OAuth](https://oauth.net/2/):
+Base Verify는 [OAuth](https://oauth.net/2/)를 통해 프로바이더 계정을 검증합니다:
 
-1. User initiates OAuth in the Base Verify App
-2. Provider (X, Instagram, etc.) authenticates the user
-3. Provider returns an OAuth token to Base Verify
-4. Base Verify fetches account data using the OAuth token
-5. Base Verify stores the verification linked to the user's wallet
-6. OAuth token is encrypted and stored securely
+1. 사용자가 Base Verify 앱에서 OAuth 시작
+2. 프로바이더 (X, Instagram 등)가 사용자 인증
+3. 프로바이더가 Base Verify에 OAuth 토큰 반환
+4. Base Verify가 OAuth 토큰으로 계정 데이터 가져오기
+5. Base Verify가 사용자의 지갑과 연결된 인증 저장
+6. OAuth 토큰이 암호화되어 안전하게 저장됨
 
-Your app never handles OAuth tokens or redirects — this is all handled within the Base Verify App.
+앱은 OAuth 토큰을 처리하거나 리디렉션하지 않습니다 — 이 모든 것은 Base Verify 앱 내에서 처리됩니다.
 
-### Data storage
+### 데이터 저장
 
-**What Base Verify stores:**
+**Base Verify가 저장하는 것:**
 
-- Wallet addresses associated with verified provider accounts
-- Provider account metadata (username, follower counts, verification status)
-- OAuth tokens (encrypted, never shared with apps)
-- Verification timestamps
+- 인증된 프로바이더 계정과 연결된 지갑 주소
+- 프로바이더 계정 메타데이터 (사용자명, 팔로워 수, 인증 상태)
+- OAuth 토큰 (암호화됨, 앱과 공유되지 않음)
+- 인증 타임스탬프
 
-**What Base Verify does not store:**
+**Base Verify가 저장하지 않는 것:**
 
-- Users' private keys
-- Provider account passwords
-- User activity or browsing history
-- Any data beyond what's needed for verification
+- 사용자의 개인 키
+- 프로바이더 계정 비밀번호
+- 사용자 활동 또는 브라우징 내역
+- 인증에 필요한 것 이상의 데이터
 
-**What your app receives:**
+**앱이 받는 것:**
 
-When you call `/v1/base_verify_token`, you receive only `token`, `action`, and `wallet`. No PII is returned.
+`/v1/base_verify_token`을 호출하면 `token`, `action`, `wallet`만 받습니다. 개인 식별 정보(PII)는 반환되지 않습니다.
 
-### User control
+### 사용자 제어
 
-Users can delete their verifications at any time:
+사용자는 언제든지 인증을 삭제할 수 있습니다:
 
-- Removes all stored provider data
-- Invalidates future token generation
-- Your app's stored tokens become meaningless (user can't re-verify with the same account)
+- 저장된 모든 프로바이더 데이터 제거
+- 향후 토큰 생성 무효화
+- 앱에 저장된 토큰이 의미 없어짐 (사용자가 동일한 계정으로 재인증 불가)
 
-### Caching
+### 캐싱
 
-Cache verification results to reduce API calls:
+API 호출을 줄이기 위해 인증 결과를 캐시하세요:
 
-- Cache for the user's session (not permanently)
-- Clear cache when the user disconnects their wallet
-- Don't check verification on every page load
+- 사용자 세션 동안 캐시 (영구적으로 아님)
+- 사용자가 지갑 연결을 해제할 때 캐시 지우기
+- 모든 페이지 로드마다 인증 확인하지 않기
 
 ---
 
-## Support
+## 지원
 
-**Want to integrate Base Verify?** Fill out the [interest form](https://forms.gle/6L4hWAHkojYcefz27) and the team will reach out with API access.
+**Base Verify 연동에 관심이 있으신가요?** [관심 양식](https://forms.gle/6L4hWAHkojYcefz27)을 작성하면 팀에서 API 접근 권한을 제공해 드립니다.

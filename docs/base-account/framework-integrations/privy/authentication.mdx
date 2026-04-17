@@ -1,46 +1,45 @@
 ---
-title: "Auth (Sign In With Base)"
-description: "Manage user authentication with Privy and Base Account"
+title: "인증 (Base로 로그인)"
+description: "Privy와 Base Account를 사용한 사용자 인증 관리"
+keywords: ["Privy", "Base Account", "인증", "SIWE", "서명 검증"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-Learn how to handle authentication flows with Privy and Base Account, including both Privy-managed authentication and custom backend verification.
+Privy와 Base Account를 사용한 인증 플로우를 처리하는 방법을 알아보세요. Privy 관리 인증과 커스텀 백엔드 검증 모두 포함합니다.
 
-## Overview
+## 개요
 
-Privy handles the initial authentication flow, managing user sessions and wallet connections. You can also implement additional authentication layers for enhanced security or custom requirements.
+Privy는 초기 인증 플로우를 처리하며 사용자 세션과 지갑 연결을 관리합니다. 보안 강화나 커스텀 요구사항을 위해 추가적인 인증 레이어를 구현할 수도 있습니다.
 
-The code snippets in this guide are based on the following example project:
+이 가이드의 코드 스니펫은 다음 예제 프로젝트를 기반으로 합니다:
 <GithubRepoCard
-  title="Base Account Privy Template"
+  title="Base Account Privy 템플릿"
   githubUrl="https://github.com/base/base-account-privy"
 />
 
-## Authentication Flow
+## 인증 플로우
 
-Privy manages the primary authentication before users enter your application:
+Privy는 사용자가 애플리케이션에 진입하기 전에 기본 인증을 관리합니다:
 
 <div style={{ display: 'flex', justifyContent: 'center'}}>
-  <img src="/images/base-account/privy-base-auth.gif" alt="Privy Base Auth" style={{ width: '600px', height: 'auto' }} />
+  <img src="/images/base-account/privy-base-auth.gif" alt="Privy Base 인증" style={{ width: '600px', height: 'auto' }} />
 </div>
 
-## Custom Authentication
+## 커스텀 인증
 
-For additional security or custom authentication requirements, you can implement backend verification using Sign-In with Ethereum (SIWE)
-with the Base Account SDK.
+추가적인 보안이나 커스텀 인증 요구사항을 위해 Base Account SDK를 사용한 Sign-In with Ethereum (SIWE)으로 백엔드 검증을 구현할 수 있습니다.
 
-### Setup
+### 설정
 
-Follow the [Setup](/base-account/framework-integrations/privy/setup) guide to set up Privy with Base Account.
+[설정](/base-account/framework-integrations/privy/setup) 가이드를 따라 Base Account와 함께 Privy를 설정하세요.
 
-### Frontend Component (Sign In With Base)
+### 프런트엔드 컴포넌트 (Base로 로그인)
 
-We use the [`SignInWithBaseButton`](/base-account/reference/ui-elements/sign-in-with-base-button) component from the `@base-org/account-ui/react` package to make sure
-we are following the brand guidelines.
+브랜드 가이드라인을 준수하기 위해 `@base-org/account-ui/react` 패키지의 `SignInWithBaseButton` 컴포넌트를 사용합니다.
 
 <CodeGroup>
-```tsx Authentication Component (components/sections/authentication.tsx) expandable
+```tsx 인증 컴포넌트 (components/sections/authentication.tsx) expandable
 "use client";
 
 import { useState } from "react";
@@ -60,17 +59,17 @@ export const Authentication = () => {
     try {
       setLoading(true);
 
-      // Get a fresh nonce from backend
+      // 백엔드에서 새로운 nonce 가져오기
       const nonceResponse = await fetch("/api/auth/nonce");
       const { nonce } = await nonceResponse.json();
 
-      // Switch to Base Chain
+      // Base Chain으로 전환
       await provider.request({
         method: "wallet_switchEthereumChain",
         params: [{ chainId: "0x2105" }],
       });
 
-      // Connect and authenticate with SIWE
+      // SIWE로 연결 및 인증
       const response = (await provider.request({
         method: "wallet_connect",
         params: [{
@@ -94,7 +93,7 @@ export const Authentication = () => {
       const { address } = response.accounts[0];
       const { message, signature } = response.accounts[0].capabilities.signInWithEthereum;
 
-      // Verify with backend
+      // 백엔드에서 검증
       const verifyResponse = await fetch("/api/auth/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -114,7 +113,7 @@ export const Authentication = () => {
     <div>
       <SignInWithBaseButton onClick={handleSignInWithBase} />
       {verificationResult && (
-        <div>✅ Backend Verified! Address: {verificationResult.address}</div>
+        <div>✅ 백엔드 검증 완료! 주소: {verificationResult.address}</div>
       )}
     </div>
   );
@@ -124,12 +123,12 @@ export default Authentication;
 ```
 </CodeGroup>
 
-### Using the Authentication Component
+### 인증 컴포넌트 사용
 
-Add the Authentication component to your page to enable Sign In with Base functionality:
+Base로 로그인 기능을 활성화하기 위해 페이지에 Authentication 컴포넌트를 추가합니다:
 
 <CodeGroup>
-```tsx Page Implementation (app/page.tsx)
+```tsx 페이지 구현 (app/page.tsx)
 import Authentication from "@/components/sections/authentication";
 
 export default function Home() {
@@ -137,7 +136,7 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-center p-24">
       <div className="z-10 w-full max-w-5xl items-center justify-between font-mono text-sm">
         <h1 className="text-4xl font-bold text-center mb-8">
-          Base Account with Privy
+          Privy와 함께하는 Base Account
         </h1>
         
         <div className="flex flex-col items-center space-y-4">
@@ -149,7 +148,7 @@ export default function Home() {
 }
 ```
 
-```tsx Alternative: Protected Page (app/dashboard/page.tsx)
+```tsx 대안: 보호된 페이지 (app/dashboard/page.tsx)
 "use client";
 
 import { usePrivy } from "@privy-io/react-auth";
@@ -162,8 +161,8 @@ export default function Dashboard() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Access Required</h1>
-          <p className="mb-6">Please authenticate to access the dashboard.</p>
+          <h1 className="text-2xl font-bold mb-4">접근 권한 필요</h1>
+          <p className="mb-6">대시보드에 접근하려면 인증하세요.</p>
           <Authentication />
         </div>
       </div>
@@ -172,23 +171,23 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen p-8">
-      <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
-      <p>Welcome to your authenticated dashboard!</p>
-      {/* Your protected content here */}
+      <h1 className="text-3xl font-bold mb-6">대시보드</h1>
+      <p>인증된 대시보드에 오신 것을 환영합니다!</p>
+      {/* 보호된 콘텐츠 */}
     </div>
   );
 }
 ```
 </CodeGroup>
 
-### Backend Implementation
+### 백엔드 구현
 
 <Warning>
-**Development Only**: This backend implementation is not production-ready. The nonce management system needs proper persistence and security enhancements for production use.
+**개발 전용**: 이 백엔드 구현은 프로덕션 준비가 되어 있지 않습니다. nonce 관리 시스템은 프로덕션 사용을 위해 적절한 지속성과 보안 강화가 필요합니다.
 </Warning>
 
 <CodeGroup>
-```ts Nonce Generation (app/api/auth/nonce/route.ts)
+```ts Nonce 생성 (app/api/auth/nonce/route.ts)
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { nonceStore } from '@/lib/nonce-store';
@@ -201,14 +200,14 @@ export async function GET() {
     return NextResponse.json({ nonce });
   } catch (error) {
     return NextResponse.json(
-      { error: 'Failed to generate nonce' },
+      { error: '서명 생성 실패' },
       { status: 500 }
     );
   }
 }
 ```
 
-```ts Signature Verification (app/api/auth/verify/route.ts) expandable
+```ts 서명 검증 (app/api/auth/verify/route.ts) expandable
 import { NextRequest, NextResponse } from 'next/server';
 import { createPublicClient, http } from 'viem';
 import { base } from 'viem/chains';
@@ -223,17 +222,17 @@ export async function POST(request: NextRequest) {
   try {
     const { address, message, signature } = await request.json();
 
-    // Extract nonce from SIWE message
+    // SIWE 메시지에서 nonce 추출
     const nonce = message.match(/Nonce: (\w+)/)?.[1];
     
     if (!nonce || !nonceStore.consume(nonce)) {
       return NextResponse.json(
-        { error: 'Invalid or reused nonce' },
+        { error: '유효하지 않거나 이미 사용된 nonce' },
         { status: 400 }
       );
     }
 
-    // Verify signature using viem
+    // viem을 사용한 서명 검증
     const valid = await client.verifyMessage({ 
       address: address as `0x${string}`, 
       message, 
@@ -242,7 +241,7 @@ export async function POST(request: NextRequest) {
 
     if (!valid) {
       return NextResponse.json(
-        { error: 'Invalid signature' },
+        { error: '유효하지 않은 서명' },
         { status: 401 }
       );
     }
@@ -255,16 +254,16 @@ export async function POST(request: NextRequest) {
 
   } catch (error) {
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: '내부 서버 오류' },
       { status: 500 }
     );
   }
 }
 ```
 
-```ts Nonce Store (lib/nonce-store.ts) expandable
-// Simple in-memory nonce store
-// In production, use Redis or a database
+```ts Nonce 저장소 (lib/nonce-store.ts) expandable
+// 간단한 인메모리 nonce 저장소
+// 프로덕션에서는 Redis 또는 데이터베이스 사용
 class NonceStore {
   private nonces = new Set<string>();
 
@@ -281,11 +280,11 @@ export const nonceStore = new NonceStore();
 ```
 </CodeGroup>
 
-### Production Considerations
+### 프로덕션 고려사항
 
-For production deployments, enhance the backend implementation with:
+프로덕션 배포를 위해 다음 백엔드 구현 강화를 권장합니다:
 
-- **Persistent storage**: Use Redis or a database instead of in-memory storage
-- **Rate limiting**: Implement request rate limiting for nonce generation
-- **Session management**: Create proper JWT tokens or session cookies
-- **Nonce expiration**: Add timestamp-based nonce expiration
+- **영속 저장소**: 인메모리 저장소 대신 Redis 또는 데이터베이스 사용
+- **속도 제한**: nonce 생성에 대한 요청 속도 제한 구현
+- **세션 관리**: 적절한 JWT 토큰 또는 세션 쿠키 생성
+- **Nonce 만료**: 타임스탬프 기반 nonce 만료 추가

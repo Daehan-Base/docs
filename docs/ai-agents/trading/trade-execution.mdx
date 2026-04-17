@@ -1,36 +1,36 @@
 ---
-title: "Trade Execution on Base"
-description: "Base-specific patterns, fee calibration, and onchain signals for trading agents"
-keywords: ["Flashblocks trading", "trading agent Base", "base_transactionStatus", "onchain trading agent EVM", "L1 L2 fee optimization Base", "token swap agent"]
+title: "Base에서의 트레이드 실행"
+description: "트레이딩 에이전트를 위한 Base 특화 패턴, 수수료 조정, 온체인 신호"
+keywords: ["Flashblocks 트레이딩", "트레이딩 에이전트 Base", "base_transactionStatus", "온체인 트레이딩 에이전트 EVM", "L1 L2 수수료 최적화 Base", "토큰 스왑 에이전트", "Flashblocks trading", "trading agent Base", "token swap agent"]
 ---
 
 import { TradeExecutionDemo } from "/snippets/TradeExecutionDemo.jsx"
 
-Base offers two structural advantages for trading agents: **Flashblocks** (200ms preconfirmed block state, 10× faster than the 2-second block) and an exposed L1/L2 fee structure that enables explicit cost-vs-speed tradeoffs. This page covers only what is unique to Base — general EVM execution patterns are in the [Ethereum documentation](https://ethereum.org/developers/docs), and Base's RPC methods are in the [API Reference](/base-chain/api-reference/rpc-overview).
+Base는 트레이딩 에이전트에게 두 가지 구조적 이점을 제공합니다: **Flashblocks** (200ms 사전 확인된 블록 상태, 2초 블록보다 10배 빠름)와 명시적인 비용-속도 트레이드오프를 가능하게 하는 노출된 L1/L2 수수료 구조. 이 페이지는 Base에 고유한 내용만 다룹니다 — 일반 EVM 실행 패턴은 [Ethereum 문서](https://ethereum.org/developers/docs)에, Base의 RPC 메서드는 [API 레퍼런스](/base-chain/api-reference/rpc-overview)에 있습니다.
 
-## Mock Demo
+## 모의 데모
 
 <TradeExecutionDemo />
 
-## Executing swaps with wallet-native tools
+## 지갑 기본 도구로 스왑 실행
 
-[Bankr](https://bankr.bot), [CDP Agentic Wallet](https://docs.cdp.coinbase.com/agentic-wallet/), and [Sponge Wallet](https://www.paysponge.com) all include built-in swap capabilities — no external DEX integration needed.
+[Bankr](https://bankr.bot), [CDP Agentic Wallet](https://docs.cdp.coinbase.com/agentic-wallet/), [Sponge Wallet](https://www.paysponge.com) 모두 내장된 스왑 기능을 포함합니다 — 외부 DEX 통합이 필요하지 않습니다.
 
-With [Bankr](https://bankr.bot):
+[Bankr](https://bankr.bot) 사용:
 
 ```text
 Buy $50 of ETH on Base
 Swap 100 USDC for ETH at market price
 ```
 
-With [CDP Agentic Wallet](https://docs.cdp.coinbase.com/agentic-wallet/) skills:
+[CDP Agentic Wallet](https://docs.cdp.coinbase.com/agentic-wallet/) 스킬 사용:
 
 ```text
 Buy $50 of ETH
 Trade 0.01 ETH for USDC
 ```
 
-With [Sponge Wallet](https://www.paysponge.com):
+[Sponge Wallet](https://www.paysponge.com) 사용:
 
 ```bash Terminal
 curl -X POST "https://api.wallet.paysponge.com/api/swap" \
@@ -45,71 +45,71 @@ curl -X POST "https://api.wallet.paysponge.com/api/swap" \
   }'
 ```
 
-## Execution patterns
+## 실행 패턴
 
-### Use the preconf endpoint for all reads and submissions
+### 모든 읽기와 제출에 preconf 엔드포인트 사용
 
-Always connect to `mainnet-preconf.base.org` (or `sepolia-preconf.base.org` for testnet) rather than the standard endpoint. This is the only way to access Flashblocks `pending` state, preconfirmed transaction streams, and `base_transactionStatus`. See [Flashblocks endpoints](/base-chain/flashblocks/app-integration#rpc-endpoints) for the full list.
+항상 표준 엔드포인트 대신 `mainnet-preconf.base.org` (또는 테스트넷의 경우 `sepolia-preconf.base.org`)에 연결하세요. 이것이 Flashblocks `pending` 상태, 사전 확인된 트랜잭션 스트림, `base_transactionStatus`에 접근하는 유일한 방법입니다. 전체 목록은 [Flashblocks 엔드포인트](/base-chain/flashblocks/app-integration#rpc-endpoints)를 참조하세요.
 
-### Simulate against preconfirmed state before signing
+### 서명 전 사전 확인된 상태에 대해 시뮬레이션
 
-Call [`eth_simulateV1`](/base-chain/api-reference/flashblocks-api/eth_simulateV1) against the preconf endpoint with `"blockStateCalls"` targeting the `pending` block before signing any transaction. This catches reverts against current Flashblocks state rather than the last sealed block — which may be up to 2 seconds stale by the time your transaction lands.
+트랜잭션에 서명하기 전에 `"blockStateCalls"`가 `pending` 블록을 대상으로 하는 preconf 엔드포인트에 대해 [`eth_simulateV1`](/base-chain/api-reference/flashblocks-api/eth_simulateV1)을 호출합니다. 이렇게 하면 트랜잭션이 착지할 때까지 최대 2초 오래된 마지막 봉인된 블록이 아닌 현재 Flashblocks 상태에 대한 리버트를 포착합니다.
 
-### Poll `base_transactionStatus` instead of blocking on a receipt
+### 영수증을 기다리는 대신 `base_transactionStatus` 폴링
 
-After submission, [`base_transactionStatus`](/base-chain/api-reference/flashblocks-api/base_transactionStatus) returns preconfirmed inclusion status within a single Flashblock interval (~200ms). Blocking on `eth_getTransactionReceipt` waits for a full sealed block (up to 2 seconds). For latency-sensitive strategies, poll `base_transactionStatus` first and only fall back to the receipt for finality confirmation.
+제출 후 [`base_transactionStatus`](/base-chain/api-reference/flashblocks-api/base_transactionStatus)는 단일 Flashblock 간격(~200ms) 내에 사전 확인된 포함 상태를 반환합니다. `eth_getTransactionReceipt`를 기다리면 전체 봉인된 블록(최대 2초)을 기다립니다. 지연에 민감한 전략의 경우 먼저 `base_transactionStatus`를 폴링하고 최종성 확인을 위해서만 영수증으로 폴백합니다.
 
-## Fee calibration
+## 수수료 조정
 
-### L2 priority fee heuristics
+### L2 우선순위 수수료 휴리스틱
 
-Use [`eth_feeHistory`](/base-chain/api-reference/rpc-overview#eth_feehistory) over the last 5–10 blocks with reward percentiles `[50, 90]`:
+보상 백분위수 `[50, 90]`으로 최근 5-10 블록에 대해 `eth_feeHistory`를 사용합니다:
 
-- **50th percentile reward** — standard inclusion within 1–3 Flashblocks
-- **90th percentile reward** — fast inclusion within the next Flashblock
-- **`maxFeePerGas`** — set to `nextBaseFee * 2 + maxPriorityFeePerGas` to survive base fee increases across multiple blocks without overpaying
+- **50번째 백분위수 보상** — 1-3 Flashblocks 내 표준 포함
+- **90번째 백분위수 보상** — 다음 Flashblock 내 빠른 포함
+- **`maxFeePerGas`** — 과다 지불 없이 여러 블록에 걸친 기본 수수료 증가를 견디려면 `nextBaseFee * 2 + maxPriorityFeePerGas`로 설정
 
-### L1 fee decision rule
+### L1 수수료 결정 규칙
 
-Before signing, estimate the L1 cost via the [GasPriceOracle](/base-chain/network-information/network-fees#querying-the-l1-fee). If the ratio below exceeds `0.8` and trade size is small, the L1 fee dominates total cost — consider deferring until Ethereum congestion subsides:
+서명 전에 [GasPriceOracle](/base-chain/network-information/network-fees#querying-the-l1-fee)을 통해 L1 비용을 추정합니다. 아래 비율이 `0.8`을 초과하고 거래 규모가 작으면 L1 수수료가 총 비용을 지배합니다 — Ethereum 혼잡이 완화될 때까지 연기하는 것을 고려하세요:
 
 ```
 l1FeeUpperBound / (gasLimit × maxFeePerGas + l1FeeUpperBound) > 0.8
 ```
 
-## Base-specific failure modes
+## Base 특화 장애 모드
 
-Most transaction errors are standard EVM. These are the Base-specific cases that require different handling:
+대부분의 트랜잭션 오류는 표준 EVM입니다. 다음은 다른 처리가 필요한 Base 특화 사례입니다:
 
-| Failure | What it means | What to do |
+| 장애 | 의미 | 처리 방법 |
 | ------- | ------------- | ---------- |
-| `replacement transaction underpriced` | Replacing a pending tx requires ≥10% higher `maxFeePerGas` **and** `maxPriorityFeePerGas` | Increase both by ≥10%, resubmit with same nonce |
-| DA throttling (no error code returned) | Sequencer is rate-limiting L2 throughput to manage L1 data availability costs | Fee-bumping does not resolve this — wait for the throttle to lift |
+| `replacement transaction underpriced` | 대기 중인 트랜잭션 교체 시 `maxFeePerGas`와 `maxPriorityFeePerGas` 모두 ≥10% 높아야 합니다 | 둘 다 ≥10% 증가, 동일한 nonce로 재제출 |
+| DA 쓰로틀링 (오류 코드 없음) | 시퀀서가 L1 데이터 가용성 비용을 관리하기 위해 L2 처리량을 속도 제한 중 | 수수료 인상으로 해결되지 않음 — 쓰로틀이 해제될 때까지 대기 |
 
-For the full error taxonomy, see [Troubleshooting Transactions](/base-chain/network-information/troubleshooting-transactions).
+전체 오류 분류법은 [트랜잭션 문제 해결](/base-chain/network-information/troubleshooting-transactions)을 참조하세요.
 
-**Nonce for concurrent submissions:** Always fetch with `eth_getTransactionCount(address, "pending")`. For parallel submissions, fetch once and increment locally — fetching fresh per call returns the same value for all concurrent requests.
+**동시 제출을 위한 nonce:** 항상 `eth_getTransactionCount(address, "pending")`로 조회합니다. 병렬 제출의 경우 한 번만 조회하고 로컬에서 증가시킵니다 — 호출마다 새로 조회하면 모든 동시 요청에 대해 동일한 값이 반환됩니다.
 
-## Strategy signals
+## 전략 신호
 
-Base exposes data that most chains don't provide at this resolution:
+Base는 대부분의 체인이 이 해상도로 제공하지 않는 데이터를 노출합니다:
 
-| Signal | How to access | Opportunity category |
+| 신호 | 접근 방법 | 기회 카테고리 |
 | ------ | ------------- | -------------------- |
-| Preconfirmed pending block state (200ms early) | `eth_getBlockByNumber("pending")` on preconf endpoint | Detect price impact before block seals |
-| Preconfirmed transaction stream | `eth_subscribe("newFlashblockTransactions")` | First-mover on large trades entering the block |
-| Preconfirmed logs | `eth_subscribe("pendingLogs", { address, topics })` | Detect liquidation thresholds, oracle updates before finality |
-| Fee spike detection | `eth_feeHistory` trend over last 5 blocks | Identify congestion onset; adjust routing or pause |
-| L1 base fee trend | `GasPriceOracle.l1BaseFee()` polled over time | Time submissions to minimize L1 data cost |
-| Block gas utilization | `gasUsedRatio` from `eth_feeHistory` | Predict upcoming base fee increases |
+| 사전 확인된 pending 블록 상태 (200ms 선행) | preconf 엔드포인트에서 `eth_getBlockByNumber("pending")` | 블록 봉인 전 가격 영향 감지 |
+| 사전 확인된 트랜잭션 스트림 | `eth_subscribe("newFlashblockTransactions")` | 블록에 진입하는 대규모 거래에서 선점 |
+| 사전 확인된 로그 | `eth_subscribe("pendingLogs", { address, topics })` | 최종성 전 청산 임계값, 오라클 업데이트 감지 |
+| 수수료 급등 감지 | 최근 5 블록에 대한 `eth_feeHistory` 추세 | 혼잡 시작 식별; 라우팅 조정 또는 일시 중지 |
+| L1 기본 수수료 추세 | 시간 경과에 따른 `GasPriceOracle.l1BaseFee()` 폴링 | L1 데이터 비용 최소화를 위한 제출 타이밍 |
+| 블록 가스 사용률 | `eth_feeHistory`의 `gasUsedRatio` | 예정된 기본 수수료 증가 예측 |
 
-**The Flashblocks advantage:** Most chains expose a pool of pending transactions with uncertain ordering. On Base, the Flashblocks endpoint gives agents a deterministic, ordered view of the next 200ms of chain state before it finalizes. This is an information edge that does not exist on chains with mempool-only visibility.
+**Flashblocks의 이점:** 대부분의 체인은 순서가 불확실한 대기 중인 트랜잭션 풀을 노출합니다. Base에서 Flashblocks 엔드포인트는 에이전트에게 최종화되기 전 다음 200ms의 체인 상태에 대한 결정론적이고 순서 있는 뷰를 제공합니다. 이는 멤풀 전용 가시성을 가진 체인에는 존재하지 않는 정보 이점입니다.
 
-## Related
+## 관련 항목
 
-- [Flashblocks API Reference](/base-chain/api-reference/rpc-overview#flashblocks-api) — `eth_simulateV1`, `base_transactionStatus`, subscription types
-- [Flashblocks Integration Guide](/base-chain/flashblocks/app-integration) — endpoints, library setup (Wagmi, Viem, Ethers)
-- [Block Building](/base-chain/network-information/block-building) — Flashblocks timing, per-transaction gas maximum
-- [Network Fees](/base-chain/network-information/network-fees) — EIP-1559 parameters, GasPriceOracle methods
-- [JSON-RPC API Reference](/base-chain/api-reference/rpc-overview) — complete RPC method reference
-- [Troubleshooting Transactions](/base-chain/network-information/troubleshooting-transactions) — full error taxonomy and retry policies
+- [Flashblocks API 레퍼런스](/base-chain/api-reference/rpc-overview#flashblocks-api) — `eth_simulateV1`, `base_transactionStatus`, 구독 타입
+- [Flashblocks 통합 가이드](/base-chain/flashblocks/app-integration) — 엔드포인트, 라이브러리 설정 (Wagmi, Viem, Ethers)
+- [블록 빌딩](/base-chain/network-information/block-building) — Flashblocks 타이밍, 트랜잭션별 가스 최대값
+- [네트워크 수수료](/base-chain/network-information/network-fees) — EIP-1559 파라미터, GasPriceOracle 메서드
+- [JSON-RPC API 레퍼런스](/base-chain/api-reference/rpc-overview) — 전체 RPC 메서드 레퍼런스
+- [트랜잭션 문제 해결](/base-chain/network-information/troubleshooting-transactions) — 전체 오류 분류법과 재시도 정책

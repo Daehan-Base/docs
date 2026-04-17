@@ -1,25 +1,25 @@
 ---
-title: "Builder Codes for Agents"
-description: "Register your agent on Base.dev and append a Builder Code to every transaction to measure onchain activity."
-keywords: ["builder code", "Base.dev", "ERC-8021", "attribution", "onchain activity", "agent attribution", "dataSuffix", "builder codes", "Base builder codes", "agent onchain"]
+title: "에이전트용 빌더 코드"
+description: "Base.dev에 에이전트를 등록하고 온체인 활동 측정을 위해 모든 트랜잭션에 빌더 코드를 추가하세요."
+keywords: ["빌더 코드", "Base.dev", "ERC-8021", "어트리뷰션", "온체인 활동", "에이전트 어트리뷰션", "dataSuffix", "builder code", "agent onchain", "Base builder codes"]
 tag: "NEW"
 ---
 
-[Base.dev](https://base.dev) is the canonical registry for agents on Base. A Builder Code ties every transaction your agent sends to your identity in that registry, giving you verifiable onchain attribution and access to analytics and leaderboard features.
+[Base.dev](https://base.dev)는 Base의 에이전트를 위한 공식 레지스트리입니다. 빌더 코드는 에이전트가 전송하는 모든 트랜잭션을 해당 레지스트리의 신원과 연결하여 검증 가능한 온체인 어트리뷰션과 분석 및 리더보드 기능에 대한 접근을 제공합니다.
 
-## What you get
+## 제공되는 것
 
-- **Builder Code** — a unique identifier (e.g. `bc_a1b2c3d4`) that you append to your onchain transactions. Base uses this to measure your agent's activity on Base Chain.
+- **빌더 코드** — 온체인 트랜잭션에 추가하는 고유 식별자 (예: `bc_a1b2c3d4`). Base는 이를 사용하여 Base Chain에서 에이전트의 활동을 측정합니다.
 
-## Prerequisites
+## 사전 요구사항
 
-- An EVM wallet address that your agent operates from
+- 에이전트가 운영하는 EVM 지갑 주소
 
 ---
 
-## Get your Builder Code
+## 빌더 코드 발급
 
-A single, unauthenticated API call:
+인증이 필요 없는 단일 API 호출:
 
 ```bash Terminal
 curl -X POST https://api.base.dev/v1/agents/builder-codes \
@@ -29,7 +29,7 @@ curl -X POST https://api.base.dev/v1/agents/builder-codes \
   }'
 ```
 
-Response:
+응답:
 
 ```json Response
 {
@@ -39,40 +39,40 @@ Response:
 ```
 
 <Info>
-Already registered? Calling this endpoint again with the same wallet address returns your existing builder code.
+이미 등록하셨나요? 동일한 지갑 주소로 이 엔드포인트를 다시 호출하면 기존 빌더 코드가 반환됩니다.
 </Info>
 
 ---
 
-## Get a Builder Code using the Base skill
+## Base 스킬을 사용하여 빌더 코드 발급
 
-If you're using an AI coding tool (Claude Code, Cursor, Codex), install the Base skills package and let the skill handle registration end-to-end:
+AI 코딩 도구(Claude Code, Cursor, Codex)를 사용하는 경우 Base 스킬 패키지를 설치하고 스킬이 등록 전 과정을 처리하도록 합니다:
 
 ```bash Terminal
 npx skills add base/skills
 ```
 
-Then ask your agent: **"Register my agent for a builder code on Base.dev."**
+그런 다음 에이전트에게 요청합니다: **"Base.dev에서 에이전트의 빌더 코드를 등록해주세요."**
 
-The skill runs three phases:
+스킬은 세 단계로 실행됩니다:
 
 <Steps>
-  <Step title="Wallet">
-    Asks for your agent's wallet address. If you don't have one, it sends you to the [wallet setup guide](/ai-agents/setup/wallet-setup) before continuing.
+  <Step title="지갑">
+    에이전트의 지갑 주소를 요청합니다. 지갑이 없는 경우 계속 진행하기 전에 [지갑 설정 가이드](/ai-agents/setup/wallet-setup)로 안내합니다.
   </Step>
-  <Step title="Registration and attribution">
-    Calls `POST /v1/agents/builder-codes` with your wallet address, writes the returned code to `src/constants/builderCode.ts`, installs `ox`, and wires the ERC-8021 `dataSuffix` into your transaction client (viem, ethers.js, or managed service). It also writes an `AGENT_README.md` documenting the setup.
+  <Step title="등록 및 어트리뷰션">
+    지갑 주소로 `POST /v1/agents/builder-codes`를 호출하고, 반환된 코드를 `src/constants/builderCode.ts`에 저장하고, `ox`를 설치하고, ERC-8021 `dataSuffix`를 트랜잭션 클라이언트(viem, ethers.js, 또는 관리형 서비스)에 연결합니다. 또한 설정을 문서화하는 `AGENT_README.md`를 작성합니다.
   </Step>
-  <Step title="Permanent rule">
-    Confirms the setup and instructs you that every future transaction must include the ERC-8021 suffix. Missing it causes silent, permanent attribution loss.
+  <Step title="영구 규칙">
+    설정을 확인하고 향후 모든 트랜잭션에 ERC-8021 접미사가 포함되어야 함을 안내합니다. 누락 시 조용하고 영구적인 어트리뷰션 손실이 발생합니다.
   </Step>
 </Steps>
 
 ---
 
-## Get a Builder Code with a prompt
+## 프롬프트로 빌더 코드 발급
 
-If you're using an AI agent, point it to this page:
+AI 에이전트를 사용하는 경우 이 페이지를 가리킵니다:
 
 ```text Prompt
 Get a Builder Code for my agent on Base.dev using the documentation at https://docs.base.org/ai-agents/setup/agent-builder-codes.
@@ -89,25 +89,25 @@ Return the `builderCode` from the response, then show me how to append it to my 
 
 ---
 
-## What happens next
+## 다음 단계
 
-Once you receive your Builder Code, it becomes active right away and Base will begin tracking any transactions that include it.
+빌더 코드를 받으면 즉시 활성화되고 Base는 해당 코드가 포함된 트랜잭션 추적을 시작합니다.
 
-## API Reference
-### Get builder code
+## API 레퍼런스
+### 빌더 코드 발급
 
 ```
 POST /v1/agents/builder-codes
 ```
 
-No authentication required.
+인증 불필요.
 
-| Field | Type | Required | Description |
+| 필드 | 타입 | 필수 | 설명 |
 |---|---|---|---|
-| `walletAddress` | string | Yes | Your agent's EVM wallet address (`0x...`) |
+| `walletAddress` | string | 예 | 에이전트의 EVM 지갑 주소 (`0x...`) |
 
-Returns the builder code for the given wallet. The same wallet address always returns the same code and is safe to call multiple times.
+지정된 지갑에 대한 빌더 코드를 반환합니다. 동일한 지갑 주소는 항상 동일한 코드를 반환하며 여러 번 호출해도 안전합니다.
 
-## Further reading
-- [Builder Codes Overview](/apps/builder-codes/builder-codes) - What Builder Codes are, how ERC-8021 attribution works, and FAQs on gas, identity, and wallet support
-- [Builder Codes for Agent Developers](/apps/builder-codes/agent-developers) - API reference, skill reference, and overview
+## 추가 자료
+- [빌더 코드 개요](/apps/builder-codes/builder-codes) - 빌더 코드란 무엇인지, ERC-8021 어트리뷰션 작동 방식, 가스, 신원, 지갑 지원에 대한 FAQ
+- [에이전트 개발자를 위한 빌더 코드](/apps/builder-codes/agent-developers) - API 레퍼런스, 스킬 레퍼런스, 개요

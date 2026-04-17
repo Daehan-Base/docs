@@ -1,42 +1,43 @@
 ---
-title: "Spend Permissions"
-description: "Enable trusted spenders to move assets without additional signatures"
+title: "스펜드 퍼미션"
+description: "추가 서명 없이 신뢰할 수 있는 지출자가 자산을 이동하도록 허용하기"
+keywords: ["Privy", "Base Account", "스펜드 퍼미션", "결제", "자동화"]
 ---
 
 import { GithubRepoCard } from "/snippets/GithubRepoCard.mdx";
 
-Learn how to create and manage Spend Permissions that allow trusted spenders to move assets from Base Accounts without requiring additional user signatures.
+신뢰할 수 있는 지출자가 추가 사용자 서명 없이 Base Account에서 자산을 이동할 수 있도록 스펜드 퍼미션을 생성하고 관리하는 방법을 알아보세요.
 
-## Overview
+## 개요
 
-Spend Permissions enable users to grant timely allowances to trusted spenders, allowing them to move assets on behalf of the user within defined limits. This creates seamless user experiences for recurring payments, subscriptions, and automated transactions.
+스펜드 퍼미션을 통해 사용자는 신뢰할 수 있는 지출자에게 일정 기간 한도를 부여하여, 정해진 한도 내에서 사용자를 대신해 자산을 이동할 수 있도록 허용합니다. 이를 통해 정기 결제, 구독, 자동화된 트랜잭션에 대한 원활한 사용자 경험을 만들 수 있습니다.
 
-### What you'll achieve
+### 달성할 내용
 
-By the end of this guide, you will:
+이 가이드를 마치면 다음을 할 수 있습니다:
 
-- Create Spend Permissions with specific allowances and time periods
-- Fetch and manage existing Spend Permissions
-- Use Spend Permissions to execute transactions
-- Implement Spend Permission functionality in your React application
+- 특정 한도와 기간으로 스펜드 퍼미션 생성
+- 기존 스펜드 퍼미션 조회 및 관리
+- 스펜드 퍼미션을 사용하여 트랜잭션 실행
+- React 애플리케이션에 스펜드 퍼미션 기능 구현
 
-The code snippets in this guide are based on the following example project:
+이 가이드의 코드 스니펫은 다음 예제 프로젝트를 기반으로 합니다:
 
 <GithubRepoCard
-  title="Base Account Privy Template"
+  title="Base Account Privy 템플릿"
   githubUrl="https://github.com/base/base-account-privy"
 />
 
-## Setup
+## 설정
 
-Follow the [Setup](/base-account/framework-integrations/privy/setup) guide to set up Privy with Base Account.
+[설정](/base-account/framework-integrations/privy/setup) 가이드를 따라 Base Account와 함께 Privy를 설정하세요.
 
-## Implementation
+## 구현
 
-### Component Setup
+### 컴포넌트 설정
 
 <CodeGroup>
-```tsx Spend Permissions Component (components/sections/spend-permissions.tsx) expandable
+```tsx 스펜드 퍼미션 컴포넌트 (components/sections/spend-permissions.tsx) expandable
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
@@ -57,11 +58,11 @@ export const SpendPermissions = () => {
   const [selectedPermission, setSelectedPermission] = useState<SpendPermission | null>(null);
   const [loading, setLoading] = useState(false);
   
-  // Configuration
+  // 설정
   const spenderAddress = "0xd8da6bf26964af9d7eed9e03e53415d37aa96045";
-  const tokenAddress = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"; // USDC on Base
+  const tokenAddress = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"; // Base의 USDC
 
-  // Find the Base Account wallet
+  // Base Account 지갑 찾기
   const baseAccount = useMemo(() => {
     return wallets.find((wallet) => wallet.walletClientType === 'base_account');
   }, [wallets]);
@@ -99,8 +100,8 @@ export const SpendPermissions = () => {
         spender: spenderAddress,
         token: tokenAddress,
         chainId: base.id,
-        allowance: BigInt(1) * BigInt(10 ** 6), // 1 USDC (6 decimals)
-        periodInDays: 1, // 1 day
+        allowance: BigInt(1) * BigInt(10 ** 6), // 1 USDC (소수점 6자리)
+        periodInDays: 1, // 1일
         provider,
       });
 
@@ -118,7 +119,7 @@ export const SpendPermissions = () => {
     try {
       setLoading(true);
       
-      // Check permission status
+      // 퍼미션 상태 확인
       const { isActive, remainingSpend } = await getPermissionStatus(selectedPermission);
       
       if (!isActive) {
@@ -133,7 +134,7 @@ export const SpendPermissions = () => {
         return;
       }
 
-      // Prepare spend calls
+      // 스펜드 콜 준비
       const spendCalls = await prepareSpendCallData(selectedPermission, spendAmount);
       console.log("Spend calls prepared:", spendCalls);
       
@@ -152,38 +153,38 @@ export const SpendPermissions = () => {
           disabled={loading || !account}
           className="px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50"
         >
-          Create Spend Permission
+          스펜드 퍼미션 생성
         </button>
         <button 
           onClick={loadPermissions}
           disabled={loading || !account}
           className="px-4 py-2 bg-green-600 text-white rounded disabled:opacity-50"
         >
-          Load Permissions
+          퍼미션 불러오기
         </button>
         <button 
           onClick={handleUseSpendPermission}
           disabled={loading || !selectedPermission}
           className="px-4 py-2 bg-purple-600 text-white rounded disabled:opacity-50"
         >
-          Use Permission
+          퍼미션 사용
         </button>
       </div>
 
-      {/* Configuration display */}
+      {/* 설정 표시 */}
       <div className="p-4 rounded-lg">
-        <h4 className="font-semibold mb-3">Configuration</h4>
+        <h4 className="font-semibold mb-3">설정</h4>
         <div className="text-sm space-y-1">
-          <div><strong>Spender:</strong> {spenderAddress}</div>
-          <div><strong>Token:</strong> {tokenAddress} (USDC)</div>
-          <div><strong>Allowance:</strong> $1 USDC per day</div>
+          <div><strong>지출자:</strong> {spenderAddress}</div>
+          <div><strong>토큰:</strong> {tokenAddress} (USDC)</div>
+          <div><strong>한도:</strong> 하루 $1 USDC</div>
         </div>
       </div>
 
-      {/* Permissions list */}
+      {/* 퍼미션 목록 */}
       {permissions.length > 0 && (
         <div className="p-4 rounded-lg">
-          <h4 className="font-semibold mb-3">Existing Permissions</h4>
+          <h4 className="font-semibold mb-3">기존 퍼미션</h4>
           <div className="space-y-2">
             {permissions.map((permission, index) => (
               <div
@@ -196,9 +197,9 @@ export const SpendPermissions = () => {
                 onClick={() => setSelectedPermission(permission)}
               >
                 <div className="text-sm">
-                  <div><strong>Spender:</strong> {permission.permission.spender?.slice(0, 10)}...</div>
-                  <div><strong>Token:</strong> {permission.permission.token?.slice(0, 10)}...</div>
-                  <div><strong>Allowance:</strong> {permission.permission.allowance?.toString()}</div>
+                  <div><strong>지출자:</strong> {permission.permission.spender?.slice(0, 10)}...</div>
+                  <div><strong>토큰:</strong> {permission.permission.token?.slice(0, 10)}...</div>
+                  <div><strong>한도:</strong> {permission.permission.allowance?.toString()}</div>
                 </div>
               </div>
             ))}
@@ -211,11 +212,11 @@ export const SpendPermissions = () => {
 ```
 </CodeGroup>
 
-### Key Methods
+### 주요 메서드
 
-#### Creating Spend Permissions
+#### 스펜드 퍼미션 생성
 
-Use `requestSpendPermission` to create new Spend Permissions:
+`requestSpendPermission`을 사용하여 새 스펜드 퍼미션을 생성합니다:
 
 ```tsx
 const permission = await requestSpendPermission({
@@ -224,14 +225,14 @@ const permission = await requestSpendPermission({
   token: tokenAddress,
   chainId: base.id,
   allowance: BigInt(1) * BigInt(10 ** 6), // 1 USDC
-  periodInDays: 1, // 1 day
+  periodInDays: 1, // 1일
   provider,
 });
 ```
 
-#### Fetching Permissions
+#### 퍼미션 조회
 
-Use `fetchPermissions` to retrieve existing permissions:
+`fetchPermissions`를 사용하여 기존 퍼미션을 조회합니다:
 
 ```tsx
 const permissions = await fetchPermissions({
@@ -242,49 +243,49 @@ const permissions = await fetchPermissions({
 });
 ```
 
-#### Using Permissions
+#### 퍼미션 사용
 
-Check permission status and prepare spend calls:
+퍼미션 상태를 확인하고 스펜드 콜을 준비합니다:
 
 ```tsx
-// Check if permission is active
+// 퍼미션이 활성 상태인지 확인
 const { isActive, remainingSpend } = await getPermissionStatus(permission);
 
-// Prepare spend transaction data
+// 스펜드 트랜잭션 데이터 준비
 const spendCalls = await prepareSpendCallData(permission, spendAmount);
 ```
 
-### Configuration Options
+### 설정 옵션
 
-#### Allowance and Period
+#### 한도 및 기간
 
-Configure spending limits and time periods:
+지출 한도와 기간을 설정합니다:
 
 ```tsx
 {
-  allowance: BigInt(100) * BigInt(10 ** 6), // 100 USDC (6 decimals)
-  periodInDays: 7, // 7 days
+  allowance: BigInt(100) * BigInt(10 ** 6), // 100 USDC (소수점 6자리)
+  periodInDays: 7, // 7일
 }
 ```
 
-#### Token Addresses
+#### 토큰 주소
 
-Common token addresses on Base:
+Base의 주요 토큰 주소:
 
 - **USDC**: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`
-- **ETH**: Native token `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE`
+- **ETH**: 네이티브 토큰 `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE`
 - **DAI**: `0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb`
 
-### Use Cases
+### 활용 사례
 
-Spend permissions are ideal for:
+스펜드 퍼미션이 적합한 경우:
 
-- **Subscriptions**: Recurring payments without user interaction
-- **DeFi protocols**: Automated trading and yield farming
-- **Gaming**: In-game purchases and rewards
-- **Commerce**: Streamlined checkout experiences
+- **구독**: 사용자 상호작용 없는 정기 결제
+- **DeFi 프로토콜**: 자동화된 거래 및 수익 농업
+- **게임**: 게임 내 구매 및 보상
+- **커머스**: 간소화된 결제 경험
 
 <GithubRepoCard
-  title="Base Account Privy Template"
+  title="Base Account Privy 템플릿"
   githubUrl="https://github.com/base/base-account-privy"
 />
